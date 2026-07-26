@@ -43,6 +43,9 @@ def _shared_build_dirs(snapshot: Snapshot) -> set[str]:
 
 def render_list(snapshot: Snapshot, console: Console) -> None:
     table = Table(show_edge=False)
+    show_host = any(b.host is not None for b in snapshot.builds)
+    if show_host:
+        table.add_column("HOST")
     table.add_column("BUILD DIR")
     table.add_column("STATE")
     table.add_column("TARGETS")
@@ -53,8 +56,11 @@ def render_list(snapshot: Snapshot, console: Console) -> None:
     for build in snapshot.builds:
         marker = " †" if build.build_dir in shared else ""
         row = Text.assemble(build.build_dir, marker)
+        cells = [row]
+        if show_host:
+            cells = [build.host or "-", row]
         table.add_row(
-            row,
+            *cells,
             _state_text(build.state),
             ", ".join(build.targets) or "-",
             _progress_text(build),

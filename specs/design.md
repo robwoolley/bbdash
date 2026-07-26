@@ -167,7 +167,17 @@ Each state carries `state_evidence` so users (and LLMs) can judge confidence.
 - `bbdash history` — one row per `tmp/buildstats/<ts>` with duration, task
   count, outcome (outcome inferred from matching console log window).
 - Global flags: `--json`, `--root PATH` (repeatable), `--no-procfs` (artifact
-  scan only, used by tests).
+  scan only, used by tests), `--host NAME` (repeatable)/`--all-hosts` (M3).
+
+`--host`/`--all-hosts` is wired up on `list` only, not `status`/`watch`/
+`history`. Those three resolve "which build" from a local directory
+(`find_enclosing_build_dir`, cwd-relative) — a semantic that doesn't
+generalize to "which build, on which host" without materially more design
+(does `DIR` mean a path on the remote host? matched by suffix? by root
+label?). `list --all-hosts` is the actual multi-machine use case (a combined
+overview); deep-diving one remote build can already be done today by
+`ssh`-ing there directly and running `bbdash status` locally on the remote,
+so nothing is lost, just not yet automated through one command.
 
 ## Testing strategy
 

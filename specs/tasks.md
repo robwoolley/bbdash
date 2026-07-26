@@ -106,7 +106,9 @@ with their tests; update `design.md` first when implementation diverges.
       `python3 -` transport over `ssh`; JSON Snapshot back.
 - [x] `hosts` table in config.toml (host, user, roots, ssh opts).
 - [x] Parallel fan-out with per-host timeout; partial results on failure.
-- [ ] CLI/MCP grow `--host/all-hosts` dimensions; snapshot `host` field used.
+- [x] CLI/MCP grow `--host/all-hosts` dimensions; snapshot `host` field used
+      (scoped to `list`/`list_builds` — see design.md's "CLI UX" note on
+      why `status`/`watch`/`history` stay local-only for now).
 
 ## M4 — Web dashboard
 - [ ] `bbdash serve`: FastAPI, `/api/snapshot`, localhost bind default.

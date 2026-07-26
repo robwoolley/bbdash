@@ -20,6 +20,7 @@ from bbdash.collector import collect, find_enclosing_build_dir
 from bbdash.collector.artifacts import DEFAULT_TAIL_BYTES, find_console_logs, read_tail
 from bbdash.config import load_config
 from bbdash.history import list_history
+from bbdash.remote import collect_hosts, merge_snapshots
 
 app = FastMCP(
     name="bbdash",
@@ -49,27 +50,62 @@ def _resolve_build_dir(build_dir: str) -> str | None:
 
 
 @app.tool(annotations=_RO)
-def list_builds(roots: list[str] | None = None) -> dict:
-    """List every BitBake build discovered on this machine (L1 overview).
+def list_builds(roots: list[str] | None = None, hosts: list[str] | None = None) -> dict:
+    """List every BitBake build discovered on this machine, and optionally
+    on other machines too (L1 overview).
 
     Scans the given build roots (a bitbake-setup-style tree containing many
     <config>/build directories, or a single build dir) plus any live bitbake
     process, and returns one summary per build: state, targets, progress,
     and which sstate-cache/downloads directories it shares with other
-    builds. Cheap (<200ms target) — safe to call frequently.
+    builds. Cheap (<200ms target locally) — safe to call frequently.
 
     Args:
-        roots: Build root directories to scan. Defaults to
+        roots: Build root directories to scan on this machine. Defaults to
             ~/.config/bbdash/config.toml's `roots`, then the current
             working directory.
+        hosts: Names of configured remote hosts (config.toml [[hosts]]) to
+            also query over SSH (agentless — nothing needs to be installed
+            there), or the single-element list ["all"] to query every
+            configured host. Omit for local-only. A host that fails to
+            respond never blocks the others — see "host_errors" below.
 
     Returns:
         A Snapshot dict: {"schema_version", "host", "collected_at",
         "builds": [...], "shared": [...]}. Each build's "state" is one of
-        running/parsing/idle-server/finished/failed/stale-lock/unknown.
+        running/parsing/idle-server/finished/failed/stale-lock/unknown, and
+        (only when `hosts` was given) each build also carries a "host" field
+        naming which machine it's on. If any requested host failed to
+        respond or wasn't found in config.toml, the result also has
+        "host_errors": {host_name: reason} — check it before assuming the
+        result covers every host you asked for.
     """
-    snap = collect(roots or _default_roots(), level=1)
-    return snap.to_dict()
+    local_snap = collect(roots or _default_roots(), level=1)
+    if not hosts:
+        return local_snap.to_dict()
+
+    cfg = load_config()
+    configured = {h.name: h for h in cfg.hosts}
+    if hosts == ["all"]:
+        targets = cfg.hosts
+        unknown: list[str] = []
+    else:
+        targets = [configured[n] for n in hosts if n in configured]
+        unknown = [n for n in hosts if n not in configured]
+
+    results = collect_hosts(targets, level=1, timeout=cfg.ssh_timeout)
+    snapshots = [local_snap]
+    host_errors = {name: "not found in config.toml [[hosts]]" for name in unknown}
+    for r in results:
+        if r.error is not None:
+            host_errors[r.host.name] = r.error
+        else:
+            snapshots.append(r.snapshot)
+
+    doc = merge_snapshots(snapshots).to_dict()
+    if host_errors:
+        doc["host_errors"] = host_errors
+    return doc
 
 
 @app.tool(annotations=_RO)

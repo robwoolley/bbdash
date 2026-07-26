@@ -29,6 +29,51 @@ def test_list_builds_returns_snapshot() -> None:
     assert states[fixture("stale-lock-bitbake-src-checkout")] == "stale-lock"
 
 
+def test_list_builds_no_hosts_omits_host_errors() -> None:
+    doc = mcp.list_builds(roots=[fixture("finished-sample-yocto-sitl")])
+    assert "host_errors" not in doc
+
+
+def test_list_builds_with_hosts_merges_and_reports_errors(monkeypatch) -> None:
+    from bbdash.config import Config, HostConfig
+    from bbdash.remote import HostResult
+
+    good_host = HostConfig(name="good", host="unused")
+    bad_host = HostConfig(name="bad", host="unused")
+    fake_cfg = Config(hosts=[good_host, bad_host])
+    monkeypatch.setattr(mcp, "load_config", lambda: fake_cfg)
+
+    def fake_collect_hosts(targets, level, timeout):
+        good_snap = mcp.collect([fixture("stale-lock-bitbake-src-checkout")], level=1)
+        good_snap.host = "good"
+        for b in good_snap.builds:
+            b.host = "good"
+        return [
+            HostResult(host=good_host, snapshot=good_snap, error=None),
+            HostResult(host=bad_host, snapshot=None, error="connection refused"),
+        ]
+
+    monkeypatch.setattr(mcp, "collect_hosts", fake_collect_hosts)
+
+    doc = mcp.list_builds(roots=[fixture("finished-sample-yocto-sitl")], hosts=["all"])
+    assert doc["host_errors"] == {"bad": "connection refused"}
+    hosts_by_build = {b["build_dir"]: b["host"] for b in doc["builds"]}
+    # local build's host isn't stamped by collect() itself; merge_snapshots
+    # fills it in from the local Snapshot's own host (this machine's name).
+    assert hosts_by_build[fixture("finished-sample-yocto-sitl")] is not None
+    assert hosts_by_build[fixture("stale-lock-bitbake-src-checkout")] == "good"
+
+
+def test_list_builds_unknown_host_name_reported(monkeypatch) -> None:
+    from bbdash.config import Config
+
+    monkeypatch.setattr(mcp, "load_config", lambda: Config(hosts=[]))
+    monkeypatch.setattr(mcp, "collect_hosts", lambda targets, level, timeout: [])
+
+    doc = mcp.list_builds(roots=[fixture("finished-sample-yocto-sitl")], hosts=["nonexistent"])
+    assert doc["host_errors"] == {"nonexistent": "not found in config.toml [[hosts]]"}
+
+
 def test_build_status_finished() -> None:
     doc = mcp.build_status(fixture("finished-sample-yocto-sitl"))
     assert doc["state"] == "finished"

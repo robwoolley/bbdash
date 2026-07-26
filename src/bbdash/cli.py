@@ -14,9 +14,12 @@ from rich.live import Live
 import bbdash
 from bbdash.collector import collect, find_enclosing_build_dir
 from bbdash.collector.model import Snapshot
-from bbdash.config import load_config
+from bbdash.config import Config, HostConfig, load_config
 from bbdash.history import list_history
+from bbdash.remote import collect_hosts, merge_snapshots
 from bbdash.render import build_status_renderable, render_history, render_list, render_status
+
+err_console = Console(stderr=True)
 
 app = typer.Typer(
     name="bbdash",
@@ -37,6 +40,8 @@ class GlobalOpts:
     json_output: bool = False
     roots: list[str] = field(default_factory=list)
     no_procfs: bool = False
+    hosts: list[str] = field(default_factory=list)
+    all_hosts: bool = False
 
 
 def _version_callback(value: bool) -> None:
@@ -55,12 +60,20 @@ def _root(
     no_procfs: bool = typer.Option(
         False, "--no-procfs", help="Skip the /proc scan; artifact-only, deterministic."
     ),
+    host: list[str] = typer.Option(
+        [], "--host",
+        help="Also query this configured remote host (repeatable; see config.toml [[hosts]]).",
+    ),
+    all_hosts: bool = typer.Option(
+        False, "--all-hosts", help="Also query every configured remote host."
+    ),
     version: bool = typer.Option(
         False, "--version", callback=_version_callback, is_eager=True,
         help="Print the bbdash version and exit.",
     ),
 ) -> None:
-    ctx.obj = GlobalOpts(json_output=json_output, roots=root, no_procfs=no_procfs)
+    ctx.obj = GlobalOpts(json_output=json_output, roots=root, no_procfs=no_procfs,
+                          hosts=host, all_hosts=all_hosts)
 
 
 @app.command()
@@ -78,6 +91,46 @@ def _resolve_roots(opts: GlobalOpts) -> list[str]:
     return [os.getcwd()]
 
 
+def _select_hosts(opts: GlobalOpts, cfg: Config) -> list[HostConfig]:
+    if opts.all_hosts:
+        return cfg.hosts
+    if not opts.hosts:
+        return []
+    by_name = {h.name: h for h in cfg.hosts}
+    selected = []
+    for name in opts.hosts:
+        h = by_name.get(name)
+        if h is None:
+            err_console.print(
+                f"[yellow]warning: no host {name!r} in config.toml [[hosts]]; skipping[/yellow]"
+            )
+            continue
+        selected.append(h)
+    return selected
+
+
+def _collect_merged(roots: list[str], level: int, opts: GlobalOpts) -> Snapshot:
+    """Local collect() plus, if --host/--all-hosts was given, every
+    configured remote host's collect_hosts() result, merged into one
+    Snapshot. A host that fails is reported as a warning on stderr and
+    simply omitted from the result (R6.3) — it never fails the command."""
+    local_snap = collect(roots, level=level, no_procfs=opts.no_procfs)
+    cfg = load_config()
+    targets = _select_hosts(opts, cfg)
+    if not targets:
+        return local_snap
+
+    results = collect_hosts(targets, level=level, no_procfs=opts.no_procfs,
+                             timeout=cfg.ssh_timeout)
+    snapshots = [local_snap]
+    for r in results:
+        if r.error is not None:
+            err_console.print(f"[yellow]warning: host {r.host.name!r}: {r.error}[/yellow]")
+        else:
+            snapshots.append(r.snapshot)
+    return merge_snapshots(snapshots)
+
+
 def _emit(snap: Snapshot, opts: GlobalOpts, render) -> None:
     if opts.json_output:
         typer.echo(snap.to_json(indent=2))
@@ -89,9 +142,15 @@ def _emit(snap: Snapshot, opts: GlobalOpts, render) -> None:
 
 @app.command("list")
 def list_builds(ctx: typer.Context) -> None:
-    """One line per discovered build (state, targets, progress)."""
+    """One line per discovered build (state, targets, progress).
+
+    With --host/--all-hosts, also queries those configured remote hosts
+    over SSH (agentless — no bbdash install needed there) and merges their
+    builds in; a host that fails to respond is reported as a warning and
+    simply left out, never failing the whole command.
+    """
     opts: GlobalOpts = ctx.obj
-    snap = collect(_resolve_roots(opts), level=1, no_procfs=opts.no_procfs)
+    snap = _collect_merged(_resolve_roots(opts), level=1, opts=opts)
     _emit(snap, opts, lambda s: render_list(s, console))
 
 

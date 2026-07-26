@@ -43,6 +43,40 @@ def test_list_json_matches_snapshot_schema() -> None:
     assert doc["builds"][0]["state"] == "finished"
 
 
+def test_list_all_hosts_merges_and_warns_on_failure(monkeypatch) -> None:
+    import bbdash.cli as cli
+    from bbdash.config import Config, HostConfig
+    from bbdash.remote import HostResult
+
+    bad_host = HostConfig(name="bad", host="unused")
+    monkeypatch.setattr(cli, "load_config", lambda: Config(hosts=[bad_host]))
+    monkeypatch.setattr(
+        cli, "collect_hosts",
+        lambda targets, level, no_procfs, timeout: [
+            HostResult(host=bad_host, snapshot=None, error="connection refused")
+        ],
+    )
+
+    result = runner.invoke(
+        app, ["--no-procfs", *fx("finished-sample-yocto-sitl"), "--all-hosts", "list"]
+    )
+    assert result.exit_code == 0
+    assert "connection refused" in result.stderr
+    assert "finished" in result.stdout
+
+
+def test_list_unknown_host_name_warns(monkeypatch) -> None:
+    import bbdash.cli as cli
+    from bbdash.config import Config
+
+    monkeypatch.setattr(cli, "load_config", lambda: Config())
+    result = runner.invoke(
+        app, ["--no-procfs", *fx("finished-sample-yocto-sitl"), "--host", "nope", "list"]
+    )
+    assert result.exit_code == 0
+    assert "no host 'nope'" in result.stderr
+
+
 def test_list_no_builds_exits_2(tmp_path) -> None:
     result = runner.invoke(app, ["--no-procfs", "--root", str(tmp_path), "list"])
     assert result.exit_code == 2

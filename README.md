@@ -6,8 +6,8 @@ workers, and tasks — using only `/proc` and read-only build-directory
 artifacts. It never connects to `bitbake.sock` and never interferes with a
 build.
 
-Status: milestones 1–2 done (local CLI, MCP server). See [specs/](specs/)
-for the requirements, design, and task plan.
+Status: milestones 1–3 done (local CLI, MCP server, remote SSH hosts). See
+[specs/](specs/) for the requirements, design, and task plan.
 
 ## Install
 
@@ -32,10 +32,30 @@ $ bbdash --json list          # machine-readable Snapshot JSON (see below)
 
 Global options (before the subcommand): `--root PATH` (repeatable — build
 roots to scan; defaults to `~/.config/bbdash/config.toml`, then `$PWD`),
-`--json`, `--no-procfs` (skip the `/proc` scan; artifact-only, deterministic).
+`--json`, `--no-procfs` (skip the `/proc` scan; artifact-only, deterministic),
+`--host NAME` (repeatable) / `--all-hosts` (also query configured remote
+hosts — `list` only, see below).
 
 Exit codes: `0` ok, `1` error (e.g. `status` given an ambiguous directory
 containing multiple builds), `2` no builds found — scriptable.
+
+### Remote hosts (`bbdash --all-hosts list`)
+
+Agentless: `bbdash` ships its collector as a single stdlib-only file and
+runs it on each configured host via plain `ssh` — nothing needs to be
+installed there beyond Python 3.10+.
+
+```console
+$ bbdash --all-hosts list          # local builds + every configured host
+$ bbdash --host buildbox list      # local + just "buildbox" (repeatable)
+```
+
+A host that fails to respond (unreachable, times out, bad output) is
+reported as a warning on stderr and simply left out — it never fails the
+command or blocks the other hosts' results. This currently only applies to
+`list`; `status`/`watch`/`history` resolve "which build" from a local
+directory, a semantic that doesn't generalize to a remote host without more
+design (see specs/design.md).
 
 ### Config file
 
@@ -43,7 +63,15 @@ containing multiple builds), `2` no builds found — scriptable.
 
 ```toml
 roots = ["/home/you/yocto/builds"]
-interval = 2.0   # bbdash watch default refresh, seconds
+interval = 2.0      # bbdash watch default refresh, seconds
+ssh_timeout = 10.0  # per-host SSH timeout, seconds
+
+[[hosts]]
+name = "buildbox"               # optional; defaults to `host`
+host = "buildbox.internal"
+user = "ci"                     # optional
+roots = ["/srv/yocto/builds"]
+ssh_opts = ["-p", "2222"]       # optional, passed straight to `ssh`
 ```
 
 ## JSON schema (`--json`)
@@ -59,6 +87,7 @@ Every command's `--json` output is a **Snapshot** (`schema_version: 1`,
   "builds": [{
     "build_dir": "/…/sample-yocto-sitl/build",
     "root": "sample-yocto-sitl",
+    "host": null,   // set only when merged from --host/--all-hosts (M3)
     "state": "running",   // running|parsing|idle-server|finished|failed|stale-lock|unknown
     "state_evidence": ["server-pid-alive", "…"],
     "server": {"pid": 292830, "started_at": "…", "cpu_pct": 12.0, "rss_kb": 524288},
@@ -95,7 +124,9 @@ $ claude mcp add bbdash -- uv run --extra mcp bbdash mcp
 Exposes 5 read-only tools over stdio — `list_builds`, `build_status`,
 `list_tasks`, `build_history`, `tail_log` — each a thin wrapper over the same
 collector the CLI uses, every one annotated `readOnlyHint=True`,
-`destructiveHint=False`. See `src/bbdash/mcp_server.py` for full tool
+`destructiveHint=False`. `list_builds` also takes an optional `hosts` list
+(configured host names, or `["all"]`) to merge in remote builds the same way
+`bbdash --all-hosts list` does. See `src/bbdash/mcp_server.py` for full tool
 docstrings (units, enums, and what each field means) and
 `specs/acceptance-m2.md` for a verified example transcript.
 
