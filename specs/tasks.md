@@ -102,7 +102,7 @@ with their tests; update `design.md` first when implementation diverges.
       of example queries in `specs/acceptance-m2.md`.
 
 ## M3 — Remote SSH
-- [ ] Build single-file collector export (stdlib-only guarantee pays off);
+- [x] Build single-file collector export (stdlib-only guarantee pays off);
       `python3 -` transport over `ssh`; JSON Snapshot back.
 - [ ] `hosts` table in config.toml (host, user, roots, ssh opts).
 - [ ] Parallel fan-out with per-host timeout; partial results on failure.
