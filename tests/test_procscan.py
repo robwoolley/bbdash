@@ -7,41 +7,7 @@ cmdline, cwd symlink) so the scanner is exercised exactly as against /proc.
 from pathlib import Path
 
 from bbdash.collector.procscan import scan
-
-BOOT_TIME = 1_785_000_000
-TCK = 100  # os.sysconf("SC_CLK_TCK") on the test hosts we care about
-
-
-def add_proc(
-    proc_root: Path,
-    pid: int,
-    comm: str,
-    cmdline: list[str],
-    ppid: int = 1,
-    cwd: str | None = None,
-    cpu_ticks: int = 500,
-    starttime_ticks: int = 100 * TCK,
-    rss_kb: int = 10240,
-) -> None:
-    d = proc_root / str(pid)
-    d.mkdir(parents=True)
-    (d / "comm").write_text(comm + "\n")
-    (d / "cmdline").write_bytes("\0".join(cmdline).encode() + b"\0")
-    stat_fields = ["S", str(ppid)] + ["0"] * 9  # state, ppid, fields 5-13
-    stat_fields += [str(cpu_ticks), "0"]  # utime, stime
-    stat_fields += ["0"] * 6 + [str(starttime_ticks)]  # fields 16-21, starttime
-    (d / "stat").write_text(f"{pid} ({comm}) " + " ".join(stat_fields) + "\n")
-    (d / "status").write_text(f"Name:\t{comm}\nVmRSS:\t{rss_kb} kB\n")
-    if cwd is not None:
-        (d / "cwd").symlink_to(cwd)
-
-
-def make_proc_root(tmp_path: Path) -> Path:
-    proc_root = tmp_path / "proc"
-    proc_root.mkdir()
-    (proc_root / "stat").write_text(f"cpu 1 2 3 4\nbtime {BOOT_TIME}\n")
-    return proc_root
-
+from proc_fixtures import BOOT_TIME, add_proc, make_proc_root
 
 BUILD = "/work/sample-yocto/bitbake-builds/sample-yocto-sitl/build"
 NOW = float(BOOT_TIME + 200)  # 100 s after our default starttime
@@ -90,6 +56,30 @@ def test_scan_classifies_and_resolves(tmp_path: Path) -> None:
 
     grouped = result.by_build_dir()
     assert {p.kind for p in grouped[BUILD]} == {"server", "worker", "client"}
+
+
+def test_forked_per_task_worker_not_double_counted(tmp_path: Path) -> None:
+    # Verified live: bitbake-worker forks a child per task that keeps
+    # "bitbake-worker" in its cmdline (still classifies as "worker" via the
+    # cmdline fallback) but renames its own comm to the recipe name. That
+    # fork must not appear as a second top-level worker — its own
+    # descendants (the task's shell/compiler processes) still belong to the
+    # persistent worker's descendant list.
+    proc = make_proc_root(tmp_path)
+    add_proc(proc, 100, "bitbake-server", ["python3", "/opt/bitbake/bin/bitbake-server"])
+    add_proc(proc, 200, "bitbake-worker",
+              ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbad"],
+              ppid=100, cwd=BUILD)
+    add_proc(proc, 300, "sample-firmware-re",  # comm truncated to the recipe name
+              ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbad"],
+              ppid=200, cwd=BUILD)
+    add_proc(proc, 301, "run.do_compile.300", ["/bin/sh", "run.do_compile.300"],
+              ppid=300, cwd=f"{BUILD}/tmp/work/x86/sample-firmware/1.0/build")
+
+    result = scan(proc_root=str(proc), now=NOW)
+    workers = [p for p in result.bitbake if p.kind == "worker"]
+    assert [w.entry.pid for w in workers] == [200]
+    assert {d.pid for d in workers[0].descendants} == {300, 301}
 
 
 def test_environ_fallback_and_missing_cwd(tmp_path: Path) -> None:

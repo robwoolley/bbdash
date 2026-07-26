@@ -54,8 +54,17 @@ def write(p: Path, content: str) -> str:
     return str(p)
 
 
+def recipe_file(tmp_path: Path, build_id: str, task_filename: str) -> Path:
+    """Identity now comes from the path, so fixtures need a properly-named
+    recipe directory rather than dropping the task file loose in tmp_path."""
+    d = tmp_path / build_id
+    d.mkdir(exist_ok=True)
+    return d / task_filename
+
+
 def test_parse_completed_task(tmp_path: Path) -> None:
-    stats = parse_task_stats_file(write(tmp_path / "do_patch", COMPLETED_TASK))
+    p = recipe_file(tmp_path, "sample-firmware-1.17.0-r0", "do_patch")
+    stats = parse_task_stats_file(write(p, COMPLETED_TASK))
     assert stats.build_id == "sample-firmware-1.17.0-r0"
     assert stats.recipe == "sample-firmware"
     assert stats.task == "do_patch"
@@ -67,13 +76,15 @@ def test_parse_completed_task(tmp_path: Path) -> None:
 
 
 def test_parse_failed_task(tmp_path: Path) -> None:
-    stats = parse_task_stats_file(write(tmp_path / "do_configure", FAILED_TASK))
+    p = recipe_file(tmp_path, "sample-firmware-1.17.0-r0", "do_configure")
+    stats = parse_task_stats_file(write(p, FAILED_TASK))
     assert stats.status == "FAILED"
     assert stats.in_flight is False
 
 
 def test_parse_in_flight_task(tmp_path: Path) -> None:
-    stats = parse_task_stats_file(write(tmp_path / "do_compile", IN_FLIGHT_TASK))
+    p = recipe_file(tmp_path, "sample-firmware-1.17.0-r0", "do_compile")
+    stats = parse_task_stats_file(write(p, IN_FLIGHT_TASK))
     assert stats.started_at == 1785075900.00
     assert stats.ended_at is None
     assert stats.status is None
@@ -81,17 +92,47 @@ def test_parse_in_flight_task(tmp_path: Path) -> None:
 
 
 def test_setscene_task_recipe_name(tmp_path: Path) -> None:
-    stats = parse_task_stats_file(write(tmp_path / "do_populate_sysroot_setscene", SETSCENE_TASK))
+    p = recipe_file(tmp_path, "libffi-native-3.5.2-r0", "do_populate_sysroot_setscene")
+    stats = parse_task_stats_file(write(p, SETSCENE_TASK))
     assert stats.recipe == "libffi-native"
     assert stats.build_id == "libffi-native-3.5.2-r0"
 
 
 def test_missing_file_returns_none(tmp_path: Path) -> None:
-    assert parse_task_stats_file(str(tmp_path / "nope")) is None
+    assert parse_task_stats_file(str(tmp_path / "do_missing")) is None
 
 
-def test_malformed_file_returns_none(tmp_path: Path) -> None:
-    assert parse_task_stats_file(write(tmp_path / "junk", "not buildstats at all\n")) is None
+def test_non_task_filename_returns_none(tmp_path: Path) -> None:
+    # Identity comes from the path (dir=build_id, filename=task), so a file
+    # not named do_* can never be a task stats file regardless of content.
+    assert parse_task_stats_file(write(tmp_path / "junk", "Started: 1.0\n")) is None
+
+
+def test_just_started_task_is_in_flight(tmp_path: Path) -> None:
+    # Verified live against a real running build: bitbake writes this file
+    # incrementally, not atomically. Right after a task starts, the file has
+    # only these two lines — no "<build_id>: <task>" line yet. Identity must
+    # still resolve from the path so this in-flight task isn't dropped.
+    recipe_dir = tmp_path / "sample-firmware-renode-1.17.0-r0"
+    recipe_dir.mkdir()
+    stats = parse_task_stats_file(
+        write(recipe_dir / "do_compile", "Event: TaskStarted \nStarted: 1785080229.45 \n")
+    )
+    assert stats.build_id == "sample-firmware-renode-1.17.0-r0"
+    assert stats.recipe == "sample-firmware-renode"
+    assert stats.task == "do_compile"
+    assert stats.started_at == 1785080229.45
+    assert stats.in_flight is True
+
+
+def test_empty_file_is_in_flight_with_unknown_start(tmp_path: Path) -> None:
+    # The instant before bitbake flushes even the first line.
+    recipe_dir = tmp_path / "sample-firmware-1.17.0-r0"
+    recipe_dir.mkdir()
+    stats = parse_task_stats_file(write(recipe_dir / "do_fetch", ""))
+    assert stats.task == "do_fetch"
+    assert stats.started_at is None
+    assert stats.in_flight is True
 
 
 # --- directory-level parsing -------------------------------------------------

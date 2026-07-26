@@ -281,12 +281,15 @@ def parse_all_console_logs(
 #   reduced_proc_pressure/{cpu,io,memory}.log   PSI samples (not parsed here)
 #   <pn>-<pv>-r<pr>/do_<task>            per-task stats, one file per task
 #
-# BitBake writes a task's stats file when the task *finishes* (TaskSucceeded
-# or TaskFailed), not incrementally — every file observed on a live build had
-# a trailing "Ended:" line. A file without one is either (a) a task currently
-# executing, caught mid-write during a live scan, or (b) an artifact of some
-# other bitbake version/config; both are reported as in-flight, which is the
-# conservative reading either way.
+# BitBake writes a task's stats file incrementally, not atomically: caught
+# live moments after a task started, a file held only "Event: TaskStarted"
+# and "Started: ..." — no "<build_id>: <task>" line yet, let alone Ended.
+# (An earlier version of this comment claimed the opposite, based on only
+# ever having seen finished files; a real in-flight compile proved that
+# wrong.) Identity therefore comes from the path (directory=build_id,
+# filename=task), never from content, so a task caught at any point in its
+# write sequence — including the very first instant, an empty file — is
+# still correctly reported as in-flight rather than silently dropped.
 #
 # Recipe identifiers differ in shape between sources by design, not by bug:
 # console-log task ids use the recipe *filename* (BPN, e.g. "libffi" from
@@ -297,7 +300,6 @@ def parse_all_console_logs(
 # task ids should not assume byte-for-byte equality.
 
 _RECIPE_DIR_RE = re.compile(r"^(?P<rest>.+)-r\d+$")
-_TASK_STAT_HEADER_RE = re.compile(r"^(?P<build_id>.+): (?P<task>do_\S+)$")
 _ELAPSED_RE = re.compile(r"^Elapsed time:\s*([\d.]+)\s*seconds?$")
 
 
@@ -336,12 +338,26 @@ def _recipe_from_build_id(build_id: str) -> str:
 
 def parse_task_stats_file(path: str) -> TaskStats | None:
     """Parse one buildstats task file. These are small (no rotation risk),
-    so the tail read is a safety cap rather than a routine truncation."""
+    so the tail read is a safety cap rather than a routine truncation.
+
+    Identity (build_id, task) comes from the path — buildstats directory
+    name and filename — not file content. Verified live that bitbake writes
+    this file incrementally rather than atomically: a task caught right as
+    it starts may contain only "Event: TaskStarted"/"Started: ..." with the
+    "<build_id>: <task>" line not yet flushed. Deriving identity from
+    content would silently drop exactly the in-flight tasks this file exists
+    to expose.
+    """
+    task = os.path.basename(path)
+    if not task.startswith("do_"):
+        return None
+    build_id = os.path.basename(os.path.dirname(path))
+
     text = read_tail(path, DEFAULT_TAIL_BYTES)
     if text is None:
         return None
 
-    build_id = task = status = None
+    status = None
     started_at = ended_at = elapsed_s = None
     for raw_line in text.splitlines():
         line = raw_line.strip()
@@ -361,13 +377,7 @@ def parse_task_stats_file(path: str) -> TaskStats | None:
             m = _ELAPSED_RE.match(line)
             if m:
                 elapsed_s = float(m.group(1))
-        elif build_id is None:
-            m = _TASK_STAT_HEADER_RE.match(line)
-            if m:
-                build_id, task = m.group("build_id"), m.group("task")
 
-    if build_id is None or task is None:
-        return None
     return TaskStats(
         build_id=build_id,
         recipe=_recipe_from_build_id(build_id),

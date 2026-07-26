@@ -225,8 +225,30 @@ def scan(proc_root: str = "/proc", now: float | None = None) -> ProcScanResult:
     for pid, ppid in ppid_of.items():
         children_of.setdefault(ppid, []).append(pid)
 
+    # BitBake's persistent worker forks a child per task; that child keeps
+    # "bitbake-worker" in its cmdline (so it still classifies as "worker")
+    # but renames its own process title (comm) to the recipe name — verified
+    # live on a running build. Without this filter every in-progress task
+    # would double the reported worker count: once for the persistent worker
+    # slot, once for its transient per-task fork. The fork's own descendants
+    # (the task's shell/compiler processes) are still captured, via the DFS
+    # below, as descendants of the persistent worker.
+    worker_pids = {pid for pid, kind, _, _ in interesting if kind == "worker"}
+
+    def _has_worker_ancestor(pid: int) -> bool:
+        seen: set[int] = set()
+        current = ppid_of.get(pid)
+        while current is not None and current not in seen:
+            if current in worker_pids:
+                return True
+            seen.add(current)
+            current = ppid_of.get(current)
+        return False
+
     result = ProcScanResult()
     for pid, kind, comm, cmdline in interesting:
+        if kind == "worker" and _has_worker_ancestor(pid):
+            continue
         entry = _make_entry(proc_root, pid, comm, cmdline, boot_time, now)
         if entry is None:  # vanished mid-scan
             continue

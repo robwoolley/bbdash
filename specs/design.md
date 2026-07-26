@@ -76,6 +76,14 @@ Environment facts this design encodes (verified on this machine 2026-07-26):
   persist.
 - Multiconfig targets (`mc:machine-a:…`) appear in daemon-log `buildTargets`
   and task names; the model carries `mc` as a first-class field.
+- BitBake's persistent per-slot worker forks a child per task; that child
+  keeps `bitbake-worker` in its cmdline (so it still classifies as a worker)
+  but renames its own process title to the recipe name. Uncorrected, this
+  double-counts every busy worker slot — confirmed against a live build,
+  where it also revealed that a fresh task's buildstats file is written
+  incrementally (may hold only `Event: TaskStarted`/`Started:` with no
+  identifying line yet), so task identity must come from the file's path
+  (directory=build_id, filename=task), never from its content.
 
 ## Snapshot schema (v1, sketch)
 
@@ -124,7 +132,13 @@ Degradation contract (R1.5): every field fed by an optional source is
 nullable, and the `sources` map says why it's null (`absent` = feature not
 enabled / file legitimately gone, e.g. no buildstats class, `rm_work` deleted
 task logs; `unreadable` = permission or I/O error). Renderers show gaps as
-"n/a (buildstats disabled)"-style annotations, never as zeros.
+"n/a (buildstats disabled)"-style annotations, never as zeros. The map is
+also level-gated: a key only appears once its source has actually been
+consulted at the requested level (e.g. `buildstats` is absent from the dict
+entirely at L1, not falsely reported `"absent"`, since L1 never reads it).
+
+`shared` only lists a resource once ≥2 builds reference the identical path;
+a build with a unique sstate/downloads dir simply isn't mentioned.
 
 ## State derivation
 

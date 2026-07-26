@@ -29,16 +29,16 @@ with their tests; update `design.md` first when implementation diverges.
 - [x] `artifacts.py`: conf scraper (`local.conf`/`site.conf`/`auto.conf` →
       MACHINE, DISTRO, BB_NUMBER_THREADS, PARALLEL_MAKE, TMPDIR, SSTATE_DIR,
       DL_DIR) with one-pass `${VAR}` expansion.
-- [ ] `collector.collect(roots, level)`: merge procfs + artifacts, derive
+- [x] `collector.collect(roots, level)`: merge procfs + artifacts, derive
       state per design state machine with `state_evidence`; discovery of
       build dirs under roots (glob `conf/bblayers.conf`, bounded depth);
       stale-lock detection; L1/L2/L3 gating of which sources are touched.
-- [ ] Per-build `sources` map + nullable-field degradation (R1.5): absent
+- [x] Per-build `sources` map + nullable-field degradation (R1.5): absent
       buildstats, `rm_work`-deleted logs, rotated console logs all yield
       useful reports with explicit gaps.
-- [ ] Cross-build shared-resource detection (`shared` snapshot section:
+- [x] Cross-build shared-resource detection (`shared` snapshot section:
       sstate cache, downloads dir).
-- [ ] L1 latency check: `collect(level=1)` over all fixtures < 200 ms
+- [x] L1 latency check: `collect(level=1)` over all fixtures < 200 ms
       (pytest guard with generous CI margin).
 
 ### Fixtures
