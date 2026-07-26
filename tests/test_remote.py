@@ -1,0 +1,178 @@
+"""bbdash.remote tests. SSH is never actually invoked here — a fake runner
+stands in for subprocess.run, since there's no reachable SSH host in this
+environment (verified: `ssh localhost` refuses to connect). The fake runner
+executes the real collector.bundle in-process against real fixtures via a
+plain subprocess (python3, not ssh) so the JSON round-trip through
+Snapshot.from_json is still exercised faithfully."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+
+from bbdash.collector.model import BuildState
+from bbdash.config import HostConfig
+from bbdash.remote import (
+    HostResult,
+    build_ssh_argv,
+    collect_hosts,
+    collect_remote,
+    merge_snapshots,
+)
+
+FIXTURES_ROOT = os.path.join(os.path.dirname(__file__), "fixtures")
+
+
+def fixture(name: str) -> str:
+    return os.path.join(FIXTURES_ROOT, name)
+
+
+def test_build_ssh_argv_with_user_and_opts() -> None:
+    host = HostConfig(name="x", host="buildbox.internal", user="ci",
+                       roots=["/srv/a", "/srv/b"], ssh_opts=["-p", "2222"])
+    argv = build_ssh_argv(host, level=2, no_procfs=True)
+    assert argv == [
+        "ssh", "-p", "2222", "ci@buildbox.internal",
+        "python3", "-", "--level", "2",
+        "--root", "/srv/a", "--root", "/srv/b", "--no-procfs",
+    ]
+
+
+def test_build_ssh_argv_no_user() -> None:
+    host = HostConfig(name="x", host="192.168.1.5")
+    argv = build_ssh_argv(host, level=1, no_procfs=False)
+    assert argv[:3] == ["ssh", "192.168.1.5", "python3"]
+
+
+# --- fake runners -------------------------------------------------------
+
+
+def _local_bundle_runner(argv, input_text, timeout):
+    """Stands in for `ssh ... python3 - ARGS`: runs the given args (minus
+    the ssh/host prefix) against a real python3 subprocess fed the actual
+    bundle text, so this exercises the genuine standalone-bundle path."""
+    remote_argv = argv[argv.index("python3"):]  # drop ["ssh", *opts, target]
+    remote_argv[0] = sys.executable
+    return subprocess.run(remote_argv, input=input_text, capture_output=True,
+                           text=True, timeout=timeout)
+
+
+def _failing_runner(argv, input_text, timeout):
+    return subprocess.CompletedProcess(argv, returncode=255, stdout="", stderr="Permission denied")
+
+
+def _timeout_runner(argv, input_text, timeout):
+    raise subprocess.TimeoutExpired(cmd=argv, timeout=timeout)
+
+
+def _garbage_output_runner(argv, input_text, timeout):
+    return subprocess.CompletedProcess(argv, returncode=0, stdout="not json", stderr="")
+
+
+def _missing_ssh_runner(argv, input_text, timeout):
+    raise FileNotFoundError("ssh: command not found")
+
+
+# --- collect_remote -------------------------------------------------------
+
+
+def test_collect_remote_success() -> None:
+    host = HostConfig(name="buildbox", host="unused", roots=[fixture("finished-sample-yocto-sitl")])
+    result = collect_remote(host, level=1, no_procfs=True, runner=_local_bundle_runner)
+    assert result.error is None
+    assert result.snapshot is not None
+    assert result.snapshot.host == "buildbox"  # stamped with configured name
+    build = result.snapshot.builds[0]
+    assert build.state == BuildState.FINISHED
+    assert build.host == "buildbox"
+
+
+def test_collect_remote_nonzero_exit() -> None:
+    host = HostConfig(name="down", host="unreachable")
+    result = collect_remote(host, runner=_failing_runner)
+    assert result.snapshot is None
+    assert "255" in result.error
+    assert "Permission denied" in result.error
+
+
+def test_collect_remote_timeout() -> None:
+    host = HostConfig(name="slow", host="slow.example")
+    result = collect_remote(host, timeout=5.0, runner=_timeout_runner)
+    assert result.snapshot is None
+    assert "timed out" in result.error
+
+
+def test_collect_remote_unparseable_output() -> None:
+    host = HostConfig(name="weird", host="weird.example")
+    result = collect_remote(host, runner=_garbage_output_runner)
+    assert result.snapshot is None
+    assert "could not parse" in result.error
+
+
+def test_collect_remote_ssh_not_found() -> None:
+    host = HostConfig(name="x", host="x.example")
+    result = collect_remote(host, runner=_missing_ssh_runner)
+    assert result.snapshot is None
+    assert "could not run ssh" in result.error
+
+
+# --- collect_hosts (fan-out) ------------------------------------------------
+
+
+def test_collect_hosts_partial_failure_does_not_block_others() -> None:
+    good = HostConfig(name="good", host="unused", roots=[fixture("finished-sample-yocto-sitl")])
+    bad = HostConfig(name="bad", host="unreachable")
+
+    def flaky_runner(argv, input_text, timeout):
+        # Route by target host embedded in argv (index 1 after ["ssh", target, ...]
+        # once opts are empty) -- simpler: just fail every call whose remote
+        # roots list is empty (that's "bad").
+        if "--root" not in argv:
+            return subprocess.CompletedProcess(argv, 255, "", "no route to host")
+        return _local_bundle_runner(argv, input_text, timeout)
+
+    results = collect_hosts([good, bad], level=1, no_procfs=True, runner=flaky_runner)
+    by_name = {r.host.name: r for r in results}
+    assert by_name["good"].error is None
+    assert by_name["good"].snapshot is not None
+    assert by_name["bad"].error is not None
+    assert by_name["bad"].snapshot is None
+
+
+def test_collect_hosts_empty_list() -> None:
+    assert collect_hosts([]) == []
+
+
+# --- merge_snapshots ---------------------------------------------------
+
+
+def test_merge_snapshots_stamps_local_host_and_recomputes_shared() -> None:
+    local_host = HostConfig(name="buildbox-a", host="unused",
+                             roots=[fixture("finished-sample-yocto-sitl")])
+    local_result = collect_remote(local_host, level=1, no_procfs=True,
+                                   runner=_local_bundle_runner)
+    remote_host = HostConfig(name="buildbox-b", host="unused",
+                              roots=[fixture("stale-lock-bitbake-src-checkout")])
+    remote_result = collect_remote(remote_host, level=1, no_procfs=True,
+                                    runner=_local_bundle_runner)
+
+    merged = merge_snapshots([local_result.snapshot, remote_result.snapshot])
+    assert merged.host == "buildbox-a,buildbox-b"
+    assert len(merged.builds) == 2
+    hosts_by_build = {b.build_dir: b.host for b in merged.builds}
+    assert hosts_by_build[fixture("finished-sample-yocto-sitl")] == "buildbox-a"
+    assert hosts_by_build[fixture("stale-lock-bitbake-src-checkout")] == "buildbox-b"
+
+
+def test_merge_snapshots_single() -> None:
+    host = HostConfig(name="only", host="unused", roots=[fixture("finished-sample-yocto-sitl")])
+    result = collect_remote(host, level=1, no_procfs=True, runner=_local_bundle_runner)
+    merged = merge_snapshots([result.snapshot])
+    assert merged.host == "only"
+    assert len(merged.builds) == 1
+
+
+def test_host_result_is_plain_dataclass() -> None:
+    r = HostResult(host=HostConfig(name="x", host="x"), snapshot=None, error="boom")
+    assert r.error == "boom"

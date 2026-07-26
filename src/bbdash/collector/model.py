@@ -128,6 +128,7 @@ class BuildConfig:
 class Build:
     build_dir: str
     root: str | None = None
+    host: str | None = None  # set by bbdash.remote when merging multi-host snapshots
     state: BuildState = BuildState.UNKNOWN
     state_evidence: list[str] = field(default_factory=list)
     server: ServerInfo | None = None

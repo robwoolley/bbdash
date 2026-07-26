@@ -284,7 +284,10 @@ def _collect_build(
     return build
 
 
-def _shared_resources(builds: list[Build]) -> list[SharedResource]:
+def shared_resources(builds: list[Build]) -> list[SharedResource]:
+    """Cross-build sstate/downloads sharing (R3.9). Public so multi-host
+    merges (bbdash.remote) can recompute sharing across combined builds,
+    not just within one collect() call."""
     groups: dict[tuple[str, str], list[str]] = {}
     for b in builds:
         for kind, path in (("sstate", b.config.sstate_dir), ("downloads", b.config.dl_dir)):
@@ -338,5 +341,5 @@ def collect(
         host=hostname or socket.gethostname(),
         collected_at=collected_at,
         builds=builds,
-        shared=_shared_resources(builds),
+        shared=shared_resources(builds),
     )

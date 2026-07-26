@@ -104,8 +104,8 @@ with their tests; update `design.md` first when implementation diverges.
 ## M3 — Remote SSH
 - [x] Build single-file collector export (stdlib-only guarantee pays off);
       `python3 -` transport over `ssh`; JSON Snapshot back.
-- [ ] `hosts` table in config.toml (host, user, roots, ssh opts).
-- [ ] Parallel fan-out with per-host timeout; partial results on failure.
+- [x] `hosts` table in config.toml (host, user, roots, ssh opts).
+- [x] Parallel fan-out with per-host timeout; partial results on failure.
 - [ ] CLI/MCP grow `--host/all-hosts` dimensions; snapshot `host` field used.
 
 ## M4 — Web dashboard
