@@ -1,14 +1,42 @@
 """bbdash command-line interface."""
 
+from __future__ import annotations
+
+import json
+import os
+import time
+from dataclasses import dataclass, field
+
 import typer
+from rich.console import Console
+from rich.live import Live
 
 import bbdash
+from bbdash.collector import collect, find_enclosing_build_dir
+from bbdash.collector.artifacts import parse_buildstats_dir
+from bbdash.collector.model import Snapshot
+from bbdash.config import load_config
+from bbdash.render import build_status_renderable, render_history, render_list, render_status
 
 app = typer.Typer(
     name="bbdash",
     help="BitBake Dashboard — passive monitor for concurrent BitBake builds.",
     no_args_is_help=True,
 )
+console = Console()
+
+EXIT_OK = 0
+EXIT_ERROR = 1
+EXIT_NO_BUILDS = 2
+
+MIN_WATCH_INTERVAL_S = 1.0
+
+
+@dataclass
+class GlobalOpts:
+    json_output: bool = False
+    roots: list[str] = field(default_factory=list)
+    no_procfs: bool = False
 
 
 def _version_callback(value: bool) -> None:
@@ -19,18 +47,154 @@ def _version_callback(value: bool) -> None:
 
 @app.callback()
 def _root(
+    ctx: typer.Context,
+    json_output: bool = typer.Option(False, "--json", help="Emit the Snapshot JSON schema."),
+    root: list[str] = typer.Option(
+        [], "--root", help="Build root to scan (repeatable). Defaults to config file, then cwd."
+    ),
+    no_procfs: bool = typer.Option(
+        False, "--no-procfs", help="Skip the /proc scan; artifact-only, deterministic."
+    ),
     version: bool = typer.Option(
         False, "--version", callback=_version_callback, is_eager=True,
         help="Print the bbdash version and exit.",
     ),
 ) -> None:
-    pass
+    ctx.obj = GlobalOpts(json_output=json_output, roots=root, no_procfs=no_procfs)
 
 
 @app.command()
 def version() -> None:
     """Print the bbdash version."""
     typer.echo(f"bbdash {bbdash.__version__}")
+
+
+def _resolve_roots(opts: GlobalOpts) -> list[str]:
+    if opts.roots:
+        return opts.roots
+    cfg = load_config()
+    if cfg.roots:
+        return cfg.roots
+    return [os.getcwd()]
+
+
+def _emit(snap: Snapshot, opts: GlobalOpts, render) -> None:
+    if opts.json_output:
+        typer.echo(snap.to_json(indent=2))
+    else:
+        render(snap)
+    if not snap.builds:
+        raise typer.Exit(EXIT_NO_BUILDS)
+
+
+@app.command("list")
+def list_builds(ctx: typer.Context) -> None:
+    """One line per discovered build (state, targets, progress)."""
+    opts: GlobalOpts = ctx.obj
+    snap = collect(_resolve_roots(opts), level=1, no_procfs=opts.no_procfs)
+    _emit(snap, opts, lambda s: render_list(s, console))
+
+
+@app.command()
+def status(
+    ctx: typer.Context,
+    dir: str | None = typer.Argument(None, help="Build dir (default: enclosing build of cwd)."),
+    detail: bool = typer.Option(False, "--detail", help="Force L2 detail (already the default)."),
+    fast: bool = typer.Option(False, "--fast", help="Force L1 overview (skip worker/task detail)."),
+) -> None:
+    """Detailed report for one build."""
+    opts: GlobalOpts = ctx.obj
+    start = dir or os.getcwd()
+    target = find_enclosing_build_dir(start)
+    level = 1 if fast and not detail else 2
+
+    if target is not None:
+        snap = collect([target], level=level, no_procfs=opts.no_procfs)
+    else:
+        snap = collect(_resolve_roots(opts) if dir is None else [dir], level=level,
+                        no_procfs=opts.no_procfs)
+        if len(snap.builds) > 1:
+            console.print(
+                f"[yellow]{len(snap.builds)} builds found; specify one:[/yellow]"
+            )
+            render_list(snap, console)
+            raise typer.Exit(EXIT_ERROR)
+
+    if opts.json_output:
+        typer.echo(snap.to_json(indent=2))
+    elif snap.builds:
+        render_status(snap.builds[0], console)
+    if not snap.builds:
+        raise typer.Exit(EXIT_NO_BUILDS)
+
+
+@app.command()
+def watch(
+    ctx: typer.Context,
+    dir: str | None = typer.Argument(None, help="Build dir (default: enclosing build of cwd)."),
+    interval: float = typer.Option(2.0, "--interval", help="Refresh interval in seconds."),
+) -> None:
+    """Live-refreshing view of one build (passive polling only)."""
+    opts: GlobalOpts = ctx.obj
+    interval = max(interval, MIN_WATCH_INTERVAL_S)
+    start = dir or os.getcwd()
+    target = find_enclosing_build_dir(start)
+    roots = [target] if target is not None else (_resolve_roots(opts) if dir is None else [dir])
+
+    try:
+        with Live(console=console, refresh_per_second=1) as live:
+            while True:
+                snap = collect(roots, level=2, no_procfs=opts.no_procfs)
+                if snap.builds:
+                    live.update(build_status_renderable(snap.builds[0]))
+                else:
+                    live.update("no builds found")
+                time.sleep(interval)
+    except KeyboardInterrupt:
+        raise typer.Exit(EXIT_OK) from None
+
+
+@app.command()
+def history(
+    ctx: typer.Context,
+    dir: str | None = typer.Argument(None, help="Build dir (default: enclosing build of cwd)."),
+) -> None:
+    """Past buildstats runs for one build, most recent first (L3).
+
+    Duration is derived from the run's own task timestamps (first Started to
+    last Ended); per-run success/failure is not yet correlated against the
+    matching historical console log (specs/design.md open question) and is
+    left out rather than guessed at.
+    """
+    opts: GlobalOpts = ctx.obj
+    start = dir or os.getcwd()
+    target = find_enclosing_build_dir(start)
+    if target is None:
+        console.print(f"[red]no build dir found under {start}[/red]")
+        raise typer.Exit(EXIT_NO_BUILDS)
+
+    root = os.path.join(target, "tmp", "buildstats")
+    try:
+        run_names = sorted(os.listdir(root), reverse=True)
+    except OSError:
+        run_names = []
+
+    runs = []
+    for name in run_names:
+        tasks = parse_buildstats_dir(os.path.join(root, name))
+        started = [t.started_at for t in tasks if t.started_at is not None]
+        ended = [t.ended_at for t in tasks if t.ended_at is not None]
+        duration_s = (max(ended) - min(started)) if started and ended else None
+        runs.append({"timestamp": name, "task_count": len(tasks), "duration_s": duration_s})
+
+    if opts.json_output:
+        typer.echo(json.dumps({"runs": runs}, indent=2))
+    elif runs:
+        render_history(runs, console)
+    else:
+        console.print("[dim]no buildstats history found[/dim]")
+    if not runs:
+        raise typer.Exit(EXIT_NO_BUILDS)
 
 
 def main() -> None:

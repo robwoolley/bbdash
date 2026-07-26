@@ -81,6 +81,20 @@ def find_build_dirs(root: str, max_depth: int = DEFAULT_MAX_DEPTH) -> list[str]:
     return sorted(found)
 
 
+def find_enclosing_build_dir(start: str) -> str | None:
+    """Walk upward from ``start`` looking for a build dir (conf/bblayers.conf),
+    like ``git`` finding a repo root. Used by ``bbdash status``/``watch``
+    default-to-current-directory behavior (R4.2)."""
+    path = os.path.abspath(start)
+    while True:
+        if os.path.isfile(os.path.join(path, "conf", "bblayers.conf")):
+            return path
+        parent = os.path.dirname(path)
+        if parent == path:
+            return None
+        path = parent
+
+
 def _root_label(build_dir: str) -> str:
     if os.path.basename(build_dir) == "build":
         return os.path.basename(os.path.dirname(build_dir)) or build_dir
@@ -291,11 +305,19 @@ def collect(
     now: float | None = None,
     hostname: str | None = None,
     tail_bytes: int = artifacts.DEFAULT_TAIL_BYTES,
+    no_procfs: bool = False,
 ) -> Snapshot:
     """Collect a Snapshot of every build discovered under ``roots`` plus any
-    build a live bitbake process resolves to, even outside those roots (R2)."""
-    scan_result = procscan.scan(proc_root=proc_root, now=now)
-    by_build_dir = scan_result.by_build_dir()
+    build a live bitbake process resolves to, even outside those roots (R2).
+
+    ``no_procfs=True`` (R4.1) skips the procfs scan entirely — every build's
+    state derivation then falls back to its artifacts alone (no build ever
+    reports as running/parsing/idle-server). Used by the CLI's
+    ``--no-procfs`` flag for deterministic, sandboxable testing.
+    """
+    by_build_dir: dict[str, list[procscan.BitbakeProc]] = {}
+    if not no_procfs:
+        by_build_dir = procscan.scan(proc_root=proc_root, now=now).by_build_dir()
 
     build_dirs: set[str] = set()
     for root in roots:

@@ -69,16 +69,24 @@ with their tests; update `design.md` first when implementation diverges.
       captured mid-build task failure).
 
 ### CLI
-- [ ] `cli.py` with typer: global `--json`, `--root`, `--no-procfs`; exit
+- [x] `cli.py` with typer: global `--json`, `--root`, `--no-procfs`; exit
       codes 0/1/2.
-- [ ] `bbdash list` (L1) + rich table renderer incl. shared-resource marker.
-- [ ] `bbdash status [DIR]` (L2) detailed renderer incl. sstate/downloads
+- [x] `bbdash list` (L1) + rich table renderer incl. shared-resource marker.
+- [x] `bbdash status [DIR]` (L2) detailed renderer incl. sstate/downloads
       dirs and data-gap annotations.
-- [ ] `bbdash history [DIR]` (L3) from buildstats timestamps.
-- [ ] `bbdash watch` (L2; `rich.live`, `--interval`, min 1 s) with
-      remembered file offsets for incremental refresh.
-- [ ] `--detail`/`--fast` level-override flags.
-- [ ] `~/.config/bbdash/config.toml` loading (roots, interval) via `tomllib`.
+- [x] `bbdash history [DIR]` (L3) from buildstats timestamps (task count +
+      duration; per-run outcome correlation against the historical console
+      log is deferred — see design.md open questions).
+- [x] `bbdash watch` (L2; `rich.live`, `--interval`, min 1 s). NOTE: each
+      cycle currently re-runs a full `collect()` rather than memoizing file
+      offsets between cycles — `read_tail`'s bounded reads keep it fast
+      enough at current fixture/build scale, but true incremental reuse
+      (R9.3) is not yet implemented; revisit if `watch` shows up hot in
+      profiling on a much larger build tree.
+- [x] `--detail`/`--fast` level-override flags.
+- [x] `~/.config/bbdash/config.toml` loading (roots, interval) via `tomllib`
+      (with a `tomli` fallback dependency for Python 3.10, where `tomllib`
+      doesn't exist yet).
 - [ ] Docs: README with install (`uv tool install`), usage, JSON schema
       reference.
 - [ ] Manual acceptance run against the two live build dirs (read-only),

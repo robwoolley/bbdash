@@ -206,5 +206,9 @@ Each state carries `state_evidence` so users (and LLMs) can judge confidence.
   `rm_work` mid-read (fall back to buildstats in-flight files).
 - Whether `environ` reading requires same-user (yes; document that bbdash
   reports other users' builds with reduced detail).
-- History outcome inference when console logs rotated away (report
-  `outcome: "unknown"`).
+- History per-run outcome: `bbdash history` (M1) reports task count and
+  duration from buildstats alone; it does not yet correlate each historical
+  run against its matching rotated console log to report success/failure.
+  Worth doing once there's a real need — matching a `tmp/buildstats/<ts>`
+  run to the right `tmp/log/cooker/<machine>/<ts'>.log` requires a
+  timestamp-proximity heuristic since the two aren't the same clock.
