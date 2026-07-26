@@ -87,9 +87,9 @@ with their tests; update `design.md` first when implementation diverges.
 - [x] `~/.config/bbdash/config.toml` loading (roots, interval) via `tomllib`
       (with a `tomli` fallback dependency for Python 3.10, where `tomllib`
       doesn't exist yet).
-- [ ] Docs: README with install (`uv tool install`), usage, JSON schema
+- [x] Docs: README with install (`uv tool install`), usage, JSON schema
       reference.
-- [ ] Manual acceptance run against the two live build dirs (read-only),
+- [x] Manual acceptance run against the two live build dirs (read-only),
       results noted in `specs/acceptance-m1.md`.
 
 ## M2 — MCP server

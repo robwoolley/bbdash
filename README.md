@@ -6,16 +6,84 @@ workers, and tasks — using only `/proc` and read-only build-directory
 artifacts. It never connects to `bitbake.sock` and never interferes with a
 build.
 
-Status: milestone 1 (local CLI) in progress. See [specs/](specs/) for the
-requirements, design, and task plan.
+Status: milestone 1 (local CLI) — collector, CLI, and fixtures done. See
+[specs/](specs/) for the requirements, design, and task plan.
+
+## Install
+
+```console
+$ uv tool install .          # from a checkout
+$ bbdash --version
+```
+
+Or run in place during development: `uv run bbdash ...`.
 
 ## Usage
 
 ```console
-$ uv run bbdash version
-$ uv run bbdash list       # (planned) one line per discovered build
-$ uv run bbdash status DIR # (planned) detailed view of one build
+$ bbdash list                 # one line per discovered build
+$ bbdash status               # detailed view of the build enclosing $PWD
+$ bbdash status DIR           # detailed view of a specific build dir
+$ bbdash status DIR --fast    # L1 overview only (skip worker/task detail)
+$ bbdash watch DIR            # live-refreshing view, Ctrl-C to quit
+$ bbdash history DIR          # past buildstats runs, most recent first
+$ bbdash --json list          # machine-readable Snapshot JSON (see below)
 ```
+
+Global options (before the subcommand): `--root PATH` (repeatable — build
+roots to scan; defaults to `~/.config/bbdash/config.toml`, then `$PWD`),
+`--json`, `--no-procfs` (skip the `/proc` scan; artifact-only, deterministic).
+
+Exit codes: `0` ok, `1` error (e.g. `status` given an ambiguous directory
+containing multiple builds), `2` no builds found — scriptable.
+
+### Config file
+
+`~/.config/bbdash/config.toml`:
+
+```toml
+roots = ["/home/you/yocto/builds"]
+interval = 2.0   # bbdash watch default refresh, seconds
+```
+
+## JSON schema (`--json`)
+
+Every command's `--json` output is a **Snapshot** (`schema_version: 1`,
+`src/bbdash/collector/model.py`):
+
+```jsonc
+{
+  "schema_version": 1,
+  "host": "hostname",
+  "collected_at": "2026-07-26T09:49:00+00:00",
+  "builds": [{
+    "build_dir": "/…/sample-yocto-sitl/build",
+    "root": "sample-yocto-sitl",
+    "state": "running",   // running|parsing|idle-server|finished|failed|stale-lock|unknown
+    "state_evidence": ["server-pid-alive", "…"],
+    "server": {"pid": 292830, "started_at": "…", "cpu_pct": 12.0, "rss_kb": 524288},
+    "targets": ["mc:machine-a:sample-firmware"],
+    "config": {"machine": null, "sstate_dir": "/…/.sstate-cache", "dl_dir": "/…", "...": "…"},
+    "sources": {"procfs": "ok", "cookerdaemon_log": "ok", "buildstats": "absent"},
+    "progress": {"current": 512, "total": 2041},
+    "workers": [{"pid": 293001, "cpu_pct": 95.0, "tasks": [{"recipe": "…", "task": "do_compile"}]}],
+    "recent_tasks": [{"recipe": "…", "task": "…", "outcome": "ok", "duration_s": 12.3}],
+    "errors": [],
+    "buildstats_dir": "tmp/buildstats/20260726134405"
+  }],
+  "shared": [{"kind": "sstate", "path": "/…/.sstate-cache", "builds": ["…", "…"]}]
+}
+```
+
+Fields fed by an optional source (buildstats, console logs, conf vars) are
+nullable; `sources` says why a value is missing (`absent` = not enabled/not
+yet created, `unreadable` = permission/I-O error) rather than leaving you to
+guess whether "null" means "disabled" or "broken". A `sources` key only
+appears once its source was actually consulted at the requested detail level
+— `list` (L1) omits `buildstats` entirely rather than reporting it `absent`.
+
+`schema_version` gates compatibility: additive fields don't bump it, breaking
+changes do.
 
 ## Development
 
@@ -25,6 +93,8 @@ $ uv run pytest
 $ uv run ruff check
 ```
 
-Spec-driven: `specs/tasks.md` is the work queue; `CLAUDE.md` documents the
-hard rules (non-interference with live builds, stdlib-only collector,
-fixture-only tests).
+Spec-driven: `specs/tasks.md` is the work queue; `specs/design.md` has the
+architecture and the environment facts it's built on; `CLAUDE.md` documents
+the hard rules (non-interference with live builds, stdlib-only collector,
+fixture-only tests). `scripts/record-fixture.py` captures a real build
+directory's small artifacts into `tests/fixtures/` for scenario tests.
