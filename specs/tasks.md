@@ -20,7 +20,7 @@ with their tests; update `design.md` first when implementation diverges.
       processes, resolve build dir (cwd → cmdline → environ), build PPID tree
       for worker children; injectable `proc_root`; unit tests on fake proc
       fixture.
-- [ ] `artifacts.py`: cookerdaemon log parser (targets incl. `mc:`, lifecycle
+- [x] `artifacts.py`: cookerdaemon log parser (targets incl. `mc:`, lifecycle
       events, exit) with tail-window reading (never full-file for big logs).
 - [ ] `artifacts.py`: console-latest.log parser (progress `N of M`, task
       NOTEs, ERRORs, Tasks Summary) across all `tmp/log/cooker/<machine>/`.
