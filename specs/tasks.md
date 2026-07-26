@@ -22,7 +22,7 @@ with their tests; update `design.md` first when implementation diverges.
       fixture.
 - [x] `artifacts.py`: cookerdaemon log parser (targets incl. `mc:`, lifecycle
       events, exit) with tail-window reading (never full-file for big logs).
-- [ ] `artifacts.py`: console-latest.log parser (progress `N of M`, task
+- [x] `artifacts.py`: console-latest.log parser (progress `N of M`, task
       NOTEs, ERRORs, Tasks Summary) across all `tmp/log/cooker/<machine>/`.
 - [ ] `artifacts.py`: buildstats parser — latest run dir, in-flight tasks
       (Started without Ended), completed durations, `reduced_proc_stat.log`.

@@ -36,3 +36,7 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Realistic BitBake log fixtures carry long real-world recipe paths.
+"tests/test_console_log.py" = ["E501"]

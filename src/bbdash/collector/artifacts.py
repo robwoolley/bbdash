@@ -13,12 +13,14 @@ grow far larger than any one build's-worth of useful history.
 from __future__ import annotations
 
 import ast
+import glob
 import os
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 DEFAULT_TAIL_BYTES = 256 * 1024
+MAX_RECENT_ERRORS = 10
 
 _LINE_RE = re.compile(r"^(?P<pid>\d+)\s+(?P<time>\d{2}:\d{2}:\d{2}\.\d+)\s+(?P<msg>.*)$")
 _RUNNING_COMMAND_RE = re.compile(r"^Running command (\[.*\])$")
@@ -139,3 +141,129 @@ def parse_cookerdaemon_log(
         info.evidence.append("cookerdaemon exited after last command")
 
     return info
+
+
+_TASK_PROGRESS_RE = re.compile(
+    r"^NOTE: Running (?:noexec )?task (?P<current>\d+) of (?P<total>\d+) \((?P<taskid>.*)\)$"
+)
+_TASKS_SUMMARY_RE = re.compile(
+    r"^NOTE: Tasks Summary: Attempted (?P<attempted>\d+) tasks of which "
+    r"(?P<not_rerun>\d+) didn't need to be rerun and "
+    r"(?:(?P<failed>\d+) failed|all succeeded)\.$"
+)
+# Task ids look like "[mc:<config>:][virtual:<provider>:]<path>/<pn>[_<pv>].bb:<task>"
+_TASK_ID_RE = re.compile(
+    r"^(?:mc:(?P<mc>[^:]+):)?(?:virtual:(?P<virtual>[^:]+):)?"
+    r"(?P<path>[^:]+):(?P<task>do_\w+)$"
+)
+
+
+@dataclass
+class TasksSummary:
+    attempted: int
+    not_rerun: int
+    failed: int
+
+
+@dataclass
+class TaskId:
+    recipe: str
+    task: str
+    mc: str | None = None
+    virtual: str | None = None
+
+
+def parse_task_id(taskid: str) -> TaskId | None:
+    """Parse a bitbake task identifier, e.g. from a "Running task" NOTE line.
+
+    Recipe name is the .bb basename with any trailing ``_<version>`` suffix
+    stripped (best-effort — bitbake doesn't expose PN/PV to log consumers).
+    """
+    m = _TASK_ID_RE.match(taskid)
+    if not m:
+        return None
+    basename = os.path.basename(m.group("path"))
+    if basename.endswith(".bb"):
+        basename = basename[: -len(".bb")]
+    pn, sep, pv = basename.rpartition("_")
+    recipe = pn if sep and pv[:1].isdigit() else basename
+    return TaskId(recipe=recipe, task=m.group("task"), mc=m.group("mc"), virtual=m.group("virtual"))
+
+
+@dataclass
+class ConsoleLogInfo:
+    """Facts extracted from one ``tmp/log/cooker/<machine>/console-latest.log``."""
+
+    machine_dir: str
+    path: str
+    progress: tuple[int, int] | None = None
+    last_taskid: str | None = None
+    recent_errors: list[str] = field(default_factory=list)
+    tasks_summary: TasksSummary | None = None
+    last_activity_at: str | None = None
+
+
+def find_console_logs(build_dir: str) -> list[tuple[str, str]]:
+    """Return (machine_dir, resolved_path) for every console-latest.log under
+    ``tmp/log/cooker/*``. Tolerates a missing tmp/log/cooker tree entirely and
+    dangling symlinks (log rotated away since discovery)."""
+    pattern = os.path.join(build_dir, "tmp", "log", "cooker", "*", "console-latest.log")
+    found = []
+    for link in sorted(glob.glob(pattern)):
+        resolved = os.path.realpath(link)
+        if os.path.isfile(resolved):
+            machine_dir = os.path.basename(os.path.dirname(link))
+            found.append((machine_dir, resolved))
+    return found
+
+
+def parse_console_log(
+    machine_dir: str, path: str, tail_bytes: int = DEFAULT_TAIL_BYTES
+) -> ConsoleLogInfo | None:
+    text = read_tail(path, tail_bytes)
+    if text is None:
+        return None
+
+    info = ConsoleLogInfo(machine_dir=machine_dir, path=path)
+    try:
+        info.last_activity_at = datetime.fromtimestamp(
+            os.path.getmtime(path), tz=timezone.utc
+        ).isoformat(timespec="seconds")
+    except OSError:
+        pass
+
+    for line in text.splitlines():
+        m = _TASK_PROGRESS_RE.match(line)
+        if m:
+            info.progress = (int(m.group("current")), int(m.group("total")))
+            info.last_taskid = m.group("taskid")
+            continue
+
+        m = _TASKS_SUMMARY_RE.match(line)
+        if m:
+            failed = int(m.group("failed")) if m.group("failed") else 0
+            info.tasks_summary = TasksSummary(
+                attempted=int(m.group("attempted")),
+                not_rerun=int(m.group("not_rerun")),
+                failed=failed,
+            )
+            continue
+
+        if line.startswith("ERROR:"):
+            info.recent_errors.append(line)
+            if len(info.recent_errors) > MAX_RECENT_ERRORS:
+                info.recent_errors.pop(0)
+
+    return info
+
+
+def parse_all_console_logs(
+    build_dir: str, tail_bytes: int = DEFAULT_TAIL_BYTES
+) -> list[ConsoleLogInfo]:
+    """Parse every discovered console log; skips any that vanish mid-scan."""
+    logs = []
+    for machine_dir, path in find_console_logs(build_dir):
+        info = parse_console_log(machine_dir, path, tail_bytes)
+        if info is not None:
+            logs.append(info)
+    return logs
