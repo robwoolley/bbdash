@@ -1,0 +1,101 @@
+# BitBake Dashboard (`bbdash`) — Task Plan
+
+Rules: work top-to-bottom within a milestone; check items off as they land
+with their tests; update `design.md` first when implementation diverges.
+
+## M1 — Passive local CLI
+
+### Project scaffolding
+- [x] `uv init` project: `pyproject.toml` (name `bbdash`, console script
+      `bbdash`), `src/` layout, `ruff` + `pytest` config, Python ≥ 3.10.
+- [x] CI-less quality gate: `uv run pytest` and `uv run ruff check` documented
+      in CLAUDE.md.
+
+### Collector core
+- [x] `model.py`: Snapshot/Build/Worker/Task dataclasses, `SCHEMA_VERSION = 1`,
+      `to_json`/`from_json` round-trip test.
+- [x] Stdlib-purity test: importing `bbdash.collector` with third-party
+      imports blocked succeeds.
+- [ ] `procscan.py`: enumerate `/proc`, classify bitbake server/worker/client
+      processes, resolve build dir (cwd → cmdline → environ), build PPID tree
+      for worker children; injectable `proc_root`; unit tests on fake proc
+      fixture.
+- [ ] `artifacts.py`: cookerdaemon log parser (targets incl. `mc:`, lifecycle
+      events, exit) with tail-window reading (never full-file for big logs).
+- [ ] `artifacts.py`: console-latest.log parser (progress `N of M`, task
+      NOTEs, ERRORs, Tasks Summary) across all `tmp/log/cooker/<machine>/`.
+- [ ] `artifacts.py`: buildstats parser — latest run dir, in-flight tasks
+      (Started without Ended), completed durations, `reduced_proc_stat.log`.
+- [ ] `artifacts.py`: conf scraper (`local.conf`/`site.conf`/`auto.conf` →
+      MACHINE, DISTRO, BB_NUMBER_THREADS, PARALLEL_MAKE, TMPDIR, SSTATE_DIR,
+      DL_DIR) with one-pass `${VAR}` expansion.
+- [ ] `collector.collect(roots, level)`: merge procfs + artifacts, derive
+      state per design state machine with `state_evidence`; discovery of
+      build dirs under roots (glob `conf/bblayers.conf`, bounded depth);
+      stale-lock detection; L1/L2/L3 gating of which sources are touched.
+- [ ] Per-build `sources` map + nullable-field degradation (R1.5): absent
+      buildstats, `rm_work`-deleted logs, rotated console logs all yield
+      useful reports with explicit gaps.
+- [ ] Cross-build shared-resource detection (`shared` snapshot section:
+      sstate cache, downloads dir).
+- [ ] L1 latency check: `collect(level=1)` over all fixtures < 200 ms
+      (pytest guard with generous CI margin).
+
+### Fixtures
+- [ ] `scripts/record-fixture.py`: read-only snapshot of a build dir
+      (allow-listed small files) + optional live `/proc` capture to
+      `proc.json`.
+- [ ] Record fixtures from the real trees (READ-ONLY): failed build
+      (`Nothing PROVIDES`), finished build, idle bitbake-setup root, stale
+      lock (`~/Projects/bitbake-src-checkout`); running-build fixture when a live
+      build is available.
+- [ ] Synthesized degradation fixtures: buildstats disabled, `rm_work`
+      mid-build (deleted workdirs/task logs), rotated console logs.
+- [ ] Scenario tests: one test per fixture asserting the derived Build state,
+      targets, progress, tasks.
+
+### CLI
+- [ ] `cli.py` with typer: global `--json`, `--root`, `--no-procfs`; exit
+      codes 0/1/2.
+- [ ] `bbdash list` (L1) + rich table renderer incl. shared-resource marker.
+- [ ] `bbdash status [DIR]` (L2) detailed renderer incl. sstate/downloads
+      dirs and data-gap annotations.
+- [ ] `bbdash history [DIR]` (L3) from buildstats timestamps.
+- [ ] `bbdash watch` (L2; `rich.live`, `--interval`, min 1 s) with
+      remembered file offsets for incremental refresh.
+- [ ] `--detail`/`--fast` level-override flags.
+- [ ] `~/.config/bbdash/config.toml` loading (roots, interval) via `tomllib`.
+- [ ] Docs: README with install (`uv tool install`), usage, JSON schema
+      reference.
+- [ ] Manual acceptance run against the two live build dirs (read-only),
+      results noted in `specs/acceptance-m1.md`.
+
+## M2 — MCP server
+- [ ] Add `mcp` extra; `bbdash mcp` stdio entry point.
+- [ ] Tools: `list_builds`, `build_status`, `list_tasks`, `build_history`,
+      `tail_log(build_dir, n)` — all read-only wrappers over the collector.
+- [ ] MCP tool descriptions written for LLM consumers (units, enums, evidence
+      semantics).
+- [ ] Register/verify with Claude Code (`claude mcp add`), record transcript
+      of example queries in `specs/acceptance-m2.md`.
+
+## M3 — Remote SSH
+- [ ] Build single-file collector export (stdlib-only guarantee pays off);
+      `python3 -` transport over `ssh`; JSON Snapshot back.
+- [ ] `hosts` table in config.toml (host, user, roots, ssh opts).
+- [ ] Parallel fan-out with per-host timeout; partial results on failure.
+- [ ] CLI/MCP grow `--host/all-hosts` dimensions; snapshot `host` field used.
+
+## M4 — Web dashboard
+- [ ] `bbdash serve`: FastAPI, `/api/snapshot`, localhost bind default.
+- [ ] Single-page auto-refresh overview (builds × hosts, task drill-down).
+
+## M5 — Tinfoil inspect (opt-in)
+- [ ] Idle-check guard (refuse if any evidence of an active build).
+- [ ] `bbdash inspect DIR --recipe X` (recipe info, depends) via tinfoil in
+      a subprocess with the build's own bitbake.
+
+## M6 — Event-stream client (research)
+- [ ] Spike: read-only UI handler attach behavior on a scratch build (never
+      on the acceptance trees); document interference findings before any
+      feature work.
