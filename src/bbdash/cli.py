@@ -14,9 +14,9 @@ from rich.live import Live
 import bbdash
 from bbdash.collector import collect, find_enclosing_build_dir
 from bbdash.collector.model import Snapshot
-from bbdash.config import Config, HostConfig, load_config
+from bbdash.config import load_config
 from bbdash.history import list_history
-from bbdash.remote import collect_hosts, merge_snapshots
+from bbdash.remote import collect_merged
 from bbdash.render import build_status_renderable, render_history, render_list, render_status
 
 err_console = Console(stderr=True)
@@ -91,44 +91,18 @@ def _resolve_roots(opts: GlobalOpts) -> list[str]:
     return [os.getcwd()]
 
 
-def _select_hosts(opts: GlobalOpts, cfg: Config) -> list[HostConfig]:
-    if opts.all_hosts:
-        return cfg.hosts
-    if not opts.hosts:
-        return []
-    by_name = {h.name: h for h in cfg.hosts}
-    selected = []
-    for name in opts.hosts:
-        h = by_name.get(name)
-        if h is None:
-            err_console.print(
-                f"[yellow]warning: no host {name!r} in config.toml [[hosts]]; skipping[/yellow]"
-            )
-            continue
-        selected.append(h)
-    return selected
-
-
 def _collect_merged(roots: list[str], level: int, opts: GlobalOpts) -> Snapshot:
-    """Local collect() plus, if --host/--all-hosts was given, every
-    configured remote host's collect_hosts() result, merged into one
-    Snapshot. A host that fails is reported as a warning on stderr and
-    simply omitted from the result (R6.3) — it never fails the command."""
-    local_snap = collect(roots, level=level, no_procfs=opts.no_procfs)
-    cfg = load_config()
-    targets = _select_hosts(opts, cfg)
-    if not targets:
-        return local_snap
-
-    results = collect_hosts(targets, level=level, no_procfs=opts.no_procfs,
-                             timeout=cfg.ssh_timeout)
-    snapshots = [local_snap]
-    for r in results:
-        if r.error is not None:
-            err_console.print(f"[yellow]warning: host {r.host.name!r}: {r.error}[/yellow]")
-        else:
-            snapshots.append(r.snapshot)
-    return merge_snapshots(snapshots)
+    """Local collect() plus, if --host/--all-hosts was given, every matching
+    configured remote host, merged into one Snapshot (shared with MCP/web
+    via bbdash.remote.collect_merged). A host that fails or isn't found is
+    printed as a warning on stderr and simply omitted from the result
+    (R6.3) — it never fails the command."""
+    snap, host_errors = collect_merged(
+        roots, level, no_procfs=opts.no_procfs, host_names=opts.hosts, all_hosts=opts.all_hosts
+    )
+    for name, err in host_errors.items():
+        err_console.print(f"[yellow]warning: host {name!r}: {err}[/yellow]")
+    return snap
 
 
 def _emit(snap: Snapshot, opts: GlobalOpts, render) -> None:

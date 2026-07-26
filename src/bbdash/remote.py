@@ -17,9 +17,10 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+from bbdash.collector import collect
 from bbdash.collector.bundle import build_bundle
 from bbdash.collector.model import Snapshot
-from bbdash.config import DEFAULT_SSH_TIMEOUT_S, HostConfig
+from bbdash.config import DEFAULT_SSH_TIMEOUT_S, Config, HostConfig, load_config
 
 SSHRunner = Callable[[list[str], str, float], "subprocess.CompletedProcess[str]"]
 
@@ -144,3 +145,60 @@ def merge_snapshots(snapshots: list[Snapshot]) -> Snapshot:
         shared=shared_resources(all_builds),
         schema_version=primary.schema_version,
     )
+
+
+def _select_hosts(
+    host_names: list[str] | None, all_hosts: bool, cfg: Config
+) -> tuple[list[HostConfig], dict[str, str]]:
+    if all_hosts:
+        return cfg.hosts, {}
+    if not host_names:
+        return [], {}
+    by_name = {h.name: h for h in cfg.hosts}
+    selected = []
+    errors = {}
+    for name in host_names:
+        h = by_name.get(name)
+        if h is None:
+            errors[name] = "not found in config.toml [[hosts]]"
+        else:
+            selected.append(h)
+    return selected, errors
+
+
+def collect_merged(
+    roots: list[str],
+    level: int = 1,
+    *,
+    no_procfs: bool = False,
+    host_names: list[str] | None = None,
+    all_hosts: bool = False,
+    cfg: Config | None = None,
+    runner: SSHRunner = default_ssh_runner,
+) -> tuple[Snapshot, dict[str, str]]:
+    """The one merge point shared by the CLI, MCP, and web interfaces:
+    local collect() plus, if requested, every matching configured remote
+    host, combined into one Snapshot.
+
+    Returns (merged_snapshot, host_errors) — host_errors maps a requested
+    host's name to why it's missing from the result (unreachable, timed
+    out, bad output, or not found in config.toml); a failing host never
+    raises or blocks the others' results (R6.3), it just isn't in either
+    the snapshot or silently forgotten — it's named in host_errors instead.
+    """
+    cfg = cfg if cfg is not None else load_config()
+    local_snap = collect(roots, level=level, no_procfs=no_procfs)
+
+    targets, host_errors = _select_hosts(host_names, all_hosts, cfg)
+    if not targets:
+        return local_snap, host_errors
+
+    results = collect_hosts(targets, level=level, no_procfs=no_procfs, timeout=cfg.ssh_timeout,
+                             runner=runner)
+    snapshots = [local_snap]
+    for r in results:
+        if r.error is not None:
+            host_errors[r.host.name] = r.error
+        else:
+            snapshots.append(r.snapshot)
+    return merge_snapshots(snapshots), host_errors

@@ -20,7 +20,7 @@ from bbdash.collector import collect, find_enclosing_build_dir
 from bbdash.collector.artifacts import DEFAULT_TAIL_BYTES, find_console_logs, read_tail
 from bbdash.config import load_config
 from bbdash.history import list_history
-from bbdash.remote import collect_hosts, merge_snapshots
+from bbdash.remote import collect_merged
 
 app = FastMCP(
     name="bbdash",
@@ -80,29 +80,12 @@ def list_builds(roots: list[str] | None = None, hosts: list[str] | None = None) 
         "host_errors": {host_name: reason} — check it before assuming the
         result covers every host you asked for.
     """
-    local_snap = collect(roots or _default_roots(), level=1)
-    if not hosts:
-        return local_snap.to_dict()
-
-    cfg = load_config()
-    configured = {h.name: h for h in cfg.hosts}
-    if hosts == ["all"]:
-        targets = cfg.hosts
-        unknown: list[str] = []
-    else:
-        targets = [configured[n] for n in hosts if n in configured]
-        unknown = [n for n in hosts if n not in configured]
-
-    results = collect_hosts(targets, level=1, timeout=cfg.ssh_timeout)
-    snapshots = [local_snap]
-    host_errors = {name: "not found in config.toml [[hosts]]" for name in unknown}
-    for r in results:
-        if r.error is not None:
-            host_errors[r.host.name] = r.error
-        else:
-            snapshots.append(r.snapshot)
-
-    doc = merge_snapshots(snapshots).to_dict()
+    all_hosts = hosts == ["all"]
+    host_names = None if all_hosts or not hosts else hosts
+    snap, host_errors = collect_merged(
+        roots or _default_roots(), level=1, host_names=host_names, all_hosts=all_hosts
+    )
+    doc = snap.to_dict()
     if host_errors:
         doc["host_errors"] = host_errors
     return doc

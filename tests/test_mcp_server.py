@@ -35,15 +35,16 @@ def test_list_builds_no_hosts_omits_host_errors() -> None:
 
 
 def test_list_builds_with_hosts_merges_and_reports_errors(monkeypatch) -> None:
+    import bbdash.remote as remote
     from bbdash.config import Config, HostConfig
     from bbdash.remote import HostResult
 
     good_host = HostConfig(name="good", host="unused")
     bad_host = HostConfig(name="bad", host="unused")
     fake_cfg = Config(hosts=[good_host, bad_host])
-    monkeypatch.setattr(mcp, "load_config", lambda: fake_cfg)
+    monkeypatch.setattr(remote, "load_config", lambda: fake_cfg)
 
-    def fake_collect_hosts(targets, level, timeout):
+    def fake_collect_hosts(targets, level, no_procfs, timeout, runner):
         good_snap = mcp.collect([fixture("stale-lock-bitbake-src-checkout")], level=1)
         good_snap.host = "good"
         for b in good_snap.builds:
@@ -53,7 +54,7 @@ def test_list_builds_with_hosts_merges_and_reports_errors(monkeypatch) -> None:
             HostResult(host=bad_host, snapshot=None, error="connection refused"),
         ]
 
-    monkeypatch.setattr(mcp, "collect_hosts", fake_collect_hosts)
+    monkeypatch.setattr(remote, "collect_hosts", fake_collect_hosts)
 
     doc = mcp.list_builds(roots=[fixture("finished-sample-yocto-sitl")], hosts=["all"])
     assert doc["host_errors"] == {"bad": "connection refused"}
@@ -65,10 +66,10 @@ def test_list_builds_with_hosts_merges_and_reports_errors(monkeypatch) -> None:
 
 
 def test_list_builds_unknown_host_name_reported(monkeypatch) -> None:
+    import bbdash.remote as remote
     from bbdash.config import Config
 
-    monkeypatch.setattr(mcp, "load_config", lambda: Config(hosts=[]))
-    monkeypatch.setattr(mcp, "collect_hosts", lambda targets, level, timeout: [])
+    monkeypatch.setattr(remote, "load_config", lambda: Config(hosts=[]))
 
     doc = mcp.list_builds(roots=[fixture("finished-sample-yocto-sitl")], hosts=["nonexistent"])
     assert doc["host_errors"] == {"nonexistent": "not found in config.toml [[hosts]]"}

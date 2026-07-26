@@ -12,11 +12,12 @@ import subprocess
 import sys
 
 from bbdash.collector.model import BuildState
-from bbdash.config import HostConfig
+from bbdash.config import Config, HostConfig
 from bbdash.remote import (
     HostResult,
     build_ssh_argv,
     collect_hosts,
+    collect_merged,
     collect_remote,
     merge_snapshots,
 )
@@ -176,3 +177,46 @@ def test_merge_snapshots_single() -> None:
 def test_host_result_is_plain_dataclass() -> None:
     r = HostResult(host=HostConfig(name="x", host="x"), snapshot=None, error="boom")
     assert r.error == "boom"
+
+
+# --- collect_merged (the shared CLI/MCP/web merge point) --------------------
+
+
+def test_collect_merged_local_only_no_hosts_requested() -> None:
+    snap, errors = collect_merged([fixture("finished-sample-yocto-sitl")], level=1, no_procfs=True)
+    assert errors == {}
+    assert len(snap.builds) == 1
+    assert snap.builds[0].state == BuildState.FINISHED
+
+
+def test_collect_merged_all_hosts() -> None:
+    good = HostConfig(name="good", host="unused", roots=[fixture("stale-lock-bitbake-src-checkout")])
+    cfg = Config(hosts=[good])
+    snap, errors = collect_merged(
+        [fixture("finished-sample-yocto-sitl")], level=1, no_procfs=True,
+        all_hosts=True, cfg=cfg, runner=_local_bundle_runner,
+    )
+    assert errors == {}
+    states = {b.state for b in snap.builds}
+    assert states == {BuildState.FINISHED, BuildState.STALE_LOCK}
+
+
+def test_collect_merged_named_host_failure_reported_not_raised() -> None:
+    bad = HostConfig(name="bad", host="unreachable")
+    cfg = Config(hosts=[bad])
+    snap, errors = collect_merged(
+        [fixture("finished-sample-yocto-sitl")], level=1, no_procfs=True,
+        host_names=["bad"], cfg=cfg, runner=_failing_runner,
+    )
+    assert errors == {"bad": "ssh exited 255: Permission denied"}
+    assert len(snap.builds) == 1  # local result still present
+
+
+def test_collect_merged_unknown_host_name() -> None:
+    cfg = Config(hosts=[])
+    snap, errors = collect_merged(
+        [fixture("finished-sample-yocto-sitl")], level=1, no_procfs=True,
+        host_names=["ghost"], cfg=cfg,
+    )
+    assert errors == {"ghost": "not found in config.toml [[hosts]]"}
+    assert len(snap.builds) == 1
