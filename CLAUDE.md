@@ -24,6 +24,10 @@ later). Spec-driven: `specs/requirements.md` (what), `specs/design.md` (how),
 - If implementation must diverge from `specs/design.md`, update the spec
   first (or in the same commit), don't let them drift.
 - Commands: `uv run pytest` · `uv run ruff check` · `uv run bbdash …`.
+- Commit after every completed task (tests passing, task checked off in the
+  same commit). Message: professional, explains why not just what;
+  `Signed-off-by: Rob Woolley <rob.woolley@windriver.com>` and
+  `Co-Authored-By: Claude <noreply@anthropic.com>` trailers.
 - Snapshot JSON is a versioned compatibility surface (`SCHEMA_VERSION` in
   `model.py`): additive changes fine; breaking changes bump the version and
   `specs/design.md`.

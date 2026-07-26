@@ -16,7 +16,7 @@ with their tests; update `design.md` first when implementation diverges.
       `to_json`/`from_json` round-trip test.
 - [x] Stdlib-purity test: importing `bbdash.collector` with third-party
       imports blocked succeeds.
-- [ ] `procscan.py`: enumerate `/proc`, classify bitbake server/worker/client
+- [x] `procscan.py`: enumerate `/proc`, classify bitbake server/worker/client
       processes, resolve build dir (cwd → cmdline → environ), build PPID tree
       for worker children; injectable `proc_root`; unit tests on fake proc
       fixture.
