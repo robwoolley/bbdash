@@ -93,12 +93,12 @@ with their tests; update `design.md` first when implementation diverges.
       results noted in `specs/acceptance-m1.md`.
 
 ## M2 — MCP server
-- [ ] Add `mcp` extra; `bbdash mcp` stdio entry point.
-- [ ] Tools: `list_builds`, `build_status`, `list_tasks`, `build_history`,
+- [x] Add `mcp` extra; `bbdash mcp` stdio entry point.
+- [x] Tools: `list_builds`, `build_status`, `list_tasks`, `build_history`,
       `tail_log(build_dir, n)` — all read-only wrappers over the collector.
-- [ ] MCP tool descriptions written for LLM consumers (units, enums, evidence
+- [x] MCP tool descriptions written for LLM consumers (units, enums, evidence
       semantics).
-- [ ] Register/verify with Claude Code (`claude mcp add`), record transcript
+- [x] Register/verify with Claude Code (`claude mcp add`), record transcript
       of example queries in `specs/acceptance-m2.md`.
 
 ## M3 — Remote SSH

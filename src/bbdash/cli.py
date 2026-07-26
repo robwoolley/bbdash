@@ -185,5 +185,20 @@ def history(
         raise typer.Exit(EXIT_NO_BUILDS)
 
 
+@app.command()
+def mcp() -> None:
+    """Run the MCP stdio server for LLM clients (requires the 'mcp' extra)."""
+    try:
+        from bbdash.mcp_server import run as run_mcp_server
+    except ImportError as e:
+        console.print(
+            "[red]MCP support isn't installed.[/red] Run "
+            "`uv sync --extra mcp` (from a checkout) or "
+            "`pip install bbdash[mcp]`."
+        )
+        raise typer.Exit(EXIT_ERROR) from e
+    run_mcp_server()
+
+
 def main() -> None:
     app()

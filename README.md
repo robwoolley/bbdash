@@ -6,8 +6,8 @@ workers, and tasks — using only `/proc` and read-only build-directory
 artifacts. It never connects to `bitbake.sock` and never interferes with a
 build.
 
-Status: milestone 1 (local CLI) — collector, CLI, and fixtures done. See
-[specs/](specs/) for the requirements, design, and task plan.
+Status: milestones 1–2 done (local CLI, MCP server). See [specs/](specs/)
+for the requirements, design, and task plan.
 
 ## Install
 
@@ -84,6 +84,20 @@ appears once its source was actually consulted at the requested detail level
 
 `schema_version` gates compatibility: additive fields don't bump it, breaking
 changes do.
+
+## MCP server (for LLM clients)
+
+```console
+$ uv sync --extra mcp        # or: pip install bbdash[mcp]
+$ claude mcp add bbdash -- uv run --extra mcp bbdash mcp
+```
+
+Exposes 5 read-only tools over stdio — `list_builds`, `build_status`,
+`list_tasks`, `build_history`, `tail_log` — each a thin wrapper over the same
+collector the CLI uses, every one annotated `readOnlyHint=True`,
+`destructiveHint=False`. See `src/bbdash/mcp_server.py` for full tool
+docstrings (units, enums, and what each field means) and
+`specs/acceptance-m2.md` for a verified example transcript.
 
 ## Development
 
