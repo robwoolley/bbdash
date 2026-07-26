@@ -26,7 +26,7 @@ with their tests; update `design.md` first when implementation diverges.
       NOTEs, ERRORs, Tasks Summary) across all `tmp/log/cooker/<machine>/`.
 - [x] `artifacts.py`: buildstats parser — latest run dir, in-flight tasks
       (Started without Ended), completed durations, `reduced_proc_stat.log`.
-- [ ] `artifacts.py`: conf scraper (`local.conf`/`site.conf`/`auto.conf` →
+- [x] `artifacts.py`: conf scraper (`local.conf`/`site.conf`/`auto.conf` →
       MACHINE, DISTRO, BB_NUMBER_THREADS, PARALLEL_MAKE, TMPDIR, SSTATE_DIR,
       DL_DIR) with one-pass `${VAR}` expansion.
 - [ ] `collector.collect(roots, level)`: merge procfs + artifacts, derive

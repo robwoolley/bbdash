@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 DEFAULT_TAIL_BYTES = 256 * 1024
 MAX_RECENT_ERRORS = 10
+CONF_TAIL_BYTES = 1024 * 1024  # conf files are small; this is a defensive cap
 
 _LINE_RE = re.compile(r"^(?P<pid>\d+)\s+(?P<time>\d{2}:\d{2}:\d{2}\.\d+)\s+(?P<msg>.*)$")
 _RUNNING_COMMAND_RE = re.compile(r"^Running command (\[.*\])$")
@@ -445,3 +446,83 @@ def parse_reduced_proc_stat(
             continue
         samples.append(SystemSample(timestamp=ts, user=user, system=system, iowait=iowait))
     return samples
+
+
+# --- conf files ---------------------------------------------------------
+#
+# Naive key = value scrape, deliberately not a bitbake parser: no .bbclass
+# includes, no overrides (:pn-foo etc.), no anonymous python, no full
+# variable graph — just enough to answer "what sstate/downloads dir, what
+# machine" without tinfoil (R3.7/R3.9; never touch tinfoil in default modes).
+# Verified sufficient for bitbake-setup trees, where conf/site.conf carries
+# absolute SSTATE_DIR/DL_DIR and conf/local.conf carries build-specific
+# overrides (BBMULTICONFIG, INHERIT += "rm_work", TCLIBC, ...).
+#
+# Precedence approximates real BitBake include order for these three files
+# (site.conf, then local.conf, then auto.conf, each able to override the
+# last): "=" / ":=" always set; "?=" / "??=" set only if still unset. Any
+# other operator (+=, .=, _append, override syntax, ...) is intentionally
+# left unhandled — such lines are skipped rather than guessed at.
+
+_CONF_LINE_RE = re.compile(
+    r'^(?P<var>[A-Za-z_][A-Za-z0-9_]*)\s*(?P<op>\?\?=|\?=|:=|=)\s*"(?P<value>[^"]*)"\s*$'
+)
+_VAR_REF_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+_CONF_FILE_ORDER = ("site.conf", "local.conf", "auto.conf")
+_CONF_VAR_TO_FIELD = {
+    "MACHINE": "machine",
+    "DISTRO": "distro",
+    "BB_NUMBER_THREADS": "bb_number_threads",
+    "PARALLEL_MAKE": "parallel_make",
+    "TMPDIR": "tmpdir",
+    "SSTATE_DIR": "sstate_dir",
+    "DL_DIR": "dl_dir",
+}
+
+
+@dataclass
+class ConfSummary:
+    """Best-effort conf scrape; field names match model.BuildConfig."""
+
+    machine: str | None = None
+    distro: str | None = None
+    bb_number_threads: str | None = None
+    parallel_make: str | None = None
+    tmpdir: str | None = None
+    sstate_dir: str | None = None
+    dl_dir: str | None = None
+
+
+def _apply_conf_file(path: str, values: dict[str, str], tail_bytes: int) -> None:
+    text = read_tail(path, tail_bytes)
+    if text is None:
+        return
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = _CONF_LINE_RE.match(line)
+        if not m:
+            continue
+        var, op, value = m.group("var"), m.group("op"), m.group("value")
+        if op in ("=", ":="):
+            values[var] = value
+        else:  # "?=" or "??="
+            values.setdefault(var, value)
+
+
+def scrape_build_conf(build_dir: str, tail_bytes: int = CONF_TAIL_BYTES) -> ConfSummary:
+    values: dict[str, str] = {}
+    for fname in _CONF_FILE_ORDER:
+        _apply_conf_file(os.path.join(build_dir, "conf", fname), values, tail_bytes)
+
+    # One-pass ${VAR} expansion using only what we scraped ourselves; a
+    # reference to a variable bbdash didn't track (e.g. ${TOPDIR}) is left
+    # unexpanded rather than guessed at.
+    expanded = {k: _VAR_REF_RE.sub(lambda m: values.get(m.group(1), m.group(0)), v)
+                for k, v in values.items()}
+
+    kwargs = {
+        field: expanded[var] for var, field in _CONF_VAR_TO_FIELD.items() if var in expanded
+    }
+    return ConfSummary(**kwargs)
