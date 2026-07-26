@@ -267,3 +267,181 @@ def parse_all_console_logs(
         if info is not None:
             logs.append(info)
     return logs
+
+
+# --- buildstats -------------------------------------------------------------
+#
+# tmp/buildstats/<YYYYMMDDHHMMSS>/ (one dir per bitbake invocation, timestamp
+# sorts chronologically) contains, per verified live-build layout:
+#   build_stats                        overall "Build Started"/"Elapsed time"
+#                                       blocks, one per multiconfig config
+#   reduced_proc_stat.log               1 Hz host CPU fractions (see below)
+#   reduced_proc_diskstats.log          host disk I/O (not parsed here)
+#   reduced_proc_pressure/{cpu,io,memory}.log   PSI samples (not parsed here)
+#   <pn>-<pv>-r<pr>/do_<task>            per-task stats, one file per task
+#
+# BitBake writes a task's stats file when the task *finishes* (TaskSucceeded
+# or TaskFailed), not incrementally — every file observed on a live build had
+# a trailing "Ended:" line. A file without one is either (a) a task currently
+# executing, caught mid-write during a live scan, or (b) an artifact of some
+# other bitbake version/config; both are reported as in-flight, which is the
+# conservative reading either way.
+#
+# Recipe identifiers differ in shape between sources by design, not by bug:
+# console-log task ids use the recipe *filename* (BPN, e.g. "libffi" from
+# libffi_3.5.2.bb), while buildstats directories use PN (e.g.
+# "libffi-native-3.5.2-r0") — BitBake appends "-native" to PN for native
+# variants without renaming the recipe file. `recipe` here is PN-derived and
+# will carry that suffix; callers that need to correlate with console-log
+# task ids should not assume byte-for-byte equality.
+
+_RECIPE_DIR_RE = re.compile(r"^(?P<rest>.+)-r\d+$")
+_TASK_STAT_HEADER_RE = re.compile(r"^(?P<build_id>.+): (?P<task>do_\S+)$")
+_ELAPSED_RE = re.compile(r"^Elapsed time:\s*([\d.]+)\s*seconds?$")
+
+
+@dataclass
+class TaskStats:
+    build_id: str  # buildstats directory name, e.g. "sample-firmware-1.17.0-r0"
+    recipe: str  # best-effort PN with version/revision stripped
+    task: str
+    started_at: float | None = None  # epoch seconds
+    ended_at: float | None = None  # epoch seconds; None => in-flight
+    status: str | None = None  # "PASSED" | "FAILED" | None (in-flight)
+    elapsed_s: float | None = None
+
+    @property
+    def in_flight(self) -> bool:
+        return self.ended_at is None
+
+
+def find_latest_buildstats_dir(build_dir: str) -> str | None:
+    root = os.path.join(build_dir, "tmp", "buildstats")
+    try:
+        entries = [e for e in os.listdir(root) if os.path.isdir(os.path.join(root, e))]
+    except OSError:
+        return None
+    if not entries:
+        return None
+    return os.path.join(root, sorted(entries)[-1])
+
+
+def _recipe_from_build_id(build_id: str) -> str:
+    m = _RECIPE_DIR_RE.match(build_id)
+    rest = m.group("rest") if m else build_id
+    pn, sep, pv = rest.rpartition("-")
+    return pn if sep and pv[:1].isdigit() else rest
+
+
+def parse_task_stats_file(path: str) -> TaskStats | None:
+    """Parse one buildstats task file. These are small (no rotation risk),
+    so the tail read is a safety cap rather than a routine truncation."""
+    text = read_tail(path, DEFAULT_TAIL_BYTES)
+    if text is None:
+        return None
+
+    build_id = task = status = None
+    started_at = ended_at = elapsed_s = None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("Started:"):
+            try:
+                started_at = float(line.split(":", 1)[1].strip())
+            except ValueError:
+                pass
+        elif line.startswith("Ended:"):
+            try:
+                ended_at = float(line.split(":", 1)[1].strip())
+            except ValueError:
+                pass
+        elif line.startswith("Status:"):
+            status = line.split(":", 1)[1].strip()
+        elif line.startswith("Elapsed time:"):
+            m = _ELAPSED_RE.match(line)
+            if m:
+                elapsed_s = float(m.group(1))
+        elif build_id is None:
+            m = _TASK_STAT_HEADER_RE.match(line)
+            if m:
+                build_id, task = m.group("build_id"), m.group("task")
+
+    if build_id is None or task is None:
+        return None
+    return TaskStats(
+        build_id=build_id,
+        recipe=_recipe_from_build_id(build_id),
+        task=task,
+        started_at=started_at,
+        ended_at=ended_at,
+        status=status,
+        elapsed_s=elapsed_s,
+    )
+
+
+def parse_buildstats_dir(buildstats_dir: str) -> list[TaskStats]:
+    """Parse every per-task stats file under buildstats_dir/<recipe>/do_*."""
+    tasks: list[TaskStats] = []
+    try:
+        names = sorted(os.listdir(buildstats_dir))
+    except OSError:
+        return tasks
+    for name in names:
+        recipe_path = os.path.join(buildstats_dir, name)
+        if name == "reduced_proc_pressure" or not os.path.isdir(recipe_path):
+            continue
+        try:
+            task_files = sorted(os.listdir(recipe_path))
+        except OSError:
+            continue
+        for fname in task_files:
+            if not fname.startswith("do_"):
+                continue
+            stats = parse_task_stats_file(os.path.join(recipe_path, fname))
+            if stats is not None:
+                tasks.append(stats)
+    return tasks
+
+
+@dataclass
+class SystemSample:
+    timestamp: float
+    user: float
+    system: float
+    iowait: float
+
+
+def parse_reduced_proc_stat(
+    path: str, tail_bytes: int = DEFAULT_TAIL_BYTES
+) -> list[SystemSample]:
+    """Parse reduced_proc_stat.log: repeating (timestamp, "u s io", blank)
+    triples. A tail-truncated read may start mid-triple; such a lone leading
+    fragment fails to pair up and is skipped rather than mis-parsed."""
+    text = read_tail(path, tail_bytes)
+    if text is None:
+        return []
+
+    lines = text.splitlines()
+    samples: list[SystemSample] = []
+    i = 0
+    while i < len(lines):
+        ts_line = lines[i].strip()
+        if not ts_line:
+            i += 1
+            continue
+        try:
+            ts = float(ts_line)
+        except ValueError:
+            i += 1
+            continue
+        if i + 1 >= len(lines):
+            break
+        parts = lines[i + 1].split()
+        i += 2
+        if len(parts) != 3:
+            continue
+        try:
+            user, system, iowait = (float(p) for p in parts)
+        except ValueError:
+            continue
+        samples.append(SystemSample(timestamp=ts, user=user, system=system, iowait=iowait))
+    return samples
