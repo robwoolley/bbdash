@@ -144,12 +144,13 @@ def render_status(build: Build, console: Console) -> None:
     console.print(build_status_renderable(build))
 
 
-def render_history(runs: list[dict], console: Console) -> None:
+def render_history(runs: list, console: Console) -> None:
     table = Table(show_edge=False)
     table.add_column("TIMESTAMP")
     table.add_column("TASKS", justify="right")
     table.add_column("DURATION", justify="right")
     for run in runs:
-        duration = f"{run['duration_s']:.1f}s" if run["duration_s"] is not None else "-"
-        table.add_row(run["timestamp"], str(run["task_count"]), duration)
+        duration = f"{run.duration_s:.1f}s" if run.duration_s is not None else "-"
+        marker = " (latest)" if run.is_latest else ""
+        table.add_row(run.timestamp + marker, str(run.task_count), duration)
     console.print(table)

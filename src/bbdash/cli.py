@@ -13,9 +13,9 @@ from rich.live import Live
 
 import bbdash
 from bbdash.collector import collect, find_enclosing_build_dir
-from bbdash.collector.artifacts import parse_buildstats_dir
 from bbdash.collector.model import Snapshot
 from bbdash.config import load_config
+from bbdash.history import list_history
 from bbdash.render import build_status_renderable, render_history, render_list, render_status
 
 app = typer.Typer(
@@ -173,22 +173,10 @@ def history(
         console.print(f"[red]no build dir found under {start}[/red]")
         raise typer.Exit(EXIT_NO_BUILDS)
 
-    root = os.path.join(target, "tmp", "buildstats")
-    try:
-        run_names = sorted(os.listdir(root), reverse=True)
-    except OSError:
-        run_names = []
-
-    runs = []
-    for name in run_names:
-        tasks = parse_buildstats_dir(os.path.join(root, name))
-        started = [t.started_at for t in tasks if t.started_at is not None]
-        ended = [t.ended_at for t in tasks if t.ended_at is not None]
-        duration_s = (max(ended) - min(started)) if started and ended else None
-        runs.append({"timestamp": name, "task_count": len(tasks), "duration_s": duration_s})
+    runs = list_history(target)
 
     if opts.json_output:
-        typer.echo(json.dumps({"runs": runs}, indent=2))
+        typer.echo(json.dumps({"runs": [vars(r) for r in runs]}, indent=2))
     elif runs:
         render_history(runs, console)
     else:
