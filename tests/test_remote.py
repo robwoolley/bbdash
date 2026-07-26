@@ -190,7 +190,8 @@ def test_collect_merged_local_only_no_hosts_requested() -> None:
 
 
 def test_collect_merged_all_hosts() -> None:
-    good = HostConfig(name="good", host="unused", roots=[fixture("stale-lock-bitbake-src-checkout")])
+    good_root = fixture("stale-lock-bitbake-src-checkout")
+    good = HostConfig(name="good", host="unused", roots=[good_root])
     cfg = Config(hosts=[good])
     snap, errors = collect_merged(
         [fixture("finished-sample-yocto-sitl")], level=1, no_procfs=True,

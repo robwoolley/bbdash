@@ -27,8 +27,10 @@ def test_version() -> None:
 
 
 def test_list_finds_all_real_fixtures() -> None:
-    result = runner.invoke(app, ["--no-procfs", *fx("finished-sample-yocto-sitl", "unknown-no-tmp-dir",
-                                                     "stale-lock-bitbake-src-checkout"), "list"])
+    roots = fx(
+        "finished-sample-yocto-sitl", "unknown-no-tmp-dir", "stale-lock-bitbake-src-checkout"
+    )
+    result = runner.invoke(app, ["--no-procfs", *roots, "list"])
     assert result.exit_code == 0
     assert "finished" in result.stdout
     assert "unknown" in result.stdout
@@ -36,7 +38,8 @@ def test_list_finds_all_real_fixtures() -> None:
 
 
 def test_list_json_matches_snapshot_schema() -> None:
-    result = runner.invoke(app, ["--no-procfs", "--json", *fx("finished-sample-yocto-sitl"), "list"])
+    roots = fx("finished-sample-yocto-sitl")
+    result = runner.invoke(app, ["--no-procfs", "--json", *roots, "list"])
     assert result.exit_code == 0
     doc = json.loads(result.stdout)
     assert doc["schema_version"] == 1
