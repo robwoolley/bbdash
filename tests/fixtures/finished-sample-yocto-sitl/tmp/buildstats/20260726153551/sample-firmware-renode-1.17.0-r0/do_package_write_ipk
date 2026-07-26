@@ -1,0 +1,35 @@
+Event: TaskStarted 
+Started: 1785080760.20 
+sample-firmware-renode-1.17.0-r0: do_package_write_ipk
+Elapsed time: 0.39 seconds
+utime: 34
+stime: 8
+cutime: 23
+cstime: 22
+IO rchar: 1733686
+IO wchar: 331119
+IO syscr: 2702
+IO syscw: 239
+IO read_bytes: 933888
+IO write_bytes: 212992
+IO cancelled_write_bytes: 57344
+rusage ru_utime: 0.34408
+rusage ru_stime: 0.08001799999999999
+rusage ru_maxrss: 73936
+rusage ru_minflt: 17160
+rusage ru_majflt: 0
+rusage ru_inblock: 0
+rusage ru_oublock: 248
+rusage ru_nvcsw: 46
+rusage ru_nivcsw: 6
+Child rusage ru_utime: 0.23041699999999998
+Child rusage ru_stime: 0.22044699999999998
+Child rusage ru_maxrss: 72724
+Child rusage ru_minflt: 57077
+Child rusage ru_majflt: 260
+Child rusage ru_inblock: 1824
+Child rusage ru_oublock: 168
+Child rusage ru_nvcsw: 1529
+Child rusage ru_nivcsw: 259
+Status: PASSED 
+Ended: 1785080760.59 

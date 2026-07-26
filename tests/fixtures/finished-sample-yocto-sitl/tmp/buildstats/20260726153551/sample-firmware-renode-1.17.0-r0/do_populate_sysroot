@@ -1,0 +1,35 @@
+Event: TaskStarted 
+Started: 1785080759.39 
+sample-firmware-renode-1.17.0-r0: do_populate_sysroot
+Elapsed time: 0.19 seconds
+utime: 19
+stime: 2
+cutime: 1
+cstime: 1
+IO rchar: 414027
+IO wchar: 255835
+IO syscr: 486
+IO syscw: 145
+IO read_bytes: 20480
+IO write_bytes: 167936
+IO cancelled_write_bytes: 0
+rusage ru_utime: 0.198875
+rusage ru_stime: 0.027842
+rusage ru_maxrss: 76656
+rusage ru_minflt: 12554
+rusage ru_majflt: 0
+rusage ru_inblock: 16
+rusage ru_oublock: 272
+rusage ru_nvcsw: 23
+rusage ru_nivcsw: 4
+Child rusage ru_utime: 0.015629999999999998
+Child rusage ru_stime: 0.014466999999999999
+Child rusage ru_maxrss: 76656
+Child rusage ru_minflt: 5777
+Child rusage ru_majflt: 0
+Child rusage ru_inblock: 24
+Child rusage ru_oublock: 56
+Child rusage ru_nvcsw: 143
+Child rusage ru_nivcsw: 3
+Status: PASSED 
+Ended: 1785080759.58 

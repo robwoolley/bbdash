@@ -1,0 +1,357 @@
+25361 11:35:13.259009 --- Starting bitbake server pid 25361 at 2026-07-25 11:35:13.258995 ---
+25361 11:35:13.259460 Started bitbake server pid 25361
+25361 11:35:13.259568 Entering server connection loop
+25361 11:35:13.259579 Lockfile is: /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.lock
+Socket is /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.sock (True)
+25361 11:35:13.259850 Accepting [<socket.socket fd=4, family=1, type=1, proto=0, laddr=bitbake.sock>] ([])
+25361 11:35:13.260604 Processing Client
+25361 11:35:13.260628 Connecting Client
+25361 11:35:13.260788 Running command ['setFeatures', [2, 1, 4]]
+25361 11:35:13.260808 Sending reply (None, None)
+25361 11:35:13.260840 Command Completed (socket: True)
+25361 11:35:13.261525 Running command ['updateConfig', {'halt': True, 'force': False, 'invalidate_stamp': None, 'dry_run': False, 'dump_signatures': [], 'extra_assume_provided': [], 'profile': [], 'prefile': [], 'postfile': [], 'server_timeout': None, 'nosetscene': False, 'setsceneonly': False, 'skipsetscene': False, 'runall': [], 'runonly': None, 'writeeventlog': None, 'build_verbose_shell': False, 'build_verbose_stdout': False, 'default_loglevel': 20, 'debug_domains': {}}, {'SHELL': '/usr/bin/zsh', 'BB_ENV_PASSTHROUGH_ADDITIONS': 'ALL_PROXY BBPATH_EXTRA BB_LOGCONFIG BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'PWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'LOGNAME': 'builder', 'HOME': '/home/builder', 'BBPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'USER': 'builder', 'PATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'en_US.UTF-8', 'LSCOLORS': 'Gxfxcxdxbxegedabagacad', 'COREPACK_ENABLE_AUTO_PIN': '0', 'SESSION_MANAGER': 'local/buildhost:@/tmp/.ICE-unix/2375,unix/buildhost:/tmp/.ICE-unix/2375', 'QT_ACCESSIBILITY': '1', 'SSH_AGENT_LAUNCHER': 'openssh', 'CLAUDE_CODE_CHILD_SESSION': '1', 'LESS': '-R', 'NVM_INC': '/home/builder/.nvm/versions/node/v24.12.0/include/node', 'XDG_MENU_PREFIX': 'gnome-', 'OE_ADDED_PATHS': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'ZSH_TMUX_AUTOSTARTED': 'true', 'AI_AGENT': 'claude-code_2-1-220_agent', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING': 'true', 'CLAUDE_CODE_SESSION_ID': '6e56f562-6f02-4251-b054-21757bf12e4a', 'LC_ADDRESS': 'en_US.UTF-8', 'CLAUDE_PID': '12343', 'LC_NAME': 'en_US.UTF-8', 'CLAUDE_EFFORT': 'high', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND', 'ELECTRON_RUN_AS_NODE': '1', 'XMODIFIERS': '@im=ibus', 'DESKTOP_SESSION': 'gnome', 'LC_MONETARY': 'en_US.UTF-8', 'CLAUDE_CODE_ENABLE_TASKS': '0', 'GTK_MODULES': 'gail:atk-bridge', 'XDG_SESSION_DESKTOP': 'gnome', 'XDG_SESSION_TYPE': 'wayland', 'COPILOT_OTEL_FILE_EXPORTER_PATH': '/dev/null', 'VSCODE_ESM_ENTRYPOINT': 'vs/workbench/api/node/extensionHostProcess', 'SYSTEMD_EXEC_PID': '2401', 'VSCODE_CODE_CACHE_PATH': '/home/builder/.config/Code/CachedData/8a7abeba6e03ea3af87bfbce9a1b7e48fed567b8', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.IZ7ET3', 'NoDefaultCurrentDirectoryInExePath': '1', 'CLAUDECODE': '1', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'ZSH_TMUX_CONFIG': '/home/builder/.tmux.conf', 'GDM_LANG': 'en_US.UTF-8', 'USERNAME': 'builder', 'CLAUDE_AGENT_SDK_VERSION': '0.3.220', 'LC_PAPER': 'en_US.UTF-8', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'GNOME', 'ZSH_TMUX_AUTOSTART': 'true', '_ZSH_TMUX_FIXED_CONFIG': '/home/builder/.oh-my-zsh/plugins/tmux/tmux.extra.conf', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-b27ec026-1.12-main.sock', 'WAYLAND_DISPLAY': 'wayland-0', 'VSCODE_L10N_BUNDLE_LOCATION': '', 'QTWEBENGINE_DICTIONARIES_PATH': '/usr/share/hunspell-bdic/', 'INVOCATION_ID': 'a6ee52c68c324644bbebad301d7901ea', 'MANAGERPID': '2249', 'CHROME_DESKTOP': 'code.desktop', 'GJS_DEBUG_OUTPUT': 'stderr', 'NVM_DIR': '/home/builder/.nvm', 'GNOME_SETUP_DISPLAY': ':1', 'ZSH_TMUX_AUTOQUIT': 'false', 'XDG_SESSION_CLASS': 'user', 'PYTHONPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/lib:', 'LC_IDENTIFICATION': 'en_US.UTF-8', 'ZSH': '/home/builder/.oh-my-zsh', 'DISPLAY': ':0', 'VSCODE_PID': '7467', 'SHLVL': '1', 'NVM_CD_FLAGS': '-q', 'ZSH_TMUX_AUTOSTART_ONCE': 'true', 'GIT_EDITOR': 'true', 'PAGER': 'less -F -X', 'LC_TELEPHONE': 'en_US.UTF-8', 'QT_IM_MODULE': 'ibus', 'LC_MEASUREMENT': 'en_US.UTF-8', 'VSCODE_CWD': '/home/builder', 'FC_FONTATIONS': '1', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'extensionHost', 'XDG_RUNTIME_DIR': '/run/user/1000', 'ZSH_TMUX_TERM': 'screen', 'CLAUDE_CODE_ENTRYPOINT': 'claude-vscode', 'LC_TIME': 'en_US.UTF-8', 'P9K_SSH': '0', 'MCP_CONNECTION_NONBLOCKING': 'true', 'JOURNAL_STREAM': '8:30670', 'XDG_DATA_DIRS': '/home/builder/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/', 'GDK_BACKEND': 'wayland', 'CLAUDE_CODE_EXECPATH': '/home/builder/.vscode/extensions/anthropic.claude-code-2.1.220-linux-x64/resources/native-binary/claude', 'GDMSESSION': 'gnome', 'APPLICATION_INSIGHTS_NO_STATSBEAT': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'BUILDDIR': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'VSCODE_NLS_CONFIG': '{"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}', 'NVM_BIN': '/home/builder/.nvm/versions/node/v24.12.0/bin', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '7467', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/code.desktop', 'MXC_BIN_DIR': '/usr/share/code/resources/app/node_modules.asar.unpacked/@microsoft/mxc-sdk/bin', 'VSCODE_HANDLES_UNCAUGHT_ERRORS': 'true', 'LC_NUMERIC': 'en_US.UTF-8', 'OLDPWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core', '_': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake-config-build'}, ['/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake-config-build', 'enable-fragment', 'machine/qemuarm']]
+25361 11:35:13.692680 Base config valid
+25361 11:35:13.847840 Sending reply (None, None)
+25361 11:35:13.848064 Command Completed (socket: True)
+25361 11:35:13.848479 Running command ['parseConfiguration']
+25361 11:35:13.849396 Sending reply (None, None)
+25361 11:35:13.849488 Command Completed (socket: True)
+25361 11:35:13.849721 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBMULTICONFIG',), {}]
+25361 11:35:13.849805 Sending reply (None, None)
+25361 11:35:13.849848 Command Completed (socket: True)
+25361 11:35:13.849989 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.850037 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.850075 Command Completed (socket: True)
+25361 11:35:13.857031 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+25361 11:35:13.857133 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+25361 11:35:13.857279 Command Completed (socket: True)
+25361 11:35:13.857509 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+25361 11:35:13.857679 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+25361 11:35:13.857763 Command Completed (socket: True)
+25361 11:35:13.861019 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('OE_FRAGMENTS_PREFIX',), {}]
+25361 11:35:13.861099 Sending reply ('conf/fragments', None)
+25361 11:35:13.861179 Command Completed (socket: True)
+25361 11:35:13.861579 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.861608 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.861659 Command Completed (socket: True)
+25361 11:35:13.862250 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.862279 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.862328 Command Completed (socket: True)
+25361 11:35:13.862992 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.863044 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.863109 Command Completed (socket: True)
+25361 11:35:13.863757 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.863808 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.863870 Command Completed (socket: True)
+25361 11:35:13.864569 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.864613 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.864675 Command Completed (socket: True)
+25361 11:35:13.865097 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.865116 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.865154 Command Completed (socket: True)
+25361 11:35:13.865915 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.865931 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.865959 Command Completed (socket: True)
+25361 11:35:13.866760 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+25361 11:35:13.866792 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+25361 11:35:13.866843 Command Completed (socket: True)
+25361 11:35:13.867505 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('OE_FRAGMENTS_BUILTIN',), {}]
+25361 11:35:13.867557 Sending reply ('machine:MACHINE distro:DISTRO', None)
+25361 11:35:13.867611 Command Completed (socket: True)
+25361 11:35:13.868211 Running command ['clientComplete']
+25361 11:35:13.868278 Registering idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7fa850b31190>>
+25361 11:35:13.868288 Sending reply (True, None)
+25361 11:35:13.868323 Command Completed (socket: True)
+25361 11:35:13.927187 Processing Client
+25361 11:35:13.927280 Disconnecting Client (socket: True)
+25361 11:35:14.264450 Removing idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7fa850b31190>>
+25361 11:35:14.265007 No timeout, exiting.
+25361 11:35:15.266324 Exiting (socket: True)
+25361 11:35:15.271022 Exiting as we could obtain the lock
+27628 11:37:09.928795 --- Starting bitbake server pid 27628 at 2026-07-25 11:37:09.928781 ---
+27628 11:37:09.929242 Started bitbake server pid 27628
+27628 11:37:09.929351 Entering server connection loop
+27628 11:37:09.929363 Lockfile is: /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.lock
+Socket is /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.sock (True)
+27628 11:37:09.929619 Accepting [<socket.socket fd=4, family=1, type=1, proto=0, laddr=bitbake.sock>] ([])
+27628 11:37:09.930109 Processing Client
+27628 11:37:09.930125 Connecting Client
+27628 11:37:09.930289 Running command ['setFeatures', [2, 1]]
+27628 11:37:09.930310 Sending reply (None, None)
+27628 11:37:09.930343 Command Completed (socket: True)
+27628 11:37:09.930873 Running command ['updateConfig', {'halt': True, 'force': False, 'invalidate_stamp': None, 'dry_run': False, 'dump_signatures': [], 'extra_assume_provided': [], 'profile': [], 'prefile': [], 'postfile': [], 'server_timeout': None, 'nosetscene': False, 'setsceneonly': False, 'skipsetscene': False, 'runall': [], 'runonly': None, 'writeeventlog': None, 'build_verbose_shell': False, 'build_verbose_stdout': False, 'default_loglevel': 20, 'debug_domains': {}}, {'HOME': '/home/builder', 'LOGNAME': 'builder', 'PATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'PWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'SHELL': '/usr/bin/zsh', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'USER': 'builder', 'BBPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'BB_ENV_PASSTHROUGH_ADDITIONS': 'ALL_PROXY BBPATH_EXTRA BB_LOGCONFIG BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'LC_ALL': 'en_US.UTF-8', 'CHROME_DESKTOP': 'code.desktop', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'DESKTOP_SESSION': 'gnome', 'DISPLAY': ':0', 'FC_FONTATIONS': '1', 'GDK_BACKEND': 'wayland', 'GDMSESSION': 'gnome', 'GDM_LANG': 'en_US.UTF-8', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/code.desktop', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '7467', 'GJS_DEBUG_OUTPUT': 'stderr', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'GNOME_SETUP_DISPLAY': ':1', 'GTK_MODULES': 'gail:atk-bridge', 'INVOCATION_ID': 'a6ee52c68c324644bbebad301d7901ea', 'JOURNAL_STREAM': '8:30670', 'LANG': 'en_US.UTF-8', 'LC_ADDRESS': 'en_US.UTF-8', 'LC_IDENTIFICATION': 'en_US.UTF-8', 'LC_MEASUREMENT': 'en_US.UTF-8', 'LC_MONETARY': 'en_US.UTF-8', 'LC_NAME': 'en_US.UTF-8', 'LC_NUMERIC': 'en_US.UTF-8', 'LC_PAPER': 'en_US.UTF-8', 'LC_TELEPHONE': 'en_US.UTF-8', 'LC_TIME': 'en_US.UTF-8', 'LESS': '-R', 'LSCOLORS': 'Gxfxcxdxbxegedabagacad', 'MANAGERPID': '2249', 'NVM_BIN': '/home/builder/.nvm/versions/node/v24.12.0/bin', 'NVM_CD_FLAGS': '-q', 'NVM_DIR': '/home/builder/.nvm', 'NVM_INC': '/home/builder/.nvm/versions/node/v24.12.0/include/node', 'OLDPWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core', 'P9K_SSH': '0', 'PAGER': 'less -F -X', 'QTWEBENGINE_DICTIONARIES_PATH': '/usr/share/hunspell-bdic/', 'QT_ACCESSIBILITY': '1', 'QT_IM_MODULE': 'ibus', 'SESSION_MANAGER': 'local/buildhost:@/tmp/.ICE-unix/2375,unix/buildhost:/tmp/.ICE-unix/2375', 'SHLVL': '1', 'SSH_AGENT_LAUNCHER': 'openssh', 'SYSTEMD_EXEC_PID': '2401', 'USERNAME': 'builder', 'VSCODE_CODE_CACHE_PATH': '/home/builder/.config/Code/CachedData/8a7abeba6e03ea3af87bfbce9a1b7e48fed567b8', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'extensionHost', 'VSCODE_CWD': '/home/builder', 'VSCODE_ESM_ENTRYPOINT': 'vs/workbench/api/node/extensionHostProcess', 'VSCODE_HANDLES_UNCAUGHT_ERRORS': 'true', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-b27ec026-1.12-main.sock', 'VSCODE_NLS_CONFIG': '{"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}', 'VSCODE_PID': '7467', 'WAYLAND_DISPLAY': 'wayland-0', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.IZ7ET3', 'XDG_CURRENT_DESKTOP': 'GNOME', 'XDG_DATA_DIRS': '/home/builder/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/', 'XDG_MENU_PREFIX': 'gnome-', 'XDG_RUNTIME_DIR': '/run/user/1000', 'XDG_SESSION_CLASS': 'user', 'XDG_SESSION_DESKTOP': 'gnome', 'XDG_SESSION_TYPE': 'wayland', 'XMODIFIERS': '@im=ibus', 'ZSH': '/home/builder/.oh-my-zsh', 'ZSH_TMUX_AUTOQUIT': 'false', 'ZSH_TMUX_AUTOSTART': 'true', 'ZSH_TMUX_AUTOSTARTED': 'true', 'ZSH_TMUX_AUTOSTART_ONCE': 'true', 'ZSH_TMUX_CONFIG': '/home/builder/.tmux.conf', 'ZSH_TMUX_TERM': 'screen', '_': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake-layers', '_ZSH_TMUX_FIXED_CONFIG': '/home/builder/.oh-my-zsh/plugins/tmux/tmux.extra.conf', 'ELECTRON_RUN_AS_NODE': '1', 'APPLICATION_INSIGHTS_NO_STATSBEAT': 'true', 'MXC_BIN_DIR': '/usr/share/code/resources/app/node_modules.asar.unpacked/@microsoft/mxc-sdk/bin', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND', 'COPILOT_OTEL_FILE_EXPORTER_PATH': '/dev/null', 'NoDefaultCurrentDirectoryInExePath': '1', 'VSCODE_L10N_BUNDLE_LOCATION': '', 'MCP_CONNECTION_NONBLOCKING': 'true', 'CLAUDE_CODE_ENABLE_TASKS': '0', 'CLAUDE_CODE_ENTRYPOINT': 'claude-vscode', 'CLAUDE_AGENT_SDK_VERSION': '0.3.220', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING': 'true', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-220_agent', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/home/builder/.vscode/extensions/anthropic.claude-code-2.1.220-linux-x64/resources/native-binary/claude', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': '6e56f562-6f02-4251-b054-21757bf12e4a', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_PID': '12343', 'CLAUDE_EFFORT': 'high', 'PYTHONPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/lib:', 'OE_ADDED_PATHS': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:', 'BUILDDIR': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build'}, ['/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake-layers', 'show-layers']]
+27628 11:37:10.298141 Base config valid
+27628 11:37:10.308329 Sending reply (None, None)
+27628 11:37:10.308425 Command Completed (socket: True)
+27628 11:37:10.308724 Running command ['parseConfiguration']
+27628 11:37:10.309098 Sending reply (None, None)
+27628 11:37:10.309134 Command Completed (socket: True)
+27628 11:37:10.309346 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBMULTICONFIG',), {}]
+27628 11:37:10.309378 Sending reply (None, None)
+27628 11:37:10.309400 Command Completed (socket: True)
+27628 11:37:10.309547 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+27628 11:37:10.309567 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+27628 11:37:10.309588 Command Completed (socket: True)
+27628 11:37:10.323637 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.323692 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.323750 Command Completed (socket: True)
+27628 11:37:10.323957 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.324022 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.324056 Command Completed (socket: True)
+27628 11:37:10.324730 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.324757 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.324788 Command Completed (socket: True)
+27628 11:37:10.324835 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.324871 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.324894 Command Completed (socket: True)
+27628 11:37:10.325805 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.325817 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.325835 Command Completed (socket: True)
+27628 11:37:10.325876 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.325896 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.325913 Command Completed (socket: True)
+27628 11:37:10.326371 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.326381 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.326397 Command Completed (socket: True)
+27628 11:37:10.326435 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.326451 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.326467 Command Completed (socket: True)
+27628 11:37:10.326754 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.326776 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.326804 Command Completed (socket: True)
+27628 11:37:10.326922 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.326957 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.326986 Command Completed (socket: True)
+27628 11:37:10.327267 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.327291 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.327319 Command Completed (socket: True)
+27628 11:37:10.327424 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.327451 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.327481 Command Completed (socket: True)
+27628 11:37:10.327657 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBPATH',), {}]
+27628 11:37:10.327667 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample', None)
+27628 11:37:10.327685 Command Completed (socket: True)
+27628 11:37:10.328623 Running command ['dataStoreConnectorCmd', 0, 'getVar', ('BBLAYERS',), {}]
+27628 11:37:10.328631 Sending reply ('   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta   /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample   ', None)
+27628 11:37:10.328647 Command Completed (socket: True)
+27628 11:37:10.328689 Running command ['dataStoreConnectorVarHistCmd', 0, 'get_variable_items_files', ('BBFILE_COLLECTIONS',), {}]
+27628 11:37:10.328707 Sending reply ({'core': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/conf/layer.conf', 'sample': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/conf/layer.conf'}, None)
+27628 11:37:10.328726 Command Completed (socket: True)
+27628 11:37:10.329108 Running command ['getLayerPriorities']
+27628 11:37:10.329170 Sending reply ([('core', '^/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/', '^/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/meta/', 5), ('sample', '^/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/', '^/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/meta-sample/', 6)], None)
+27628 11:37:10.329214 Command Completed (socket: True)
+27628 11:37:10.329443 Running command ['clientComplete']
+27628 11:37:10.329490 Registering idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f3b03be6a50>>
+27628 11:37:10.329496 Sending reply (True, None)
+27628 11:37:10.329515 Command Completed (socket: True)
+27628 11:37:10.530150 Processing Client
+27628 11:37:10.530331 Disconnecting Client (socket: True)
+27628 11:37:10.933068 Removing idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f3b03be6a50>>
+27628 11:37:10.933641 No timeout, exiting.
+27628 11:37:11.934931 Exiting (socket: True)
+27628 11:37:11.940184 Exiting as we could obtain the lock
+28118 11:37:41.470868 --- Starting bitbake server pid 28118 at 2026-07-25 11:37:41.470853 ---
+28118 11:37:41.471312 Started bitbake server pid 28118
+28118 11:37:41.471422 Entering server connection loop
+28118 11:37:41.471433 Lockfile is: /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.lock
+Socket is /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.sock (True)
+28118 11:37:41.471666 Accepting [<socket.socket fd=4, family=1, type=1, proto=0, laddr=bitbake.sock>] ([])
+28118 11:37:41.472262 Processing Client
+28118 11:37:41.472287 Connecting Client
+28118 11:37:41.472445 Running command ['setFeatures', [2, 1]]
+28118 11:37:41.472465 Sending reply (None, None)
+28118 11:37:41.472496 Command Completed (socket: True)
+28118 11:37:41.473141 Running command ['updateConfig', {'halt': True, 'force': False, 'invalidate_stamp': None, 'dry_run': False, 'dump_signatures': [], 'extra_assume_provided': [], 'profile': [], 'prefile': [], 'postfile': [], 'server_timeout': None, 'nosetscene': False, 'setsceneonly': False, 'skipsetscene': False, 'runall': [], 'runonly': None, 'writeeventlog': None, 'build_verbose_shell': False, 'build_verbose_stdout': False, 'default_loglevel': 20, 'debug_domains': {}}, {'HOME': '/home/builder', 'LOGNAME': 'builder', 'PATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'PWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'SHELL': '/usr/bin/zsh', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'USER': 'builder', 'BBPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'BB_ENV_PASSTHROUGH_ADDITIONS': 'ALL_PROXY BBPATH_EXTRA BB_LOGCONFIG BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'LC_ALL': 'en_US.UTF-8', 'CHROME_DESKTOP': 'code.desktop', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'DESKTOP_SESSION': 'gnome', 'DISPLAY': ':0', 'FC_FONTATIONS': '1', 'GDK_BACKEND': 'wayland', 'GDMSESSION': 'gnome', 'GDM_LANG': 'en_US.UTF-8', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/code.desktop', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '7467', 'GJS_DEBUG_OUTPUT': 'stderr', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'GNOME_SETUP_DISPLAY': ':1', 'GTK_MODULES': 'gail:atk-bridge', 'INVOCATION_ID': 'a6ee52c68c324644bbebad301d7901ea', 'JOURNAL_STREAM': '8:30670', 'LANG': 'en_US.UTF-8', 'LC_ADDRESS': 'en_US.UTF-8', 'LC_IDENTIFICATION': 'en_US.UTF-8', 'LC_MEASUREMENT': 'en_US.UTF-8', 'LC_MONETARY': 'en_US.UTF-8', 'LC_NAME': 'en_US.UTF-8', 'LC_NUMERIC': 'en_US.UTF-8', 'LC_PAPER': 'en_US.UTF-8', 'LC_TELEPHONE': 'en_US.UTF-8', 'LC_TIME': 'en_US.UTF-8', 'LESS': '-R', 'LSCOLORS': 'Gxfxcxdxbxegedabagacad', 'MANAGERPID': '2249', 'NVM_BIN': '/home/builder/.nvm/versions/node/v24.12.0/bin', 'NVM_CD_FLAGS': '-q', 'NVM_DIR': '/home/builder/.nvm', 'NVM_INC': '/home/builder/.nvm/versions/node/v24.12.0/include/node', 'OLDPWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core', 'P9K_SSH': '0', 'PAGER': 'less -F -X', 'QTWEBENGINE_DICTIONARIES_PATH': '/usr/share/hunspell-bdic/', 'QT_ACCESSIBILITY': '1', 'QT_IM_MODULE': 'ibus', 'SESSION_MANAGER': 'local/buildhost:@/tmp/.ICE-unix/2375,unix/buildhost:/tmp/.ICE-unix/2375', 'SHLVL': '1', 'SSH_AGENT_LAUNCHER': 'openssh', 'SYSTEMD_EXEC_PID': '2401', 'USERNAME': 'builder', 'VSCODE_CODE_CACHE_PATH': '/home/builder/.config/Code/CachedData/8a7abeba6e03ea3af87bfbce9a1b7e48fed567b8', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'extensionHost', 'VSCODE_CWD': '/home/builder', 'VSCODE_ESM_ENTRYPOINT': 'vs/workbench/api/node/extensionHostProcess', 'VSCODE_HANDLES_UNCAUGHT_ERRORS': 'true', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-b27ec026-1.12-main.sock', 'VSCODE_NLS_CONFIG': '{"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}', 'VSCODE_PID': '7467', 'WAYLAND_DISPLAY': 'wayland-0', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.IZ7ET3', 'XDG_CURRENT_DESKTOP': 'GNOME', 'XDG_DATA_DIRS': '/home/builder/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/', 'XDG_MENU_PREFIX': 'gnome-', 'XDG_RUNTIME_DIR': '/run/user/1000', 'XDG_SESSION_CLASS': 'user', 'XDG_SESSION_DESKTOP': 'gnome', 'XDG_SESSION_TYPE': 'wayland', 'XMODIFIERS': '@im=ibus', 'ZSH': '/home/builder/.oh-my-zsh', 'ZSH_TMUX_AUTOQUIT': 'false', 'ZSH_TMUX_AUTOSTART': 'true', 'ZSH_TMUX_AUTOSTARTED': 'true', 'ZSH_TMUX_AUTOSTART_ONCE': 'true', 'ZSH_TMUX_CONFIG': '/home/builder/.tmux.conf', 'ZSH_TMUX_TERM': 'screen', '_': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake', '_ZSH_TMUX_FIXED_CONFIG': '/home/builder/.oh-my-zsh/plugins/tmux/tmux.extra.conf', 'ELECTRON_RUN_AS_NODE': '1', 'APPLICATION_INSIGHTS_NO_STATSBEAT': 'true', 'MXC_BIN_DIR': '/usr/share/code/resources/app/node_modules.asar.unpacked/@microsoft/mxc-sdk/bin', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND', 'COPILOT_OTEL_FILE_EXPORTER_PATH': '/dev/null', 'NoDefaultCurrentDirectoryInExePath': '1', 'VSCODE_L10N_BUNDLE_LOCATION': '', 'MCP_CONNECTION_NONBLOCKING': 'true', 'CLAUDE_CODE_ENABLE_TASKS': '0', 'CLAUDE_CODE_ENTRYPOINT': 'claude-vscode', 'CLAUDE_AGENT_SDK_VERSION': '0.3.220', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING': 'true', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-220_agent', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/home/builder/.vscode/extensions/anthropic.claude-code-2.1.220-linux-x64/resources/native-binary/claude', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': '6e56f562-6f02-4251-b054-21757bf12e4a', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_PID': '12343', 'CLAUDE_EFFORT': 'high', 'PYTHONPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/lib:', 'OE_ADDED_PATHS': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:', 'BUILDDIR': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build'}, ['/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake', '-e']]
+28118 11:37:41.840425 Base config valid
+28118 11:37:41.851776 Sending reply (None, None)
+28118 11:37:41.851921 Command Completed (socket: True)
+28118 11:37:41.852174 Running command ['getVariable', 'BBINCLUDELOGS']
+28118 11:37:41.852251 Sending reply ('yes', None)
+28118 11:37:41.852294 Command Completed (socket: True)
+28118 11:37:41.852456 Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+28118 11:37:41.852486 Sending reply (None, None)
+28118 11:37:41.852520 Command Completed (socket: True)
+28118 11:37:41.852675 Running command ['getSetVariable', 'BB_CONSOLELOG']
+28118 11:37:41.852761 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/tmp/log/cooker/qemuarm/20260725153741.log', None)
+28118 11:37:41.852799 Command Completed (socket: True)
+28118 11:37:41.852876 Running command ['getSetVariable', 'BB_LOGCONFIG']
+28118 11:37:41.852896 Sending reply (None, None)
+28118 11:37:41.852933 Command Completed (socket: True)
+28118 11:37:41.854048 Running command ['getUIHandlerNum']
+28118 11:37:41.854061 Sending reply (1, None)
+28118 11:37:41.854084 Command Completed (socket: True)
+28118 11:37:41.854154 Running command ['setEventMask', 1, 20, {}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished', 'bb.runqueue.PSIEvent']]
+28118 11:37:41.854182 Sending reply (True, None)
+28118 11:37:41.854200 Command Completed (socket: True)
+28118 11:37:41.854237 Running command ['getVariable', 'BB_DEFAULT_TASK']
+28118 11:37:41.854254 Sending reply ('build', None)
+28118 11:37:41.854272 Command Completed (socket: True)
+28118 11:37:41.854299 Running command ['setConfig', 'cmd', 'build']
+28118 11:37:41.854315 Sending reply (None, None)
+28118 11:37:41.854332 Command Completed (socket: True)
+28118 11:37:41.854358 Running command ['getVariable', 'BBTARGETS']
+28118 11:37:41.854370 Sending reply (None, None)
+28118 11:37:41.854386 Command Completed (socket: True)
+28118 11:37:41.854415 Running command ['showEnvironment', None]
+28118 11:37:41.854452 Registering idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f16a2cd69d0>>
+28118 11:37:41.854457 Sending reply (True, None)
+28118 11:37:41.854474 Command Completed (socket: True)
+28118 11:37:42.475913 Base config invalidated
+28118 11:37:42.657567 Base config valid
+28118 11:37:42.760311 Base config invalidated
+28118 11:37:42.935301 Base config valid
+28118 11:37:42.936600 Removing idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f16a2cd69d0>>
+28118 11:37:43.187649 Processing Client
+28118 11:37:43.187821 Disconnecting Client (socket: True)
+28118 11:37:43.188242 No timeout, exiting.
+28118 11:37:44.189486 Exiting (socket: True)
+28118 11:37:44.192109 Exiting as we could obtain the lock
+36731 11:50:48.751869 --- Starting bitbake server pid 36731 at 2026-07-25 11:50:48.751855 ---
+36731 11:50:48.752308 Started bitbake server pid 36731
+36731 11:50:48.752416 Entering server connection loop
+36731 11:50:48.752427 Lockfile is: /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.lock
+Socket is /home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/bitbake.sock (True)
+36731 11:50:48.752699 Accepting [<socket.socket fd=4, family=1, type=1, proto=0, laddr=bitbake.sock>] ([])
+36731 11:50:48.753262 Processing Client
+36731 11:50:48.753278 Connecting Client
+36731 11:50:48.753430 Running command ['setFeatures', [2, 1]]
+36731 11:50:48.753449 Sending reply (None, None)
+36731 11:50:48.753482 Command Completed (socket: True)
+36731 11:50:48.753984 Running command ['updateConfig', {'halt': True, 'force': False, 'invalidate_stamp': None, 'dry_run': False, 'dump_signatures': [], 'extra_assume_provided': [], 'profile': [], 'prefile': [], 'postfile': [], 'server_timeout': None, 'nosetscene': False, 'setsceneonly': False, 'skipsetscene': False, 'runall': [], 'runonly': None, 'writeeventlog': None, 'build_verbose_shell': False, 'build_verbose_stdout': False, 'default_loglevel': 20, 'debug_domains': {}}, {'HOME': '/home/builder', 'LOGNAME': 'builder', 'PATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.nvm/versions/node/v24.12.0/bin:/home/builder/.pixi/bin:/home/builder/bin:/home/builder/.local/bin:/usr/local/bin:/home/builder/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'PWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'SHELL': '/usr/bin/zsh', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'USER': 'builder', 'BBPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build', 'BB_ENV_PASSTHROUGH_ADDITIONS': 'ALL_PROXY BBPATH_EXTRA BB_LOGCONFIG BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'LC_ALL': 'en_US.UTF-8', 'CHROME_DESKTOP': 'code.desktop', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'DESKTOP_SESSION': 'gnome', 'DISPLAY': ':0', 'FC_FONTATIONS': '1', 'GDK_BACKEND': 'wayland', 'GDMSESSION': 'gnome', 'GDM_LANG': 'en_US.UTF-8', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/code.desktop', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '7467', 'GJS_DEBUG_OUTPUT': 'stderr', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'GNOME_SETUP_DISPLAY': ':1', 'GTK_MODULES': 'gail:atk-bridge', 'INVOCATION_ID': 'a6ee52c68c324644bbebad301d7901ea', 'JOURNAL_STREAM': '8:30670', 'LANG': 'en_US.UTF-8', 'LC_ADDRESS': 'en_US.UTF-8', 'LC_IDENTIFICATION': 'en_US.UTF-8', 'LC_MEASUREMENT': 'en_US.UTF-8', 'LC_MONETARY': 'en_US.UTF-8', 'LC_NAME': 'en_US.UTF-8', 'LC_NUMERIC': 'en_US.UTF-8', 'LC_PAPER': 'en_US.UTF-8', 'LC_TELEPHONE': 'en_US.UTF-8', 'LC_TIME': 'en_US.UTF-8', 'LESS': '-R', 'LSCOLORS': 'Gxfxcxdxbxegedabagacad', 'MANAGERPID': '2249', 'NVM_BIN': '/home/builder/.nvm/versions/node/v24.12.0/bin', 'NVM_CD_FLAGS': '-q', 'NVM_DIR': '/home/builder/.nvm', 'NVM_INC': '/home/builder/.nvm/versions/node/v24.12.0/include/node', 'OLDPWD': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core', 'P9K_SSH': '0', 'PAGER': 'less -F -X', 'QTWEBENGINE_DICTIONARIES_PATH': '/usr/share/hunspell-bdic/', 'QT_ACCESSIBILITY': '1', 'QT_IM_MODULE': 'ibus', 'SESSION_MANAGER': 'local/buildhost:@/tmp/.ICE-unix/2375,unix/buildhost:/tmp/.ICE-unix/2375', 'SHLVL': '1', 'SSH_AGENT_LAUNCHER': 'openssh', 'SYSTEMD_EXEC_PID': '2401', 'USERNAME': 'builder', 'VSCODE_CODE_CACHE_PATH': '/home/builder/.config/Code/CachedData/8a7abeba6e03ea3af87bfbce9a1b7e48fed567b8', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'extensionHost', 'VSCODE_CWD': '/home/builder', 'VSCODE_ESM_ENTRYPOINT': 'vs/workbench/api/node/extensionHostProcess', 'VSCODE_HANDLES_UNCAUGHT_ERRORS': 'true', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-b27ec026-1.12-main.sock', 'VSCODE_NLS_CONFIG': '{"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/usr/share/code/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}', 'VSCODE_PID': '7467', 'WAYLAND_DISPLAY': 'wayland-0', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.IZ7ET3', 'XDG_CURRENT_DESKTOP': 'GNOME', 'XDG_DATA_DIRS': '/home/builder/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/', 'XDG_MENU_PREFIX': 'gnome-', 'XDG_RUNTIME_DIR': '/run/user/1000', 'XDG_SESSION_CLASS': 'user', 'XDG_SESSION_DESKTOP': 'gnome', 'XDG_SESSION_TYPE': 'wayland', 'XMODIFIERS': '@im=ibus', 'ZSH': '/home/builder/.oh-my-zsh', 'ZSH_TMUX_AUTOQUIT': 'false', 'ZSH_TMUX_AUTOSTART': 'true', 'ZSH_TMUX_AUTOSTARTED': 'true', 'ZSH_TMUX_AUTOSTART_ONCE': 'true', 'ZSH_TMUX_CONFIG': '/home/builder/.tmux.conf', 'ZSH_TMUX_TERM': 'screen', '_': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake', '_ZSH_TMUX_FIXED_CONFIG': '/home/builder/.oh-my-zsh/plugins/tmux/tmux.extra.conf', 'ELECTRON_RUN_AS_NODE': '1', 'APPLICATION_INSIGHTS_NO_STATSBEAT': 'true', 'MXC_BIN_DIR': '/usr/share/code/resources/app/node_modules.asar.unpacked/@microsoft/mxc-sdk/bin', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND', 'COPILOT_OTEL_FILE_EXPORTER_PATH': '/dev/null', 'NoDefaultCurrentDirectoryInExePath': '1', 'VSCODE_L10N_BUNDLE_LOCATION': '', 'MCP_CONNECTION_NONBLOCKING': 'true', 'CLAUDE_CODE_ENABLE_TASKS': '0', 'CLAUDE_CODE_ENTRYPOINT': 'claude-vscode', 'CLAUDE_AGENT_SDK_VERSION': '0.3.220', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING': 'true', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-220_agent', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/home/builder/.vscode/extensions/anthropic.claude-code-2.1.220-linux-x64/resources/native-binary/claude', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': '6e56f562-6f02-4251-b054-21757bf12e4a', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_PID': '12343', 'CLAUDE_EFFORT': 'high', 'PYTHONPATH': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/lib:', 'OE_ADDED_PATHS': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/openembedded-core/scripts:/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin:', 'BUILDDIR': '/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build'}, ['/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/layers/bitbake/bin/bitbake', 'baremetal-helloworld']]
+36731 11:50:49.114855 Base config valid
+36731 11:50:49.125977 Sending reply (None, None)
+36731 11:50:49.126091 Command Completed (socket: True)
+36731 11:50:49.126306 Running command ['getVariable', 'BBINCLUDELOGS']
+36731 11:50:49.126361 Sending reply ('yes', None)
+36731 11:50:49.126389 Command Completed (socket: True)
+36731 11:50:49.126432 Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+36731 11:50:49.126448 Sending reply (None, None)
+36731 11:50:49.126468 Command Completed (socket: True)
+36731 11:50:49.126502 Running command ['getSetVariable', 'BB_CONSOLELOG']
+36731 11:50:49.126555 Sending reply ('/home/builder/Projects/sample-yocto/bitbake-builds/meta-sample-machine-qemuarm/build/tmp/log/cooker/qemuarm/20260725155048.log', None)
+36731 11:50:49.126580 Command Completed (socket: True)
+36731 11:50:49.126616 Running command ['getSetVariable', 'BB_LOGCONFIG']
+36731 11:50:49.126634 Sending reply (None, None)
+36731 11:50:49.126671 Command Completed (socket: True)
+36731 11:50:49.128074 Running command ['getUIHandlerNum']
+36731 11:50:49.128097 Sending reply (1, None)
+36731 11:50:49.128127 Command Completed (socket: True)
+36731 11:50:49.128315 Running command ['setEventMask', 1, 20, {'BitBake.SigGen.HashEquiv': 19, 'BitBake.RunQueue.PSI': 19, 'BitBake.RunQueue.HashEquiv': 19}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished', 'bb.runqueue.PSIEvent']]
+36731 11:50:49.128346 Sending reply (True, None)
+36731 11:50:49.128375 Command Completed (socket: True)
+36731 11:50:49.128479 Running command ['getVariable', 'BB_DEFAULT_TASK']
+36731 11:50:49.128511 Sending reply ('build', None)
+36731 11:50:49.128541 Command Completed (socket: True)
+36731 11:50:49.128567 Running command ['setConfig', 'cmd', 'build']
+36731 11:50:49.128580 Sending reply (None, None)
+36731 11:50:49.128599 Command Completed (socket: True)
+36731 11:50:49.128699 Running command ['buildTargets', ['baremetal-helloworld'], 'build']
+36731 11:50:49.128748 Registering idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f76e1ee2a50>>
+36731 11:50:49.128755 Sending reply (True, None)
+36731 11:50:49.128781 Command Completed (socket: True)
+36731 11:50:49.753961 Parsing started
+36731 11:50:51.413325 Parse cache valid
+36731 11:51:27.270136 Parsing completed
+--2026-07-25 11:51:28--  http://downloads.yoctoproject.org/releases/uninative/5.1/x86_64-nativesdk-libc-5.1.tar.xz
+Resolving downloads.yoctoproject.org (downloads.yoctoproject.org)... 37.27.135.249, 2a01:4f9:3070:3985::2
+Connecting to downloads.yoctoproject.org (downloads.yoctoproject.org)|37.27.135.249|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 7219084 (6.9M) [application/octet-stream]
+Saving to: ‘/home/builder/Projects/sample-yocto/bitbake-builds/.bitbake-setup-downloads/uninative/2b63a078c26535e0786e87f81ae69509df30f4dce40693004c527bd5e4ab2b85/x86_64-nativesdk-libc-5.1.tar.xz.tmp’
+
+
+2026-07-25 11:51:35 (1.12 MB/s) - ‘/home/builder/Projects/sample-yocto/bitbake-builds/.bitbake-setup-downloads/uninative/2b63a078c26535e0786e87f81ae69509df30f4dce40693004c527bd5e4ab2b85/x86_64-nativesdk-libc-5.1.tar.xz.tmp’ saved [7219084/7219084]
+
+Server refused shutdown.  Remaining client fds: 1
+Client pids: 760848 
+Server will shut down after all clients exit.
+Server refused shutdown.  Remaining client fds: 1
+Client pids: 1078948
+Server will shut down after all clients exit.
+Server refused shutdown.  Remaining client fds: 19
+Client pids: 1080209
+Server will shut down after all clients exit.
+Server refused shutdown.  Remaining client fds: 1
+Client pids: 1080209
+Server will shut down after all clients exit.
+36731 11:51:46.552017 Registering idle function <function BBCooker.buildTargets.<locals>.buildTargetsIdle at 0x7f76d7a85a80>
+36731 11:51:46.552082 Removing idle function <bound method Command.runAsyncCommand of <bb.command.Command object at 0x7f76e1ee2a50>>
+36731 12:18:43.214884 Running command ['ping']
+36731 12:18:43.215190 Sending reply ('Still alive!', None)
+36731 12:18:43.215760 Command Completed (socket: True)
+36731 12:22:05.898632 Running command ['ping']
+36731 12:22:05.898689 Sending reply ('Still alive!', None)
+36731 12:22:05.898781 Command Completed (socket: True)
+36731 14:04:36.595142 Running command ['ping']
+36731 14:04:36.595439 Sending reply ('Still alive!', None)
+36731 14:04:36.595854 Command Completed (socket: True)
+36731 15:24:51.497084 Running command ['ping']
+36731 15:24:51.497444 Sending reply ('Still alive!', None)
+36731 15:24:51.498079 Command Completed (socket: True)
+36731 18:42:47.052994 Running command ['ping']
+36731 18:42:47.053295 Sending reply ('Still alive!', None)
+36731 18:42:47.053415 Command Completed (socket: True)
+36731 18:44:02.773486 Running command ['ping']
+36731 18:44:02.773620 Sending reply ('Still alive!', None)
+36731 18:44:02.773886 Command Completed (socket: True)
+36731 18:45:02.898498 Running command ['ping']
+36731 18:45:02.898555 Sending reply ('Still alive!', None)
+36731 18:45:02.898666 Command Completed (socket: True)
+36731 18:46:03.016846 Running command ['ping']
+36731 18:46:03.017522 Sending reply ('Still alive!', None)
+36731 18:46:03.017896 Command Completed (socket: True)
+36731 18:47:03.121570 Running command ['ping']
+36731 18:47:03.121627 Sending reply ('Still alive!', None)
+36731 18:47:03.121724 Command Completed (socket: True)
+36731 18:48:03.274026 Running command ['ping']
+36731 18:48:03.274086 Sending reply ('Still alive!', None)
+36731 18:48:03.274196 Command Completed (socket: True)
+36731 18:49:03.390219 Running command ['ping']
+36731 18:49:03.391339 Sending reply ('Still alive!', None)
+36731 18:49:03.391925 Command Completed (socket: True)
+36731 18:50:03.513140 Running command ['ping']
+36731 18:50:03.513584 Sending reply ('Still alive!', None)
+36731 18:50:03.513726 Command Completed (socket: True)
+36731 18:51:03.652646 Running command ['ping']
+36731 18:51:03.653790 Sending reply ('Still alive!', None)
+36731 18:51:03.653951 Command Completed (socket: True)
+36731 18:52:03.789685 Running command ['ping']
+36731 18:52:03.791090 Sending reply ('Still alive!', None)
+36731 18:52:03.791677 Command Completed (socket: True)
+36731 18:53:03.872636 Running command ['ping']
+36731 18:53:03.872693 Sending reply ('Still alive!', None)
+36731 18:53:03.872802 Command Completed (socket: True)
+36731 18:54:04.010258 Running command ['ping']
+36731 18:54:04.010317 Sending reply ('Still alive!', None)
+36731 18:54:04.010419 Command Completed (socket: True)
+36731 18:55:04.097029 Running command ['ping']
+36731 18:55:04.194896 Sending reply ('Still alive!', None)
+36731 18:55:04.195120 Command Completed (socket: True)
+36731 18:56:04.332786 Running command ['ping']
+36731 18:56:04.333023 Sending reply ('Still alive!', None)
+36731 18:56:04.334688 Command Completed (socket: True)
+36731 18:57:04.460688 Running command ['ping']
+36731 18:57:04.460745 Sending reply ('Still alive!', None)
+36731 18:57:04.460839 Command Completed (socket: True)
+36731 18:58:04.579748 Running command ['ping']
+36731 18:58:04.580486 Sending reply ('Still alive!', None)
+36731 18:58:04.580609 Command Completed (socket: True)
+36731 18:59:04.689546 Running command ['ping']
+36731 18:59:04.690368 Sending reply ('Still alive!', None)
+36731 18:59:04.690989 Command Completed (socket: True)
+36731 19:00:04.794913 Running command ['ping']
+36731 19:00:04.795244 Sending reply ('Still alive!', None)
+36731 19:00:04.795365 Command Completed (socket: True)
+36731 19:01:04.898029 Running command ['ping']
+36731 19:01:04.898086 Sending reply ('Still alive!', None)
+36731 19:01:04.898191 Command Completed (socket: True)
+36731 19:02:04.983888 Running command ['ping']
+36731 19:02:04.983970 Sending reply ('Still alive!', None)
+36731 19:02:04.984111 Command Completed (socket: True)
+36731 19:03:42.509024 Removing idle function <function BBCooker.buildTargets.<locals>.buildTargetsIdle at 0x7f76d7a85a80> at idleFinish
+36731 19:03:42.788248 Processing Client
+36731 19:03:42.793630 Disconnecting Client (socket: True)
+36731 19:03:42.826233 Parse cache invalidated
+36731 19:03:42.826469 No timeout, exiting.
+36731 19:03:43.827030 Exiting (socket: True)
+36731 19:03:44.022663 Exiting as we could obtain the lock

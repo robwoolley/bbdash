@@ -1,0 +1,35 @@
+Event: TaskStarted 
+Started: 1785080760.79 
+sample-firmware-renode-1.17.0-r0: do_rm_work
+Elapsed time: 0.95 seconds
+utime: 10
+stime: 1
+cutime: 9
+cstime: 83
+IO rchar: 683684
+IO wchar: 84318
+IO syscr: 1047
+IO syscw: 94
+IO read_bytes: 8192
+IO write_bytes: 40960
+IO cancelled_write_bytes: 91578368
+rusage ru_utime: 0.106238
+rusage ru_stime: 0.011804
+rusage ru_maxrss: 78532
+rusage ru_minflt: 11025
+rusage ru_majflt: 0
+rusage ru_inblock: 8
+rusage ru_oublock: 56
+rusage ru_nvcsw: 5
+rusage ru_nivcsw: 3
+Child rusage ru_utime: 0.090973
+Child rusage ru_stime: 0.8362069999999999
+Child rusage ru_maxrss: 78524
+Child rusage ru_minflt: 11343
+Child rusage ru_majflt: 1
+Child rusage ru_inblock: 8
+Child rusage ru_oublock: 24
+Child rusage ru_nvcsw: 334
+Child rusage ru_nivcsw: 16
+Status: PASSED 
+Ended: 1785080761.74 

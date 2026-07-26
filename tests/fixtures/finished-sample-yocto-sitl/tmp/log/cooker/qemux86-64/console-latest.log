@@ -1,0 +1,1278 @@
+NOTE: Resolving any missing task queue dependencies
+NOTE: Resolving any missing task queue dependencies
+NOTE: Resolving any missing task queue dependencies
+NOTE: Resolving any missing task queue dependencies
+NOTE: Resolving any missing task queue dependencies
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration (mc:):
+BB_VERSION           = "2.18.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-oe-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "nodistro"
+DISTRO_VERSION       = "nodistro.0"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "sample:b5a6cada82d7ffb362bda9081c354dcc0b6ee264"
+meta-oe              
+meta-python          = "sample:af8b6d6b2f0b11595b0a0d5b82efa3129d52a628"
+meta-sample             = "sample:e29ea8ec1f2a2dcb132ab515bd740b4111f46fa9"
+
+
+Build Configuration (mc:machine-a):
+BB_VERSION           = "2.18.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "arm-oe-eabi"
+MACHINE              = "machine-a"
+SDKMACHINE           = "x86_64"
+DISTRO               = "nodistro"
+DISTRO_VERSION       = "nodistro.0"
+TUNE_FEATURES        = "armv7em cortexm7 fpv5d16 callconvention-hard"
+meta                 = "sample:b5a6cada82d7ffb362bda9081c354dcc0b6ee264"
+meta-oe              
+meta-python          = "sample:af8b6d6b2f0b11595b0a0d5b82efa3129d52a628"
+meta-sample             = "sample:e29ea8ec1f2a2dcb132ab515bd740b4111f46fa9"
+
+
+Build Configuration (mc:machine-a-io):
+BB_VERSION           = "2.18.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "arm-oe-eabi"
+MACHINE              = "machine-a-io"
+SDKMACHINE           = "x86_64"
+DISTRO               = "nodistro"
+DISTRO_VERSION       = "nodistro.0"
+TUNE_FEATURES        = "armv7m cortexm3"
+meta                 = "sample:b5a6cada82d7ffb362bda9081c354dcc0b6ee264"
+meta-oe              
+meta-python          = "sample:af8b6d6b2f0b11595b0a0d5b82efa3129d52a628"
+meta-sample             = "sample:e29ea8ec1f2a2dcb132ab515bd740b4111f46fa9"
+
+Sstate summary: Wanted 379 Local 367 Mirrors 0 Missed 12 Current 870 (96% match, 99% complete)
+NOTE: Executing Tasks
+NOTE: Running setscene task 871 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-cffi_2.0.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 872 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/quilt/quilt-native_0.69.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 873 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pysocks_1.7.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 874 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-urllib3_2.6.3.bb:do_create_spdx_setscene)
+NOTE: recipe quilt-native-0.69-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 875 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/dwarfsrcfiles/dwarfsrcfiles.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 877 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-dateutil_2.9.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 878 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-typing-extensions_4.15.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 880 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-idna_3.11.bb:do_create_spdx_setscene)
+NOTE: recipe python3-cffi-native-2.0.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pysocks-native-1.7.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe quilt-native-0.69-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 881 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/patch/patch_2.8.bb:do_create_spdx_setscene)
+NOTE: recipe python3-cffi-native-2.0.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-urllib3-native-2.6.3-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 882 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm-project-source.bb:do_create_package_spdx_setscene)
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-dateutil-native-2.9.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-typing-extensions-native-4.15.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-idna-native-3.11-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pysocks-native-1.7.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 884 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyparsing_3.3.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-urllib3-native-2.6.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_create_package_spdx_setscene: Started
+NOTE: Running setscene task 885 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-certifi_2026.2.25.bb:do_create_spdx_setscene)
+NOTE: recipe patch-native-2.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 886 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/pseudo/pseudo_git.bb:do_create_spdx_setscene)
+NOTE: recipe python3-dateutil-native-2.9.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 887 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rpds-py_0.30.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-typing-extensions-native-4.15.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 888 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pycparser_3.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-idna-native-3.11-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 890 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pyparsing-native-3.3.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_create_package_spdx_setscene: Succeeded
+NOTE: Running setscene task 891 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-attrs_25.4.0.bb:do_create_spdx_setscene)
+NOTE: recipe patch-native-2.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 893 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-distro_1.9.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-certifi-native-2026.2.25-r0: task do_create_spdx_setscene: Started
+NOTE: recipe pseudo-native-1.9.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pycparser-native-3.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libxcb-native-1.17.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pyparsing-native-3.3.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-rpds-py-native-0.30.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 895 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonpointer_3.0.0.bb:do_create_spdx_setscene)
+NOTE: recipe pseudo-native-1.9.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-certifi-native-2026.2.25-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 896 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-kiwisolver_1.5.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 897 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pycparser-native-3.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 898 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonschema-specifications_2025.9.1.bb:do_create_spdx_setscene)
+NOTE: recipe libxcb-native-1.17.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 899 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-ninja-syntax_1.7.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-distro-native-1.9.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-attrs-native-25.4.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-rpds-py-native-0.30.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 900 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jsonpointer-native-3.0.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-distro-native-1.9.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-pillow-native-12.2.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-kiwisolver-native-1.5.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 901 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_4.20.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jsonschema-specifications-native-2025.9.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-ninja-syntax-native-1.7.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-attrs-native-25.4.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 902 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pillow-native-12.2.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 903 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-markupsafe_3.0.3.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jsonschema-specifications-native-2025.9.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 904 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rfc3339-validator_0.1.4.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jsonpointer-native-3.0.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-ninja-syntax-native-1.7.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-kiwisolver-native-1.5.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 905 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 907 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-chardet_6.0.0.post1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 908 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-mpmath_1.4.1.bb:do_create_spdx_setscene)
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libxau-native-1_1.0.12-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-markupsafe-native-3.0.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libpthread-stubs-native-0.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-rfc3339-validator-native-0.1.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-chardet-native-6.0.0.post1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 909 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-referencing_0.37.0.bb:do_create_spdx_setscene)
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 910 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cycler_0.12.1.bb:do_create_spdx_setscene)
+NOTE: recipe libxau-native-1_1.0.12-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-mpmath-native-1.4.1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 912 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pytz_2026.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-markupsafe-native-3.0.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 913 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-webcolors_25.10.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-chardet-native-6.0.0.post1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-rfc3339-validator-native-0.1.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe libpthread-stubs-native-0.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 915 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pyserial_3.5.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 916 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/lua/lua_5.5.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 917 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-devtools/python/python3-kconfiglib_14.1.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-referencing-native-0.37.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-mpmath-native-1.4.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-cycler-native-0.12.1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 919 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-lxml_6.0.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-webcolors-native-25.10.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pytz-native-2026.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pyserial-native-3.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-kconfiglib-native-14.1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-referencing-native-0.37.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-cycler-native-0.12.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 920 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rfc3987_1.3.8.bb:do_create_spdx_setscene)
+NOTE: recipe lua-native-5.5.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 921 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-graphics/openjpeg/openjpeg_2.5.4.bb:do_create_spdx_setscene)
+NOTE: recipe python3-webcolors-native-25.10.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-lxml-native-6.0.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 922 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/ros/pyros-genmsg_0.6.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pyserial-native-3.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-pytz-native-2026.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 923 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-coverage_7.13.5.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 924 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe lua-native-5.5.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-kconfiglib-native-14.1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 925 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-numpy_2.4.3.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 926 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-sympy_1.14.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-rfc3987-native-1.3.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-lxml-native-6.0.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 929 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pkgconfig_1.6.0.bb:do_create_spdx_setscene)
+NOTE: recipe openjpeg-native-2.5.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe pyros-genmsg-native-0.6.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-sympy-native-1.14.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-coverage-native-7.13.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-rfc3987-native-1.3.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 930 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm-project-source.bb:do_create_spdx_setscene)
+NOTE: recipe openjpeg-native-2.5.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 931 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-psutil_7.2.2.bb:do_create_spdx_setscene)
+NOTE: recipe pyros-genmsg-native-0.6.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 932 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pdm-backend_2.4.7.bb:do_create_spdx_setscene)
+NOTE: recipe python3-numpy-native-2.4.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 933 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-cerberus_1.3.8.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pkgconfig-native-1.6.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-sympy-native-1.14.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 934 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonschema_4.26.0.bb:do_create_spdx_setscene)
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-coverage-native-7.13.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 935 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pycryptodome_3.23.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pkgconfig-native-1.6.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 937 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-toml_0.10.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-numpy-native-2.4.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 938 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-support/lcms/lcms_2.18.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pdm-backend-native-2.4.7-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-psutil-native-7.2.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cerberus-native-1.3.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-jsonschema-native-4.26.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 939 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-lark-parser_0.7.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pycryptodome-native-3.23.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-psutil-native-7.2.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 940 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-argcomplete_3.6.3.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jsonschema-native-4.26.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 941 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pdm-backend-native-2.4.7-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 942 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/pymavlink_2.4.15.bb:do_create_spdx_setscene)
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe lcms-native-2.18-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cerberus-native-1.3.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 943 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pycryptodome-native-3.23.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 944 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-meson-python_0.19.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-lark-parser-native-0.7.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 945 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/pyulog_1.2.3.bb:do_create_spdx_setscene)
+NOTE: recipe pymavlink-native-2.4.15-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-argcomplete-native-3.6.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-jinja2-native-3.1.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe lcms-native-2.18-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 946 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pygments_2.19.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-lark-parser-native-0.7.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 947 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_create_spdx_setscene)
+NOTE: recipe libxdmcp-native-1_1.1.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe pymavlink-native-2.4.15-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-meson-python-native-0.19.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 948 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-matplotlib_3.10.8.bb:do_create_spdx_setscene)
+NOTE: recipe python3-jinja2-native-3.1.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 949 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-maturin_1.12.4.bb:do_create_spdx_setscene)
+NOTE: recipe pyulog-native-1.2.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-argcomplete-native-3.6.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 950 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/popt/popt_1.19.bb:do_create_spdx_setscene)
+NOTE: recipe libxdmcp-native-1_1.1.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 951 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.194.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pygments-native-2.19.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xcb-proto-native-1.17.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-meson-python-native-0.19.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 952 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/opencyphal/nunavut_2.3.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pygments-native-2.19.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 953 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cppy_1.3.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-matplotlib-native-3.10.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe pyulog-native-1.2.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 956 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_4.20.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe popt-native-1.19-r0: task do_create_spdx_setscene: Started
+NOTE: recipe elfutils-native-0.194-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xcb-proto-native-1.17.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 959 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pip_26.0.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-matplotlib-native-3.10.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 961 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/file/file_5.47.bb:do_create_spdx_setscene)
+NOTE: recipe nunavut-native-2.3.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe popt-native-1.19-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-cppy-native-1.3.1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 962 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-empy_3.3.2.bb:do_create_spdx_setscene)
+NOTE: recipe elfutils-native-0.194-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 965 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_create_spdx_setscene)
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe nunavut-native-2.3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 966 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pybind11_3.0.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pip-native-26.0.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-maturin-native-1.12.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cppy-native-1.3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 967 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-poetry-core_2.3.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-empy-native-3.3.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe file-native-5.47-r0: task do_create_spdx_setscene: Started
+NOTE: recipe readline-native-8.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pip-native-26.0.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 970 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyyaml_6.0.3.bb:do_create_spdx_setscene)
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-maturin-native-1.12.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 972 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-six_1.17.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 973 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.32.5.bb:do_create_spdx_setscene)
+NOTE: recipe file-native-5.47-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-empy-native-3.3.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 975 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-multimedia/libtiff/tiff_4.7.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 979 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-util/util-macros_1.20.2.bb:do_create_spdx_setscene)
+NOTE: recipe readline-native-8.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 980 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools-rust_1.12.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pybind11-native-3.0.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-poetry-core-native-2.3.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-requests-native-2.32.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pyyaml-native-6.0.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe tiff-native-4.7.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe util-macros-native-1_1.20.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pybind11-native-3.0.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 982 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-metadata_0.11.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-six-native-1.17.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-poetry-core-native-2.3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 986 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-requests-native-2.32.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 989 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cmake_4.3.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-six-native-1.17.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe tiff-native-4.7.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-setuptools-rust-native-1.12.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 991 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/json-c/json-c_0.18.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 992 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libxslt/libxslt_1.1.45.bb:do_create_spdx_setscene)
+NOTE: recipe util-macros-native-1_1.20.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 994 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-future_1.0.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pyyaml-native-6.0.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 996 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/dwarfsrcfiles/dwarfsrcfiles.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-pyproject-metadata-native-0.11.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cmake-native-4.3.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libxslt-native-1.1.45-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe json-c-native-0.18-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-setuptools-rust-native-1.12.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1000 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/popt/popt_1.19.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-pyproject-metadata-native-0.11.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1003 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libarchive/libarchive_3.8.7.bb:do_create_spdx_setscene)
+NOTE: recipe python3-future-native-1.0.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cmake-native-4.3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 1004 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/freetype/freetype_2.14.3.bb:do_create_spdx_setscene)
+NOTE: recipe libxslt-native-1.1.45-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1005 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libyaml/libyaml_0.2.5.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1006 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2025.1.bb:do_create_spdx_setscene)
+NOTE: recipe json-c-native-0.18-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-future-native-1.0.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1007 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/jpeg/libjpeg-turbo_3.1.3.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1009 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-semantic-version_2.10.0.bb:do_create_spdx_setscene)
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1010 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-extended/qhull/qhull_2020.2.bb:do_create_spdx_setscene)
+NOTE: recipe popt-native-1.19-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libarchive-native-3.8.7-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xorgproto-native-2025.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libjpeg-turbo-native-1_3.1.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe freetype-native-2.14.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libarchive-native-3.8.7-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-semantic-version-native-2.10.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1011 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgcrypt/libgcrypt_1.12.1.bb:do_create_spdx_setscene)
+NOTE: recipe qhull-native-2020.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libyaml-native-0.2.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xorgproto-native-2025.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1012 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/patchelf/patchelf_git.bb:do_create_spdx_setscene)
+NOTE: recipe popt-native-1.19-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1015 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/file/file_5.47.bb:do_populate_sysroot_setscene)
+NOTE: recipe libjpeg-turbo-native-1_3.1.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1016 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/lua/lua_5.5.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe freetype-native-2.14.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1017 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-scikit-build_0.19.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-semantic-version-native-2.10.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1020 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-multimedia/libpng/libpng_1.6.56.bb:do_create_spdx_setscene)
+NOTE: recipe libyaml-native-0.2.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1025 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/lzip/lzlib_1.16.bb:do_create_spdx_setscene)
+NOTE: recipe qhull-native-2020.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1028 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-ninja_1.13.0.bb:do_create_spdx_setscene)
+NOTE: recipe patchelf-native-0.18.0+git-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe lua-native-5.5.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe file-native-5.47-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-scikit-build-native-0.19.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libpng-native-1.6.56-r0: task do_create_spdx_setscene: Started
+NOTE: recipe patchelf-native-0.18.0+git-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1031 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.12.bb:do_create_spdx_setscene)
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe lzlib-native-1.16-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1032 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rust/cargo_1.94.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-ninja-native-1.13.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-scikit-build-native-0.19.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1033 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-cython_3.2.4.bb:do_create_spdx_setscene)
+NOTE: recipe lua-native-5.5.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1036 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgpg-error/libgpg-error_1.59.bb:do_create_spdx_setscene)
+NOTE: recipe libpng-native-1.6.56-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1038 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb:do_create_spdx_setscene)
+NOTE: recipe file-native-5.47-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1042 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe lzlib-native-1.16-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1043 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/attr/acl_2.3.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-ninja-native-1.13.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1044 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-scikit-build-core_0.12.2.bb:do_create_spdx_setscene)
+NOTE: recipe gnutls-native-3.8.12-r0: task do_create_spdx_setscene: Started
+NOTE: recipe cargo-native-1.94.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-cython-native-3.2.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libgpg-error-native-1.59-r0: task do_create_spdx_setscene: Started
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gnutls-native-3.8.12-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe cargo-native-1.94.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1048 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.194.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1049 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.2.bb:do_create_spdx_setscene)
+NOTE: recipe readline-native-8.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-scikit-build-core-native-0.12.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libgpg-error-native-1.59-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1052 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.77.bb:do_create_spdx_setscene)
+NOTE: recipe python3-cython-native-3.2.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe acl-native-2.3.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1055 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/nettle/nettle_3.10.2.bb:do_create_spdx_setscene)
+NOTE: recipe readline-native-8.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1057 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/curl/curl_8.19.0.bb:do_create_spdx_setscene)
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-scikit-build-core-native-0.12.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1060 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rust/rust_1.94.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1061 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/lzip/lzlib_1.16.bb:do_populate_sysroot_setscene)
+NOTE: recipe acl-native-2.3.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1062 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatch-fancy-pypi-readme_25.1.0.bb:do_create_spdx_setscene)
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe elfutils-native-0.194-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-native-2.77-r0: task do_create_spdx_setscene: Started
+NOTE: recipe nettle-native-3.10.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1063 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_create_spdx_setscene)
+NOTE: recipe lzlib-native-1.16-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe curl-native-8.19.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libcap-native-2.77-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1065 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/ca-certificates/ca-certificates_20260601.bb:do_create_spdx_setscene)
+NOTE: recipe rust-native-1.94.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe nettle-native-3.10.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1066 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_create_spdx_setscene)
+NOTE: recipe elfutils-native-0.194-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe curl-native-8.19.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe python3-hatch-fancy-pypi-readme-native-25.1.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1068 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libidn/libidn2_2.3.8.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1069 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.10.2.bb:do_create_spdx_setscene)
+NOTE: recipe rust-native-1.94.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1070 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libssh2/libssh2_1.11.1.bb:do_create_spdx_setscene)
+NOTE: recipe lzlib-native-1.16-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1071 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/attr/attr_2.5.2.bb:do_create_spdx_setscene)
+NOTE: recipe ca-certificates-native-20260601-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gmp-native-6.3.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-hatch-fancy-pypi-readme-native-25.1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1072 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.41.3.bb:do_create_spdx_setscene)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe ca-certificates-native-20260601-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1073 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatch-vcs_0.5.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1075 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm_git.bb:do_create_spdx_setscene)
+NOTE: recipe meson-native-1.10.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libssh2-native-1.11.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libidn2-native-2.3.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gmp-native-6.3.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1076 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/json-c/json-c_0.18.bb:do_populate_sysroot_setscene)
+NOTE: recipe attr-native-2.5.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe meson-native-1.10.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1079 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-hatch-vcs-native-0.5.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libssh2-native-1.11.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1084 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libarchive/libarchive_3.8.7.bb:do_populate_sysroot_setscene)
+NOTE: recipe libidn2-native-2.3.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe llvm-native-22.1.8-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1085 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_create_spdx_setscene)
+NOTE: recipe util-linux-native-2.41.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-hatch-vcs-native-0.5.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1086 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatchling_1.29.0.bb:do_create_spdx_setscene)
+NOTE: recipe attr-native-2.5.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1089 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libunistring/libunistring_1.4.2.bb:do_create_spdx_setscene)
+NOTE: recipe llvm-native-22.1.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1091 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/libxml/libxml2_2.15.2.bb:do_create_spdx_setscene)
+NOTE: recipe json-c-native-0.18-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libarchive-native-3.8.7-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe util-linux-native-2.41.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1092 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm-tblgen-native_git.bb:do_create_spdx_setscene)
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libunistring-native-1.4.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1094 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.1.bb:do_create_spdx_setscene)
+NOTE: recipe bison-native-3.8.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe json-c-native-0.18-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-hatchling-native-1.29.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1095 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.12.bb:do_populate_sysroot_setscene)
+NOTE: recipe bison-native-3.8.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1096 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.47.bb:do_create_spdx_setscene)
+NOTE: recipe libarchive-native-3.8.7-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe llvm-tblgen-native-22.1.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libunistring-native-1.4.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1097 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.35.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-hatchling-native-1.29.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe libxml2-native-2.15.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1099 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgcrypt/libgcrypt_1.12.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1100 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pathspec_1.0.4.bb:do_create_spdx_setscene)
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gnutls-native-3.8.12-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libxml2-native-2.15.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1101 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/attr/acl_2.3.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe llvm-tblgen-native-22.1.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1103 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1104 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.6.4.bb:do_create_spdx_setscene)
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libpcre2-native-10.47-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pathspec-native-1.0.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gnutls-native-3.8.12-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1105 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/gperf/gperf_3.3.bb:do_create_spdx_setscene)
+NOTE: recipe acl-native-2.3.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1106 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pluggy_1.6.0.bb:do_create_spdx_setscene)
+NOTE: recipe libpcre2-native-10.47-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1107 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/nettle/nettle_3.10.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1109 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libidn/libidn2_2.3.8.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-pathspec-native-1.0.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1110 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-editables_0.5.bb:do_create_spdx_setscene)
+NOTE: recipe flex-native-2.6.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe acl-native-2.3.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1111 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgpg-error/libgpg-error_1.59.bb:do_populate_sysroot_setscene)
+NOTE: recipe gperf-native-3.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pluggy-native-1.6.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe flex-native-2.6.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1113 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.77.bb:do_populate_sysroot_setscene)
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe nettle-native-3.10.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libidn2-native-2.3.8-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 1114 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-trove-classifiers_2026.1.14.14.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pluggy-native-1.6.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe gperf-native-3.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1120 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1125 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.41.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-editables-native-0.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libgpg-error-native-1.59-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libidn2-native-2.3.8-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1127 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools-scm_9.2.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-editables-native-0.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe nettle-native-3.10.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libcap-native-2.77-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 1129 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libunistring/libunistring_1.4.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1130 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe libgpg-error-native-1.59-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-trove-classifiers-native-2026.1.14.14-r0: task do_create_spdx_setscene: Started
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe util-linux-native-2.41.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-setuptools-scm-native-9.2.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running task 28 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/quilt/quilt-native_0.69.bb:do_rm_work)
+NOTE: recipe libcap-native-2.77-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-trove-classifiers-native-2026.1.14.14-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1135 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-calver_2025.10.20.bb:do_create_spdx_setscene)
+NOTE: recipe gmp-native-6.3.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-setuptools-scm-native-9.2.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe libunistring-native-1.4.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 1136 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.0.bb:do_create_spdx_setscene)
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe quilt-native-0.69-r0: task do_rm_work: Started
+NOTE: Running setscene task 1138 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.10.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1139 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe gmp-native-6.3.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libunistring-native-1.4.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1141 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/gperf/gperf_3.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe quilt-native-0.69-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-calver-native-2025.10.20-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-packaging-native-26.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe meson-native-1.10.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-calver-native-2025.10.20-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1142 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools_82.0.1.bb:do_create_spdx_setscene)
+NOTE: recipe python3-packaging-native-26.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe gperf-native-3.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1146 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe meson-native-1.10.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe gperf-native-3.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe util-linux-native-2.41.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1149 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.35.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-setuptools-native-82.0.1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 1150 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1151 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.47.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-setuptools-native-82.0.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1154 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-wheel_0.46.3.bb:do_create_spdx_setscene)
+NOTE: recipe bison-native-3.8.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running task 695 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_recipe_qa)
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running task 799 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/lzip/lzlib_1.16.bb:do_rm_work)
+NOTE: recipe bison-native-3.8.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libpcre2-native-10.47-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 1155 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.6.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-wheel-native-0.46.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_recipe_qa: Started
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libpcre2-native-10.47-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-wheel-native-0.46.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running setscene task 1160 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-build_1.4.0.bb:do_create_spdx_setscene)
+NOTE: Running task 860 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_fetch)
+NOTE: recipe lzlib-native-1.16-r0: task do_rm_work: Started
+NOTE: recipe flex-native-2.6.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe lzlib-native-1.16-r0: task do_rm_work: Succeeded
+NOTE: recipe flex-native-2.6.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-build-native-1.4.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_fetch: Started
+NOTE: recipe python3-build-native-1.4.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1163 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-hooks_1.2.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-pyproject-hooks-native-1.2.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-pyproject-hooks-native-1.2.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1167 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-installer_0.7.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1168 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb:do_create_spdx_setscene)
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1170 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3_3.14.6.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1172 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/unzip/unzip_6.0.bb:do_create_spdx_setscene)
+NOTE: recipe unzip-native-1_6.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-native-3.14.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe unzip-native-1_6.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running task 899 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/unzip/unzip_6.0.bb:do_rm_work)
+NOTE: recipe python3-native-3.14.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1175 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.5.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1176 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.51.3.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1177 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20251016-3.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1178 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1179 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.41.3.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1180 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/expat/expat_2.7.5.bb:do_create_spdx_setscene)
+NOTE: recipe unzip-native-1_6.0-r0: task do_rm_work: Started
+NOTE: recipe sqlite3-native-3_3.51.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libedit-native-20251016-3.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libffi-native-3.5.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe unzip-native-1_6.0-r0: task do_rm_work: Succeeded
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libedit-native-20251016-3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe expat-native-2.7.5-r0: task do_create_spdx_setscene: Started
+NOTE: recipe sqlite3-native-3_3.51.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-native-2.41.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libffi-native-3.5.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1188 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb:do_populate_sysroot_setscene)
+NOTE: recipe expat-native-2.7.5-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-native-2.41.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1190 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/cmake/cmake-native_4.3.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1191 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/ninja/ninja_1.13.2.bb:do_create_spdx_setscene)
+NOTE: recipe cmake-native-4.3.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe cmake-native-4.3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1195 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.5.7.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1196 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_3.5.7.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1197 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1198 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_spdx_setscene)
+NOTE: recipe ninja-native-1.13.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe ninja-native-1.13.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1202 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/re2c/re2c_4.4.bb:do_create_spdx_setscene)
+NOTE: recipe zstd-native-1.5.7-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xz-native-5.8.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe ncurses-native-6.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe openssl-native-3.5.7-r0: task do_create_spdx_setscene: Started
+NOTE: recipe zstd-native-1.5.7-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running task 947 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.5.7.bb:do_rm_work)
+NOTE: recipe xz-native-5.8.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe ncurses-native-6.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe openssl-native-3.5.7-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1209 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.42.0.bb:do_create_spdx_setscene)
+NOTE: recipe re2c-native-4.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe re2c-native-4.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe zstd-native-1.5.7-r0: task do_rm_work: Started
+NOTE: recipe perl-native-5.42.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe zstd-native-1.5.7-r0: task do_rm_work: Succeeded
+NOTE: recipe perl-native-5.42.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1212 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/perl-cross/perlcross_1.6.4.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1213 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1214 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.3.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1215 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1216 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_spdx_setscene)
+NOTE: recipe perlcross-native-1.6.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe zlib-native-1.3.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe make-native-4.4.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gdbm-native-1.26-r0: task do_create_spdx_setscene: Started
+NOTE: recipe bzip2-native-1.0.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe perlcross-native-1.6.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running task 982 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/perl-cross/perlcross_1.6.4.bb:do_rm_work)
+NOTE: recipe zlib-native-1.3.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe make-native-4.4.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1222 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/pkgconf/pkgconf_2.5.1.bb:do_create_spdx_setscene)
+NOTE: recipe bzip2-native-1.0.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe gdbm-native-1.26-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running task 995 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.3.2.bb:do_rm_work)
+NOTE: recipe perlcross-native-1.6.4-r0: task do_rm_work: Started
+NOTE: recipe zlib-native-1.3.2-r0: task do_rm_work: Started
+NOTE: recipe pkgconf-native-2.5.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe zlib-native-1.3.2-r0: task do_rm_work: Succeeded
+NOTE: recipe perlcross-native-1.6.4-r0: task do_rm_work: Succeeded
+NOTE: recipe pkgconf-native-2.5.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1228 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-native_2.5.4.bb:do_create_spdx_setscene)
+NOTE: recipe libtool-native-2.5.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libtool-native-2.5.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1231 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/automake/automake_1.18.1.bb:do_create_spdx_setscene)
+NOTE: recipe automake-native-1.18.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe automake-native-1.18.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1232 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/automake/automake_1.18.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 1233 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf/autoconf_2.73.bb:do_create_spdx_setscene)
+NOTE: recipe automake-native-1.18.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe autoconf-native-2.73-r0: task do_create_spdx_setscene: Started
+NOTE: recipe automake-native-1.18.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe autoconf-native-2.73-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1235 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/m4/m4-native_1.4.21.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1236 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf/autoconf_2.73.bb:do_populate_sysroot_setscene)
+NOTE: recipe m4-native-1.4.21-r0: task do_create_spdx_setscene: Started
+NOTE: recipe autoconf-native-2.73-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe m4-native-1.4.21-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 1238 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/texinfo-dummy-native/texinfo-dummy-native.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1239 of 1249 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 1240 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/gettext/gettext-minimal-native_1.0.bb:do_create_spdx_setscene)
+NOTE: recipe autoconf-native-2.73-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 1241 of 1249 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/m4/m4-native_1.4.21.bb:do_populate_sysroot_setscene)
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gettext-minimal-native-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gnu-config-native-20250709+git-r0: task do_create_spdx_setscene: Started
+NOTE: recipe m4-native-1.4.21-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe gettext-minimal-native-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running task 1041 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/texinfo-dummy-native/texinfo-dummy-native.bb:do_rm_work)
+NOTE: recipe gnu-config-native-20250709+git-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe m4-native-1.4.21-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1183 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_create_recipe_spdx)
+NOTE: Running task 1222 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/gettext/gettext-minimal-native_1.0.bb:do_rm_work)
+NOTE: Running task 1235 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_rm_work)
+NOTE: Running task 1248 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/m4/m4-native_1.4.21.bb:do_rm_work)
+NOTE: Running task 1256 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf/autoconf_2.73.bb:do_rm_work)
+NOTE: Running task 1264 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/automake/automake_1.18.1.bb:do_rm_work)
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_rm_work: Started
+NOTE: recipe gettext-minimal-native-1.0-r0: task do_rm_work: Started
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_rm_work: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1272 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-native_2.5.4.bb:do_rm_work)
+NOTE: recipe gnu-config-native-20250709+git-r0: task do_rm_work: Started
+NOTE: recipe m4-native-1.4.21-r0: task do_rm_work: Started
+NOTE: recipe automake-native-1.18.1-r0: task do_rm_work: Started
+NOTE: recipe autoconf-native-2.73-r0: task do_rm_work: Started
+NOTE: recipe gettext-minimal-native-1.0-r0: task do_rm_work: Succeeded
+NOTE: recipe libtool-native-2.5.4-r0: task do_rm_work: Started
+NOTE: Running task 1280 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.2.bb:do_rm_work)
+NOTE: recipe gnu-config-native-20250709+git-r0: task do_rm_work: Succeeded
+NOTE: recipe automake-native-1.18.1-r0: task do_rm_work: Succeeded
+NOTE: recipe m4-native-1.4.21-r0: task do_rm_work: Succeeded
+NOTE: Running task 1289 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_rm_work)
+NOTE: Running task 1297 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_rm_work)
+NOTE: recipe autoconf-native-2.73-r0: task do_rm_work: Succeeded
+NOTE: Running task 1306 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.5.2.bb:do_rm_work)
+NOTE: Running task 1315 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/attr/attr_2.5.2.bb:do_rm_work)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe libtool-native-2.5.4-r0: task do_rm_work: Succeeded
+NOTE: Running task 1323 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/patch/patch_2.8.bb:do_rm_work)
+NOTE: Running task 1331 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/patchelf/patchelf_git.bb:do_rm_work)
+NOTE: recipe xz-native-5.8.2-r0: task do_rm_work: Started
+NOTE: recipe libffi-native-3.5.2-r0: task do_rm_work: Started
+NOTE: recipe gdbm-native-1.26-r0: task do_rm_work: Started
+NOTE: recipe bzip2-native-1.0.8-r0: task do_rm_work: Started
+NOTE: recipe gdbm-native-1.26-r0: task do_rm_work: Succeeded
+NOTE: recipe attr-native-2.5.2-r0: task do_rm_work: Started
+NOTE: recipe xz-native-5.8.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1339 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/gperf/gperf_3.3.bb:do_rm_work)
+NOTE: recipe patchelf-native-0.18.0+git-r0: task do_rm_work: Started
+NOTE: recipe libffi-native-3.5.2-r0: task do_rm_work: Succeeded
+NOTE: recipe patch-native-2.8-r0: task do_rm_work: Started
+NOTE: Running task 1347 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.6.4.bb:do_rm_work)
+NOTE: Running task 1356 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libunistring/libunistring_1.4.2.bb:do_rm_work)
+NOTE: recipe bzip2-native-1.0.8-r0: task do_rm_work: Succeeded
+NOTE: Running task 1364 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_rm_work)
+NOTE: recipe attr-native-2.5.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1372 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.47.bb:do_rm_work)
+NOTE: recipe patch-native-2.8-r0: task do_rm_work: Succeeded
+NOTE: recipe patchelf-native-0.18.0+git-r0: task do_rm_work: Succeeded
+NOTE: Running task 1381 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/attr/acl_2.3.2.bb:do_rm_work)
+NOTE: recipe gperf-native-3.3-r0: task do_rm_work: Started
+NOTE: Running task 1389 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/nettle/nettle_3.10.2.bb:do_rm_work)
+NOTE: recipe libunistring-native-1.4.2-r0: task do_rm_work: Started
+NOTE: recipe flex-native-2.6.4-r0: task do_rm_work: Started
+NOTE: recipe gperf-native-3.3-r0: task do_rm_work: Succeeded
+NOTE: recipe gmp-native-6.3.0-r0: task do_rm_work: Started
+NOTE: Running task 1398 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libyaml/libyaml_0.2.5.bb:do_rm_work)
+NOTE: recipe libunistring-native-1.4.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1406 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/popt/popt_1.19.bb:do_rm_work)
+NOTE: recipe flex-native-2.6.4-r0: task do_rm_work: Succeeded
+NOTE: recipe libpcre2-native-10.47-r0: task do_rm_work: Started
+NOTE: Running task 1414 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/file/file_5.47.bb:do_rm_work)
+NOTE: recipe gmp-native-6.3.0-r0: task do_rm_work: Succeeded
+NOTE: recipe acl-native-2.3.2-r0: task do_rm_work: Started
+NOTE: Running task 1425 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/pkgconf/pkgconf_2.5.1.bb:do_rm_work)
+NOTE: recipe nettle-native-3.10.2-r0: task do_rm_work: Started
+NOTE: recipe libpcre2-native-10.47-r0: task do_rm_work: Succeeded
+NOTE: recipe popt-native-1.19-r0: task do_rm_work: Started
+NOTE: Running task 1433 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_rm_work)
+NOTE: recipe nettle-native-3.10.2-r0: task do_rm_work: Succeeded
+NOTE: recipe acl-native-2.3.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1441 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.42.0.bb:do_rm_work)
+NOTE: recipe libyaml-native-0.2.5-r0: task do_rm_work: Started
+NOTE: Running task 1449 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_rm_work)
+NOTE: recipe file-native-5.47-r0: task do_rm_work: Started
+NOTE: recipe pkgconf-native-2.5.1-r0: task do_rm_work: Started
+NOTE: recipe popt-native-1.19-r0: task do_rm_work: Succeeded
+NOTE: recipe libyaml-native-0.2.5-r0: task do_rm_work: Succeeded
+NOTE: Running task 1457 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_3.5.7.bb:do_rm_work)
+NOTE: Running task 1465 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/cmake/cmake-native_4.3.1.bb:do_rm_work)
+NOTE: recipe pkgconf-native-2.5.1-r0: task do_rm_work: Succeeded
+NOTE: recipe file-native-5.47-r0: task do_rm_work: Succeeded
+NOTE: recipe make-native-4.4.1-r0: task do_rm_work: Started
+NOTE: recipe perl-native-5.42.0-r0: task do_rm_work: Started
+NOTE: Running task 1474 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.51.3.bb:do_rm_work)
+NOTE: Running task 1482 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20251016-3.1.bb:do_rm_work)
+NOTE: recipe ncurses-native-6.6-r0: task do_rm_work: Started
+NOTE: recipe make-native-4.4.1-r0: task do_rm_work: Succeeded
+NOTE: recipe cmake-native-4.3.1-r0: task do_rm_work: Started
+NOTE: Running task 1493 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libssh2/libssh2_1.11.1.bb:do_rm_work)
+NOTE: recipe perl-native-5.42.0-r0: task do_rm_work: Succeeded
+NOTE: recipe openssl-native-3.5.7-r0: task do_rm_work: Started
+NOTE: recipe sqlite3-native-3_3.51.3-r0: task do_rm_work: Started
+NOTE: Running task 1503 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.1.bb:do_rm_work)
+NOTE: recipe ncurses-native-6.6-r0: task do_rm_work: Succeeded
+NOTE: recipe libedit-native-20251016-3.1-r0: task do_rm_work: Started
+NOTE: Running task 1511 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgpg-error/libgpg-error_1.59.bb:do_rm_work)
+NOTE: recipe sqlite3-native-3_3.51.3-r0: task do_rm_work: Succeeded
+NOTE: recipe openssl-native-3.5.7-r0: task do_rm_work: Succeeded
+NOTE: Running task 1519 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-util/util-macros_1.20.2.bb:do_rm_work)
+NOTE: Running task 1528 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_rm_work)
+NOTE: recipe libssh2-native-1.11.1-r0: task do_rm_work: Started
+NOTE: recipe cmake-native-4.3.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 1536 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/lua/lua_5.5.0.bb:do_rm_work)
+NOTE: recipe libedit-native-20251016-3.1-r0: task do_rm_work: Succeeded
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_rm_work: Started
+NOTE: Running task 1544 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_rm_work)
+NOTE: recipe libssh2-native-1.11.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 1555 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/re2c/re2c_4.4.bb:do_rm_work)
+NOTE: recipe util-macros-native-1_1.20.2-r0: task do_rm_work: Started
+NOTE: recipe libgpg-error-native-1.59-r0: task do_rm_work: Started
+NOTE: recipe readline-native-8.3-r0: task do_rm_work: Started
+NOTE: recipe libcap-ng-native-0.9.1-r0: task do_rm_work: Succeeded
+NOTE: recipe lua-native-5.5.0-r0: task do_rm_work: Started
+NOTE: Running task 1563 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/ninja/ninja_1.13.2.bb:do_rm_work)
+NOTE: recipe util-macros-native-1_1.20.2-r0: task do_rm_work: Succeeded
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_rm_work: Started
+NOTE: recipe libgpg-error-native-1.59-r0: task do_rm_work: Succeeded
+NOTE: Running task 1571 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/expat/expat_2.7.5.bb:do_rm_work)
+NOTE: recipe readline-native-8.3-r0: task do_rm_work: Succeeded
+NOTE: recipe lua-native-5.5.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1580 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/jpeg/libjpeg-turbo_3.1.3.bb:do_rm_work)
+NOTE: Running task 1588 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-multimedia/libtiff/tiff_4.7.1.bb:do_rm_work)
+NOTE: recipe re2c-native-4.4-r0: task do_rm_work: Started
+NOTE: recipe opkg-utils-native-0.7.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1596 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-support/lcms/lcms_2.18.bb:do_rm_work)
+NOTE: Running task 1604 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/json-c/json-c_0.18.bb:do_rm_work)
+NOTE: recipe ninja-native-1.13.2-r0: task do_rm_work: Started
+NOTE: recipe re2c-native-4.4-r0: task do_rm_work: Succeeded
+NOTE: recipe expat-native-2.7.5-r0: task do_rm_work: Started
+NOTE: recipe ninja-native-1.13.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1612 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-extended/qhull/qhull_2020.2.bb:do_rm_work)
+NOTE: Running task 1623 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.41.3.bb:do_rm_work)
+NOTE: recipe lcms-native-2.18-r0: task do_rm_work: Started
+NOTE: recipe tiff-native-4.7.1-r0: task do_rm_work: Started
+NOTE: recipe libjpeg-turbo-native-1_3.1.3-r0: task do_rm_work: Started
+NOTE: recipe expat-native-2.7.5-r0: task do_rm_work: Succeeded
+NOTE: recipe json-c-native-0.18-r0: task do_rm_work: Started
+NOTE: Running task 1634 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb:do_rm_work)
+NOTE: recipe lcms-native-2.18-r0: task do_rm_work: Succeeded
+NOTE: Running task 1646 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3_3.14.6.bb:do_rm_work)
+NOTE: recipe tiff-native-4.7.1-r0: task do_rm_work: Succeeded
+NOTE: recipe libjpeg-turbo-native-1_3.1.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 1654 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb:do_rm_work)
+NOTE: Running task 1662 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-installer_0.7.0.bb:do_rm_work)
+NOTE: recipe json-c-native-0.18-r0: task do_rm_work: Succeeded
+NOTE: Running task 1670 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-hooks_1.2.0.bb:do_rm_work)
+NOTE: recipe util-linux-libuuid-native-2.41.3-r0: task do_rm_work: Started
+NOTE: recipe qhull-native-2020.2-r0: task do_rm_work: Started
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_rm_work: Started
+NOTE: recipe autoconf-archive-native-2024.10.16-r0: task do_rm_work: Succeeded
+NOTE: recipe qhull-native-2020.2-r0: task do_rm_work: Succeeded
+NOTE: recipe util-linux-libuuid-native-2.41.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 1678 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.0.bb:do_rm_work)
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_rm_work: Started
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_rm_work: Started
+NOTE: recipe python3-native-3.14.6-r0: task do_rm_work: Started
+NOTE: Running task 1686 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-build_1.4.0.bb:do_rm_work)
+NOTE: recipe python3-pyproject-hooks-native-1.2.0-r0: task do_rm_work: Started
+NOTE: Running task 1694 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-wheel_0.46.3.bb:do_rm_work)
+NOTE: recipe python3-native-3.14.6-r0: task do_rm_work: Succeeded
+NOTE: Running task 1702 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools_82.0.1.bb:do_rm_work)
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1710 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools-scm_9.2.2.bb:do_rm_work)
+NOTE: recipe python3-pyproject-hooks-native-1.2.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1718 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-calver_2025.10.20.bb:do_rm_work)
+NOTE: recipe python3-build-native-1.4.0-r0: task do_rm_work: Started
+NOTE: recipe python3-packaging-native-26.0-r0: task do_rm_work: Started
+NOTE: Running task 1726 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-editables_0.5.bb:do_rm_work)
+NOTE: recipe python3-wheel-native-0.46.3-r0: task do_rm_work: Started
+NOTE: recipe python3-packaging-native-26.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-build-native-1.4.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1734 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pathspec_1.0.4.bb:do_rm_work)
+NOTE: recipe python3-setuptools-native-82.0.1-r0: task do_rm_work: Started
+NOTE: recipe python3-setuptools-scm-native-9.2.2-r0: task do_rm_work: Started
+NOTE: Running task 1742 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pluggy_1.6.0.bb:do_rm_work)
+NOTE: recipe python3-wheel-native-0.46.3-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-editables-native-0.5-r0: task do_rm_work: Started
+NOTE: Running task 1750 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-trove-classifiers_2026.1.14.14.bb:do_rm_work)
+NOTE: recipe python3-calver-native-2025.10.20-r0: task do_rm_work: Started
+NOTE: recipe python3-setuptools-scm-native-9.2.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1758 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatchling_1.29.0.bb:do_rm_work)
+NOTE: recipe python3-setuptools-native-82.0.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-editables-native-0.5-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-calver-native-2025.10.20-r0: task do_rm_work: Succeeded
+NOTE: Running task 1766 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatch-vcs_0.5.0.bb:do_rm_work)
+NOTE: recipe python3-pathspec-native-1.0.4-r0: task do_rm_work: Started
+NOTE: recipe python3-pluggy-native-1.6.0-r0: task do_rm_work: Started
+NOTE: Running task 1774 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.10.2.bb:do_rm_work)
+NOTE: Running task 1782 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-semantic-version_2.10.0.bb:do_rm_work)
+NOTE: recipe python3-pathspec-native-1.0.4-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-trove-classifiers-native-2026.1.14.14-r0: task do_rm_work: Started
+NOTE: Running task 1790 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-typing-extensions_4.15.0.bb:do_rm_work)
+NOTE: recipe python3-hatchling-native-1.29.0-r0: task do_rm_work: Started
+NOTE: recipe python3-trove-classifiers-native-2026.1.14.14-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-hatch-vcs-native-0.5.0-r0: task do_rm_work: Started
+NOTE: Running task 1798 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-hatch-fancy-pypi-readme_25.1.0.bb:do_rm_work)
+NOTE: recipe python3-pluggy-native-1.6.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-hatchling-native-1.29.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1806 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pip_26.0.1.bb:do_rm_work)
+NOTE: recipe python3-semantic-version-native-2.10.0-r0: task do_rm_work: Started
+NOTE: recipe python3-hatch-vcs-native-0.5.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-typing-extensions-native-4.15.0-r0: task do_rm_work: Started
+NOTE: recipe meson-native-1.10.2-r0: task do_rm_work: Started
+NOTE: Running task 1814 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-distro_1.9.0.bb:do_rm_work)
+NOTE: Running task 1822 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-scikit-build_0.19.0.bb:do_rm_work)
+NOTE: recipe python3-semantic-version-native-2.10.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1830 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-scikit-build-core_0.12.2.bb:do_rm_work)
+NOTE: recipe python3-hatch-fancy-pypi-readme-native-25.1.0-r0: task do_rm_work: Started
+NOTE: recipe meson-native-1.10.2-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-typing-extensions-native-4.15.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1838 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-metadata_0.11.0.bb:do_rm_work)
+NOTE: recipe python3-hatch-fancy-pypi-readme-native-25.1.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pip-native-26.0.1-r0: task do_rm_work: Started
+NOTE: recipe python3-distro-native-1.9.0-r0: task do_rm_work: Started
+NOTE: Running task 1847 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-six_1.17.0.bb:do_rm_work)
+NOTE: Running task 1855 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-cython_3.2.4.bb:do_rm_work)
+NOTE: recipe python3-scikit-build-core-native-0.12.2-r0: task do_rm_work: Started
+NOTE: recipe python3-scikit-build-native-0.19.0-r0: task do_rm_work: Started
+NOTE: recipe python3-distro-native-1.9.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pyproject-metadata-native-0.11.0-r0: task do_rm_work: Started
+NOTE: Running task 1863 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-future_1.0.0.bb:do_rm_work)
+NOTE: recipe python3-scikit-build-native-0.19.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-six-native-1.17.0-r0: task do_rm_work: Started
+NOTE: recipe python3-scikit-build-core-native-0.12.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 1871 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-idna_3.11.bb:do_rm_work)
+NOTE: recipe python3-pip-native-26.0.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pyproject-metadata-native-0.11.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1879 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-ninja-syntax_1.7.2.bb:do_rm_work)
+NOTE: recipe python3-cython-native-3.2.4-r0: task do_rm_work: Started
+NOTE: Running task 1887 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-ninja_1.13.0.bb:do_rm_work)
+NOTE: recipe python3-six-native-1.17.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1895 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cmake_4.3.1.bb:do_rm_work)
+NOTE: Running task 1903 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pybind11_3.0.1.bb:do_rm_work)
+NOTE: recipe python3-cython-native-3.2.4-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-future-native-1.0.0-r0: task do_rm_work: Started
+NOTE: Running task 1911 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-meson-python_0.19.0.bb:do_rm_work)
+NOTE: recipe python3-idna-native-3.11-r0: task do_rm_work: Started
+NOTE: recipe python3-ninja-syntax-native-1.7.2-r0: task do_rm_work: Started
+NOTE: recipe python3-ninja-native-1.13.0-r0: task do_rm_work: Started
+NOTE: recipe python3-cmake-native-4.3.1-r0: task do_rm_work: Started
+NOTE: recipe python3-idna-native-3.11-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-future-native-1.0.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1919 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pycparser_3.0.bb:do_rm_work)
+NOTE: recipe python3-ninja-syntax-native-1.7.2-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pybind11-native-3.0.1-r0: task do_rm_work: Started
+NOTE: Running task 1927 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-empy_3.3.2.bb:do_rm_work)
+NOTE: recipe python3-ninja-native-1.13.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1935 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-numpy_2.4.3.bb:do_rm_work)
+NOTE: recipe python3-meson-python-native-0.19.0-r0: task do_rm_work: Started
+NOTE: Running task 1944 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-poetry-core_2.3.1.bb:do_rm_work)
+NOTE: recipe python3-pybind11-native-3.0.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-cmake-native-4.3.1-r0: task do_rm_work: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_fetch: Succeeded
+NOTE: Running task 1952 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pdm-backend_2.4.7.bb:do_rm_work)
+NOTE: Running task 1960 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cppy_1.3.1.bb:do_rm_work)
+NOTE: Running task 1968 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-mpmath_1.4.1.bb:do_rm_work)
+NOTE: recipe python3-pycparser-native-3.0-r0: task do_rm_work: Started
+NOTE: recipe python3-empy-native-3.3.2-r0: task do_rm_work: Started
+NOTE: recipe python3-poetry-core-native-2.3.1-r0: task do_rm_work: Started
+NOTE: recipe python3-numpy-native-2.4.3-r0: task do_rm_work: Started
+NOTE: recipe python3-pycparser-native-3.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pdm-backend-native-2.4.7-r0: task do_rm_work: Started
+NOTE: recipe python3-meson-python-native-0.19.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 1976 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rfc3987_1.3.8.bb:do_rm_work)
+NOTE: recipe python3-empy-native-3.3.2-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-cppy-native-1.3.1-r0: task do_rm_work: Started
+NOTE: recipe python3-poetry-core-native-2.3.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 1984 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-webcolors_25.10.0.bb:do_rm_work)
+NOTE: recipe python3-numpy-native-2.4.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 1996 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rfc3339-validator_0.1.4.bb:do_rm_work)
+NOTE: recipe python3-pdm-backend-native-2.4.7-r0: task do_rm_work: Succeeded
+NOTE: Running task 2004 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonpointer_3.0.0.bb:do_rm_work)
+NOTE: recipe python3-mpmath-native-1.4.1-r0: task do_rm_work: Started
+NOTE: recipe python3-cppy-native-1.3.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2012 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonschema-specifications_2025.9.1.bb:do_rm_work)
+NOTE: Running task 2020 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-attrs_25.4.0.bb:do_rm_work)
+NOTE: Running task 2028 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-kiwisolver_1.5.0.bb:do_rm_work)
+NOTE: recipe python3-rfc3987-native-1.3.8-r0: task do_rm_work: Started
+NOTE: recipe python3-webcolors-native-25.10.0-r0: task do_rm_work: Started
+NOTE: recipe python3-rfc3339-validator-native-0.1.4-r0: task do_rm_work: Started
+NOTE: recipe python3-jsonpointer-native-3.0.0-r0: task do_rm_work: Started
+NOTE: recipe python3-jsonschema-specifications-native-2025.9.1-r0: task do_rm_work: Started
+NOTE: recipe python3-webcolors-native-25.10.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-rfc3339-validator-native-0.1.4-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-mpmath-native-1.4.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-rfc3987-native-1.3.8-r0: task do_rm_work: Succeeded
+NOTE: Running task 2036 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pytz_2026.1.bb:do_rm_work)
+NOTE: recipe python3-attrs-native-25.4.0-r0: task do_rm_work: Started
+NOTE: recipe python3-jsonpointer-native-3.0.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-kiwisolver-native-1.5.0-r0: task do_rm_work: Started
+NOTE: Running task 2044 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-cycler_0.12.1.bb:do_rm_work)
+NOTE: Running task 2052 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyparsing_3.3.2.bb:do_rm_work)
+NOTE: Running task 2060 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-dateutil_2.9.0.bb:do_rm_work)
+NOTE: recipe python3-jsonschema-specifications-native-2025.9.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2068 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-cffi_2.0.0.bb:do_rm_work)
+NOTE: recipe python3-attrs-native-25.4.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-kiwisolver-native-1.5.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2076 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-markupsafe_3.0.3.bb:do_rm_work)
+NOTE: Running task 2084 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pysocks_1.7.1.bb:do_rm_work)
+NOTE: recipe python3-pytz-native-2026.1-r0: task do_rm_work: Started
+NOTE: Running task 2092 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-urllib3_2.6.3.bb:do_rm_work)
+NOTE: recipe python3-cycler-native-0.12.1-r0: task do_rm_work: Started
+NOTE: recipe python3-pyparsing-native-3.3.2-r0: task do_rm_work: Started
+NOTE: recipe python3-dateutil-native-2.9.0-r0: task do_rm_work: Started
+NOTE: recipe python3-cffi-native-2.0.0-r0: task do_rm_work: Started
+NOTE: recipe python3-cycler-native-0.12.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pytz-native-2026.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-dateutil-native-2.9.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2100 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-chardet_6.0.0.post1.bb:do_rm_work)
+NOTE: recipe python3-pysocks-native-1.7.1-r0: task do_rm_work: Started
+NOTE: recipe python3-markupsafe-native-3.0.3-r0: task do_rm_work: Started
+NOTE: Running task 2108 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-certifi_2026.2.25.bb:do_rm_work)
+NOTE: recipe python3-urllib3-native-2.6.3-r0: task do_rm_work: Started
+NOTE: Running task 2116 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-sympy_1.14.0.bb:do_rm_work)
+NOTE: recipe python3-cffi-native-2.0.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pyparsing-native-3.3.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 2124 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pkgconfig_1.6.0.bb:do_rm_work)
+NOTE: recipe python3-markupsafe-native-3.0.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 2132 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pyserial_3.5.bb:do_rm_work)
+NOTE: recipe python3-pysocks-native-1.7.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2152 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-toml_0.10.2.bb:do_rm_work)
+NOTE: recipe python3-chardet-native-6.0.0.post1-r0: task do_rm_work: Started
+NOTE: Running task 2160 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-cerberus_1.3.8.bb:do_rm_work)
+NOTE: recipe python3-certifi-native-2026.2.25-r0: task do_rm_work: Started
+NOTE: recipe python3-sympy-native-1.14.0-r0: task do_rm_work: Started
+NOTE: recipe python3-pkgconfig-native-1.6.0-r0: task do_rm_work: Started
+NOTE: recipe python3-urllib3-native-2.6.3-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pyserial-native-3.5-r0: task do_rm_work: Started
+NOTE: Running task 2168 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-argcomplete_3.6.3.bb:do_rm_work)
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_rm_work: Started
+NOTE: recipe python3-chardet-native-6.0.0.post1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-sympy-native-1.14.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-cerberus-native-1.3.8-r0: task do_rm_work: Started
+NOTE: Running task 2176 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pycryptodome_3.23.0.bb:do_rm_work)
+NOTE: recipe python3-certifi-native-2026.2.25-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pkgconfig-native-1.6.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2184 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-coverage_7.13.5.bb:do_rm_work)
+NOTE: recipe python3-pyserial-native-3.5-r0: task do_rm_work: Succeeded
+NOTE: Running task 2196 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_rm_work)
+NOTE: recipe python3-toml-native-0.10.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 2204 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/python3-lark-parser_0.7.0.bb:do_rm_work)
+NOTE: Running task 2212 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/ros/pyros-genmsg_0.6.1.bb:do_rm_work)
+NOTE: recipe python3-argcomplete-native-3.6.3-r0: task do_rm_work: Started
+NOTE: Running task 2220 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pygments_2.19.2.bb:do_rm_work)
+NOTE: recipe python3-pycryptodome-native-3.23.0-r0: task do_rm_work: Started
+NOTE: recipe python3-coverage-native-7.13.5-r0: task do_rm_work: Started
+NOTE: recipe python3-cerberus-native-1.3.8-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-jinja2-native-3.1.6-r0: task do_rm_work: Started
+NOTE: Running task 2228 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-pyyaml_6.0.3.bb:do_rm_work)
+NOTE: recipe python3-lark-parser-native-0.7.0-r0: task do_rm_work: Started
+NOTE: recipe python3-pycryptodome-native-3.23.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2236 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/opencyphal/nunavut_2.3.1.bb:do_rm_work)
+NOTE: recipe pyros-genmsg-native-0.6.1-r0: task do_rm_work: Started
+NOTE: recipe python3-argcomplete-native-3.6.3-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-coverage-native-7.13.5-r0: task do_rm_work: Succeeded
+NOTE: Running task 2244 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.32.5.bb:do_rm_work)
+NOTE: recipe python3-pygments-native-2.19.2-r0: task do_rm_work: Started
+NOTE: recipe python3-jinja2-native-3.1.6-r0: task do_rm_work: Succeeded
+NOTE: Running task 2252 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/pyulog_1.2.3.bb:do_rm_work)
+NOTE: recipe python3-lark-parser-native-0.7.0-r0: task do_rm_work: Succeeded
+NOTE: recipe pyros-genmsg-native-0.6.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2260 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-devtools/python/python3-kconfiglib_14.1.0.bb:do_rm_work)
+NOTE: Running task 2268 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-psutil_7.2.2.bb:do_rm_work)
+NOTE: Running task 2285 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/libxml/libxml2_2.15.2.bb:do_rm_work)
+NOTE: recipe python3-pyyaml-native-6.0.3-r0: task do_rm_work: Started
+NOTE: recipe nunavut-native-2.3.1-r0: task do_rm_work: Started
+NOTE: recipe python3-requests-native-2.32.5-r0: task do_rm_work: Started
+NOTE: recipe python3-pygments-native-2.19.2-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-kconfiglib-native-14.1.0-r0: task do_rm_work: Started
+NOTE: recipe pyulog-native-1.2.3-r0: task do_rm_work: Started
+NOTE: recipe nunavut-native-2.3.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2295 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm-project-source.bb:do_rm_work)
+NOTE: recipe python3-requests-native-2.32.5-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pyyaml-native-6.0.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 2302 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm-tblgen-native_git.bb:do_rm_work)
+NOTE: recipe python3-psutil-native-7.2.2-r0: task do_rm_work: Started
+NOTE: Running task 2310 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/clang/llvm_git.bb:do_rm_work)
+NOTE: recipe python3-kconfiglib-native-14.1.0-r0: task do_rm_work: Succeeded
+NOTE: recipe pyulog-native-1.2.3-r0: task do_rm_work: Succeeded
+NOTE: Running task 2319 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rust/rust_1.94.1.bb:do_rm_work)
+NOTE: recipe libxml2-native-2.15.2-r0: task do_rm_work: Started
+NOTE: Running task 2336 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/curl/curl_8.19.0.bb:do_rm_work)
+NOTE: Running task 2347 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/ca-certificates/ca-certificates_20260601.bb:do_rm_work)
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_rm_work: Started
+NOTE: recipe llvm-tblgen-native-22.1.8-r0: task do_rm_work: Started
+NOTE: recipe llvm-project-source-22.1.8-22.1.8-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-psutil-native-7.2.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 2356 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rust/cargo_1.94.1.bb:do_rm_work)
+NOTE: recipe llvm-tblgen-native-22.1.8-r0: task do_rm_work: Succeeded
+NOTE: Running task 2365 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools-rust_1.12.0.bb:do_rm_work)
+NOTE: recipe libxml2-native-2.15.2-r0: task do_rm_work: Succeeded
+NOTE: recipe ca-certificates-native-20260601-r0: task do_rm_work: Started
+NOTE: recipe llvm-native-22.1.8-r0: task do_rm_work: Started
+NOTE: Running task 2374 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-maturin_1.12.4.bb:do_rm_work)
+NOTE: recipe rust-native-1.94.1-r0: task do_rm_work: Started
+NOTE: recipe curl-native-8.19.0-r0: task do_rm_work: Started
+NOTE: Running task 2383 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-rpds-py_0.30.0.bb:do_rm_work)
+NOTE: recipe ca-certificates-native-20260601-r0: task do_rm_work: Succeeded
+NOTE: Running task 2387 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-referencing_0.37.0.bb:do_rm_work)
+NOTE: recipe rust-native-1.94.1-r0: task do_rm_work: Succeeded
+NOTE: recipe curl-native-8.19.0-r0: task do_rm_work: Succeeded
+NOTE: recipe llvm-native-22.1.8-r0: task do_rm_work: Succeeded
+NOTE: recipe cargo-native-1.94.1-r0: task do_rm_work: Started
+NOTE: Running task 2391 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-jsonschema_4.26.0.bb:do_rm_work)
+NOTE: recipe python3-setuptools-rust-native-1.12.0-r0: task do_rm_work: Started
+NOTE: Running task 2402 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.35.1.bb:do_rm_work)
+NOTE: recipe cargo-native-1.94.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2411 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libidn/libidn2_2.3.8.bb:do_rm_work)
+NOTE: Running task 2422 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-multimedia/libpng/libpng_1.6.56.bb:do_rm_work)
+NOTE: recipe python3-rpds-py-native-0.30.0-r0: task do_rm_work: Started
+NOTE: recipe python3-referencing-native-0.37.0-r0: task do_rm_work: Started
+NOTE: recipe python3-jsonschema-native-4.26.0-r0: task do_rm_work: Started
+NOTE: recipe python3-setuptools-rust-native-1.12.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-rpds-py-native-0.30.0-r0: task do_rm_work: Succeeded
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_rm_work: Started
+NOTE: recipe python3-referencing-native-0.37.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2431 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-oe/recipes-graphics/openjpeg/openjpeg_2.5.4.bb:do_rm_work)
+NOTE: Running task 2442 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_rm_work)
+NOTE: recipe libidn2-native-2.3.8-r0: task do_rm_work: Started
+NOTE: recipe python3-maturin-native-1.12.4-r0: task do_rm_work: Started
+NOTE: Running task 2450 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_rm_work)
+NOTE: recipe gtk-doc-native-1.35.1-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-jsonschema-native-4.26.0-r0: task do_rm_work: Succeeded
+NOTE: recipe libpng-native-1.6.56-r0: task do_rm_work: Started
+NOTE: Running task 2458 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.2.bb:do_rm_work)
+NOTE: Running task 2478 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2025.1.bb:do_rm_work)
+NOTE: recipe python3-maturin-native-1.12.4-r0: task do_rm_work: Succeeded
+NOTE: recipe libidn2-native-2.3.8-r0: task do_rm_work: Succeeded
+NOTE: Running task 2491 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libxslt/libxslt_1.1.45.bb:do_rm_work)
+NOTE: Running task 2499 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/python/python3-lxml_6.0.2.bb:do_rm_work)
+NOTE: recipe openjpeg-native-2.5.4-r0: task do_rm_work: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_rm_work: Started
+NOTE: recipe libpng-native-1.6.56-r0: task do_rm_work: Succeeded
+NOTE: Running task 2503 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-devtools/python/pymavlink_2.4.15.bb:do_rm_work)
+NOTE: recipe xorgproto-native-2025.1-r0: task do_rm_work: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_rm_work: Started
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_rm_work: Started
+NOTE: recipe libxslt-native-1.1.45-r0: task do_rm_work: Started
+NOTE: recipe openjpeg-native-2.5.4-r0: task do_rm_work: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_rm_work: Succeeded
+NOTE: Running task 2514 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/freetype/freetype_2.14.3.bb:do_rm_work)
+NOTE: recipe python3-lxml-native-6.0.2-r0: task do_rm_work: Started
+NOTE: recipe p11-kit-native-0.26.2-r0: task do_rm_work: Succeeded
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_rm_work: Succeeded
+NOTE: Running task 2533 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.41.3.bb:do_rm_work)
+NOTE: Running task 2541 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb:do_rm_work)
+NOTE: recipe xorgproto-native-2025.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2549 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-extended/libarchive/libarchive_3.8.7.bb:do_rm_work)
+NOTE: recipe libxslt-native-1.1.45-r0: task do_rm_work: Succeeded
+NOTE: Running task 2560 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.77.bb:do_rm_work)
+NOTE: Running task 2568 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libgcrypt/libgcrypt_1.12.1.bb:do_rm_work)
+NOTE: recipe pymavlink-native-2.4.15-r0: task do_rm_work: Started
+NOTE: recipe python3-lxml-native-6.0.2-r0: task do_rm_work: Succeeded
+NOTE: recipe freetype-native-2.14.3-r0: task do_rm_work: Started
+NOTE: recipe pymavlink-native-2.4.15-r0: task do_rm_work: Succeeded
+NOTE: Running task 2579 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.12.bb:do_rm_work)
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_rm_work: Started
+NOTE: recipe util-linux-native-2.41.3-r0: task do_rm_work: Started
+NOTE: recipe libarchive-native-3.8.7-r0: task do_rm_work: Started
+NOTE: Running task 2587 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.2.bb:do_rm_work)
+NOTE: recipe libcap-native-2.77-r0: task do_rm_work: Started
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_rm_work: Started
+NOTE: recipe freetype-native-2.14.3-r0: task do_rm_work: Succeeded
+NOTE: recipe libarchive-native-3.8.7-r0: task do_rm_work: Succeeded
+NOTE: recipe util-linux-native-2.41.3-r0: task do_rm_work: Succeeded
+NOTE: recipe e2fsprogs-native-1.47.4-r0: task do_rm_work: Succeeded
+NOTE: recipe libcap-native-2.77-r0: task do_rm_work: Succeeded
+NOTE: Running task 2595 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.194.bb:do_rm_work)
+NOTE: Running task 2603 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/dwarfsrcfiles/dwarfsrcfiles.bb:do_rm_work)
+NOTE: recipe libgcrypt-native-1.12.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2611 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_4.20.1.bb:do_rm_work)
+NOTE: recipe gnutls-native-3.8.12-r0: task do_rm_work: Started
+NOTE: Running task 2622 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-devtools/pseudo/pseudo_git.bb:do_rm_work)
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_rm_work: Started
+NOTE: Running task 2633 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_rm_work)
+NOTE: Running task 2644 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_rm_work)
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_rm_work: Started
+NOTE: recipe elfutils-native-0.194-r0: task do_rm_work: Started
+NOTE: recipe libxau-native-1_1.0.12-r0: task do_rm_work: Started
+NOTE: recipe libmicrohttpd-native-1.0.2-r0: task do_rm_work: Succeeded
+NOTE: recipe gnutls-native-3.8.12-r0: task do_rm_work: Succeeded
+NOTE: recipe elfutils-native-0.194-r0: task do_rm_work: Succeeded
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_rm_work: Succeeded
+NOTE: recipe pseudo-native-1.9.8-r0: task do_rm_work: Started
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_rm_work: Started
+NOTE: recipe libpthread-stubs-native-0.5-r0: task do_rm_work: Started
+NOTE: Running task 2655 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_rm_work)
+NOTE: Running task 2666 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_rm_work)
+NOTE: Running task 2668 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_unpack)
+NOTE: Running task 2690 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_rm_work)
+NOTE: recipe libpthread-stubs-native-0.5-r0: task do_rm_work: Succeeded
+NOTE: recipe pseudo-native-1.9.8-r0: task do_rm_work: Succeeded
+NOTE: recipe libxau-native-1_1.0.12-r0: task do_rm_work: Succeeded
+NOTE: Running task 2694 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb:do_rm_work)
+NOTE: recipe rpm-native-1_4.20.1-r0: task do_rm_work: Succeeded
+NOTE: Running task 2698 of 2717 (mc:machine-a:virtual:native:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-openembedded/meta-python/recipes-devtools/python/python3-matplotlib_3.10.8.bb:do_rm_work)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_unpack: Started
+NOTE: recipe xcb-proto-native-1.17.0-r0: task do_rm_work: Started
+NOTE: Running task 2699 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libxdmcp-native-1_1.1.5-r0: task do_rm_work: Started
+NOTE: recipe libxcb-native-1.17.0-r0: task do_rm_work: Started
+NOTE: recipe libxdmcp-native-1_1.1.5-r0: task do_rm_work: Succeeded
+NOTE: recipe xcb-proto-native-1.17.0-r0: task do_rm_work: Succeeded
+NOTE: recipe libxcb-native-1.17.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-pillow-native-12.2.0-r0: task do_rm_work: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe python3-pillow-native-12.2.0-r0: task do_rm_work: Succeeded
+NOTE: recipe python3-matplotlib-native-3.10.8-r0: task do_rm_work: Started
+NOTE: recipe python3-matplotlib-native-3.10.8-r0: task do_rm_work: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2700 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_patch)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_patch: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_patch: Succeeded
+NOTE: Running task 2701 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_populate_lic)
+NOTE: Running task 2702 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_generate_toolchain_file)
+NOTE: Running task 2703 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_populate_lic: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_generate_toolchain_file: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 2704 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_configure)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_configure: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_configure: Succeeded
+NOTE: Running task 2705 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_compile)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_compile: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_compile: Succeeded
+NOTE: Running task 2706 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_deploy)
+NOTE: Running task 2707 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_install)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_deploy: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_deploy: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_install: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_install: Succeeded
+NOTE: Running task 2708 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_populate_sysroot)
+NOTE: Running task 2709 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_package)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_populate_sysroot: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package: Succeeded
+NOTE: Running task 2710 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_packagedata)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_packagedata: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 2711 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_package_qa)
+NOTE: Running task 2712 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_package_write_ipk)
+NOTE: Running task 2713 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_create_spdx)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package_qa: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package_write_ipk: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_spdx: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package_qa: Succeeded
+NOTE: Running task 2714 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_create_package_spdx)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_package_spdx: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_package_write_ipk: Succeeded
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_create_package_spdx: Succeeded
+NOTE: Running task 2715 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_rm_work)
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_rm_work: Started
+NOTE: recipe sample-firmware-renode-1.17.0-r0: task do_rm_work: Succeeded
+NOTE: Running noexec task 2716 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_rm_work_all)
+NOTE: Running noexec task 2717 of 2717 (mc:machine-a:/home/builder/Projects/sample-yocto/bitbake-builds/sample-yocto-sitl/layers/meta-sample/recipes-sample/sample-firmware-renode/sample-firmware-renode_1.17.0.bb:do_build)
+NOTE: Tasks Summary: Attempted 2717 tasks of which 2520 didn't need to be rerun and all succeeded.

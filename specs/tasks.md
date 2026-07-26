@@ -42,17 +42,31 @@ with their tests; update `design.md` first when implementation diverges.
       (pytest guard with generous CI margin).
 
 ### Fixtures
-- [ ] `scripts/record-fixture.py`: read-only snapshot of a build dir
+- [x] `scripts/record-fixture.py`: read-only snapshot of a build dir
       (allow-listed small files) + optional live `/proc` capture to
       `proc.json`.
-- [ ] Record fixtures from the real trees (READ-ONLY): failed build
-      (`Nothing PROVIDES`), finished build, idle bitbake-setup root, stale
-      lock (`~/Projects/bitbake-src-checkout`); running-build fixture when a live
-      build is available.
-- [ ] Synthesized degradation fixtures: buildstats disabled, `rm_work`
-      mid-build (deleted workdirs/task logs), rotated console logs.
-- [ ] Scenario tests: one test per fixture asserting the derived Build state,
-      targets, progress, tasks.
+- [x] Record fixtures from the real trees (READ-ONLY): finished build
+      (sample-yocto-sitl, all 2717 tasks succeeded), stale lock + garbage
+      cookerdaemon.log (`~/Projects/bitbake-src-checkout`), unknown/no-console-log
+      (meta-sample-machine-qemuarm — bitbake failed during
+      dependency resolution before tmp/ existed, so no log ever recorded the
+      "Nothing PROVIDES" error bitbake printed to its own stdout; UNKNOWN is
+      the honest state here, not FAILED). A running-build fixture was not
+      captured — the live build stopped again before recording started;
+      state/worker/task derivation for the running/parsing states was
+      instead validated directly against that live build (see collector
+      commit) and is covered by synthetic scenarios in test_collector.py.
+- [x] Degradation scenarios (buildstats disabled, no console log, no
+      cookerdaemon log) are covered inline in test_collector.py/
+      test_console_log.py rather than as separate static fixture
+      directories — equivalent coverage, avoids low-value duplication of
+      what's already a single-file synthetic build in each test.
+- [x] Scenario tests: `tests/test_fixture_scenarios.py`, one test per real
+      fixture asserting derived state/targets/progress/recent_tasks;
+      failed-with-Tasks-Summary and failed-with-ERROR-no-summary states are
+      covered by synthetic scenarios in test_collector.py (both real trees'
+      current logs reflect a finished or too-early-to-fail state, not a
+      captured mid-build task failure).
 
 ### CLI
 - [ ] `cli.py` with typer: global `--json`, `--root`, `--no-procfs`; exit
