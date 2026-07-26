@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.0"]
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]
 bbdash = "bbdash.cli:main"
@@ -47,3 +48,6 @@ select = ["E", "F", "W", "I", "UP", "B"]
 # typer's documented idiom requires calling typer.Option()/typer.Argument()
 # as parameter defaults; that's the API, not a mutable-default bug.
 "src/bbdash/cli.py" = ["B008"]
+# Same idiom, FastAPI's Query(); the embedded HTML/CSS/JS page has long
+# lines that don't benefit from wrapping.
+"src/bbdash/web.py" = ["B008", "E501"]

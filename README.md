@@ -6,8 +6,8 @@ workers, and tasks — using only `/proc` and read-only build-directory
 artifacts. It never connects to `bitbake.sock` and never interferes with a
 build.
 
-Status: milestones 1–3 done (local CLI, MCP server, remote SSH hosts). See
-[specs/](specs/) for the requirements, design, and task plan.
+Status: milestones 1–4 done (local CLI, MCP server, remote SSH hosts, web
+dashboard). See [specs/](specs/) for the requirements, design, and task plan.
 
 ## Install
 
@@ -113,6 +113,24 @@ appears once its source was actually consulted at the requested detail level
 
 `schema_version` gates compatibility: additive fields don't bump it, breaking
 changes do.
+
+## Web dashboard
+
+```console
+$ uv sync --extra web        # or: pip install bbdash[web]
+$ bbdash serve                # http://127.0.0.1:8765, Ctrl-C to stop
+$ bbdash --all-hosts serve    # include configured remote hosts too
+```
+
+A single auto-refreshing page (plain HTML/CSS/JS, no build step, no CDN
+dependencies — reads fine offline) listing every discovered build; click a
+row to drill into its config, live workers, recent tasks, errors, and data
+gaps, same detail `bbdash status` shows. `GET /api/snapshot` (same query
+params as the params above: `root`, `level`, `host`, `all_hosts`,
+`no_procfs`) serves the identical Snapshot JSON directly, for scripting
+against the running dashboard. Binds to `127.0.0.1` by default — this is a
+passive local viewer, not meant to be exposed on a network; override with
+`--bind`/`--port` if you know what you're doing.
 
 ## MCP server (for LLM clients)
 

@@ -233,5 +233,29 @@ def mcp() -> None:
     run_mcp_server()
 
 
+@app.command()
+def serve(
+    ctx: typer.Context,
+    bind: str = typer.Option("127.0.0.1", "--bind", help="Address to bind (localhost by default)."),
+    port: int = typer.Option(8765, "--port", help="Port to listen on."),
+) -> None:
+    """Run the local web dashboard (requires the 'web' extra)."""
+    opts: GlobalOpts = ctx.obj
+    try:
+        from bbdash.web import run as run_web_server
+    except ImportError as e:
+        console.print(
+            "[red]Web dashboard support isn't installed.[/red] Run "
+            "`uv sync --extra web` (from a checkout) or "
+            "`pip install bbdash[web]`."
+        )
+        raise typer.Exit(EXIT_ERROR) from e
+    console.print(f"Serving on http://{bind}:{port} — Ctrl-C to stop")
+    try:
+        run_web_server(_resolve_roots(opts), host=bind, port=port, no_procfs=opts.no_procfs)
+    except KeyboardInterrupt:
+        raise typer.Exit(EXIT_OK) from None
+
+
 def main() -> None:
     app()

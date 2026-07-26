@@ -111,8 +111,8 @@ with their tests; update `design.md` first when implementation diverges.
       why `status`/`watch`/`history` stay local-only for now).
 
 ## M4 — Web dashboard
-- [ ] `bbdash serve`: FastAPI, `/api/snapshot`, localhost bind default.
-- [ ] Single-page auto-refresh overview (builds × hosts, task drill-down).
+- [x] `bbdash serve`: FastAPI, `/api/snapshot`, localhost bind default.
+- [x] Single-page auto-refresh overview (builds × hosts, task drill-down).
 
 ## M5 — Tinfoil inspect (opt-in)
 - [ ] Idle-check guard (refuse if any evidence of an active build).
