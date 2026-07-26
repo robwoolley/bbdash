@@ -1,0 +1,59 @@
+name: Publish to PyPI
+
+# Triggered by pushing a v-prefixed tag, e.g.:
+#   git tag v0.2.0 && git push origin v0.2.0
+# The version published to PyPI is derived from the tag itself (hatch-vcs,
+# see pyproject.toml [tool.hatch.version]) -- there is nothing to bump by
+# hand. Publishing uses PyPI Trusted Publishing (OIDC): no API token is
+# stored in this repo. The `pypi` environment below requires manual
+# approval in GitHub before the publish step runs (Settings > Environments
+# > pypi > required reviewers).
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v9
+      - run: uv sync --extra mcp --extra web
+      - run: uv run pytest -q
+      - run: uv run ruff check
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # hatch-vcs needs full history (and the tags in it) to derive the
+          # version; the default actions/checkout is a shallow, tag-less clone.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v9
+      - run: uv build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/bbdash/
+    permissions:
+      id-token: write # required for PyPI Trusted Publishing (OIDC)
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

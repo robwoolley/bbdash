@@ -161,3 +161,20 @@ architecture and the environment facts it's built on; `CLAUDE.md` documents
 the hard rules (non-interference with live builds, stdlib-only collector,
 fixture-only tests). `scripts/record-fixture.py` captures a real build
 directory's small artifacts into `tests/fixtures/` for scenario tests.
+
+## Releasing
+
+The published version comes entirely from the git tag (`hatch-vcs`,
+`pyproject.toml`'s `[tool.hatch.version]`) — nothing to bump by hand.
+
+```console
+$ git tag v0.2.0
+$ git push origin v0.2.0
+```
+
+That triggers `.github/workflows/publish.yml`: run tests → build sdist +
+wheel → wait for approval in the `pypi` GitHub Environment → publish to
+PyPI via Trusted Publishing (OIDC, no stored token). Approve the run at
+`github.com/robwoolley/bbdash/actions` once it's waiting. See
+`specs/publishing.md` for the full setup (PyPI Trusted Publisher
+configuration, required one-time steps).

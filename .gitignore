@@ -5,3 +5,4 @@ dist/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+src/bbdash/_version.py
