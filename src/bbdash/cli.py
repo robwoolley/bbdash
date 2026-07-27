@@ -227,7 +227,7 @@ def mcp() -> None:
         console.print(
             "[red]MCP support isn't installed.[/red] Run "
             "`uv sync --extra mcp` (from a checkout) or "
-            "`pip install bbdash[mcp]`."
+            "`pip install bbdash\\[mcp]`."
         )
         raise typer.Exit(EXIT_ERROR) from e
     run_mcp_server()
@@ -247,7 +247,7 @@ def serve(
         console.print(
             "[red]Web dashboard support isn't installed.[/red] Run "
             "`uv sync --extra web` (from a checkout) or "
-            "`pip install bbdash[web]`."
+            "`pip install bbdash\\[web]`."
         )
         raise typer.Exit(EXIT_ERROR) from e
     console.print(f"Serving on http://{bind}:{port} — Ctrl-C to stop")
