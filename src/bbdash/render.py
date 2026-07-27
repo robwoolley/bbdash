@@ -160,3 +160,18 @@ def render_history(runs: list, console: Console) -> None:
         marker = " (latest)" if run.is_latest else ""
         table.add_row(run.timestamp + marker, str(run.task_count), duration)
     console.print(table)
+
+
+def render_recipe_info(info, console: Console) -> None:
+    table = Table(show_header=False, show_edge=False, box=None)
+    table.add_column()
+    table.add_column()
+    for label, value in (
+        ("Recipe", info.recipe), ("File", info.file), ("PN", info.pn),
+        ("PV", info.pv), ("PR", info.pr), ("Summary", info.summary),
+        ("License", info.license),
+    ):
+        table.add_row(label, Text(value) if value is not None else Text("n/a", style="dim"))
+    console.print(table)
+    console.print(f"\nDEPENDS ({len(info.depends)}): " + (", ".join(info.depends) or "-"))
+    console.print(f"RDEPENDS ({len(info.rdepends)}): " + (", ".join(info.rdepends) or "-"))

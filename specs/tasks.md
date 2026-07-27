@@ -116,8 +116,11 @@ with their tests; update `design.md` first when implementation diverges.
 
 ## M5 — Tinfoil inspect (opt-in)
 - [x] Idle-check guard (refuse if any evidence of an active build).
-- [ ] `bbdash inspect DIR --recipe X` (recipe info, depends) via tinfoil in
-      a subprocess with the build's own bitbake.
+- [x] `bbdash inspect DIR --recipe X` (recipe info, depends) via tinfoil in
+      a subprocess with the build's own bitbake. NOTE: the real tinfoil
+      execution path (bitbake-dir discovery + subprocess plumbing were
+      verified separately; the actual `import bb.tinfoil` call was not run
+      against a real build in this pass — see specs/acceptance-m5.md).
 
 ## M6 — Event-stream client (research)
 - [ ] Spike: read-only UI handler attach behavior on a scratch build (never

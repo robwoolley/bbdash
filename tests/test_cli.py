@@ -144,3 +144,66 @@ def test_mcp_missing_extra_shows_literal_install_hint(monkeypatch) -> None:
     result = runner.invoke(app, ["mcp"])
     assert result.exit_code == 1
     assert "bbdash[mcp]" in result.stdout
+
+
+def test_inspect_no_build_dir_exits_2(tmp_path) -> None:
+    result = runner.invoke(app, ["inspect", str(tmp_path), "--recipe", "x"])
+    assert result.exit_code == 2
+
+
+def test_inspect_bitbake_not_found_exits_1() -> None:
+    # Real end-to-end path against a real fixture: no bitbake checkout
+    # anywhere near it, so this exercises find_bitbake_dir's actual failure
+    # mode rather than a mocked one.
+    path = os.path.join(FIXTURES_ROOT, "finished-sample-yocto-sitl")
+    result = runner.invoke(app, ["--no-procfs", "inspect", path, "--recipe", "sample-firmware"])
+    assert result.exit_code == 1
+    assert "could not locate a bitbake checkout" in result.stdout
+
+
+def test_inspect_success(monkeypatch) -> None:
+    import bbdash.cli as cli
+    from bbdash.inspect import RecipeInfo
+
+    info = RecipeInfo(recipe="busybox", file="/x/busybox_1.0.bb", pn="busybox", pv="1.0",
+                       pr="r0", summary="Tiny utils", license="GPL-2.0",
+                       depends=["glibc"], rdepends=["base-files"])
+    monkeypatch.setattr(cli, "inspect_recipe", lambda *a, **k: info)
+
+    path = os.path.join(FIXTURES_ROOT, "finished-sample-yocto-sitl")
+    result = runner.invoke(app, ["--no-procfs", "inspect", path, "--recipe", "busybox"])
+    assert result.exit_code == 0
+    assert "busybox" in result.stdout
+    assert "glibc" in result.stdout
+
+
+def test_inspect_json_output(monkeypatch) -> None:
+    import bbdash.cli as cli
+    from bbdash.inspect import RecipeInfo
+
+    info = RecipeInfo(recipe="busybox", depends=["glibc"])
+    monkeypatch.setattr(cli, "inspect_recipe", lambda *a, **k: info)
+
+    path = os.path.join(FIXTURES_ROOT, "finished-sample-yocto-sitl")
+    result = runner.invoke(
+        app, ["--no-procfs", "--json", "inspect", path, "--recipe", "busybox"]
+    )
+    assert result.exit_code == 0
+    doc = json.loads(result.stdout)
+    assert doc["recipe"] == "busybox"
+    assert doc["depends"] == ["glibc"]
+
+
+def test_inspect_not_idle_exits_1_with_message(monkeypatch) -> None:
+    import bbdash.cli as cli
+    from bbdash.inspect import BuildNotIdleError
+
+    def fake_inspect_recipe(*a, **k):
+        raise BuildNotIdleError("some/build: bitbake.lock is present")
+
+    monkeypatch.setattr(cli, "inspect_recipe", fake_inspect_recipe)
+
+    path = os.path.join(FIXTURES_ROOT, "finished-sample-yocto-sitl")
+    result = runner.invoke(app, ["--no-procfs", "inspect", path, "--recipe", "busybox"])
+    assert result.exit_code == 1
+    assert "bitbake.lock is present" in result.stdout

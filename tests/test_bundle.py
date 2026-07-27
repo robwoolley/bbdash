@@ -54,6 +54,12 @@ def test_bundle_runs_standalone_and_matches_direct_collect() -> None:
 
     bundled_snap = json.loads(result.stdout)
     direct_snap = json.loads(collect([target], level=2, no_procfs=True).to_json())
+    # collected_at is a real wall-clock timestamp independently captured by
+    # each process; comparing it is inherently flaky if the two calls
+    # straddle a second boundary (the bundle's CLI has no --now override
+    # like collect() itself does for tests). Compare everything else exactly.
+    bundled_snap.pop("collected_at")
+    direct_snap.pop("collected_at")
     assert bundled_snap == direct_snap
 
 

@@ -84,6 +84,20 @@ Environment facts this design encodes (verified on this machine 2026-07-26):
   incrementally (may hold only `Event: TaskStarted`/`Started:` with no
   identifying line yet), so task identity must come from the file's path
   (directory=build_id, filename=task), never from its content.
+- `bb.tinfoil.Tinfoil` (M5) resolves `conf/bblayers.conf` relative to the
+  *process's cwd*, not any argument — the subprocess must run with
+  `cwd=build_dir`. It computes its own bitbake `bin/` path relative to
+  `tinfoil.py`'s own file location, so the only wiring bbdash needs is
+  putting `<bitbake_dir>/lib` on `sys.path` before `import bb.tinfoil`.
+  Verified by reading `lib/bb/tinfoil.py`/`lib/bb/main.py` in a real
+  checkout (read-only; never executed against a live build) — the bitbake-
+  setup convention here nests it as `<root>/layers/bitbake`, sibling to the
+  other layers under `<root>/layers/`, distinct from the more common
+  poky-style `poky/bitbake` alongside `poky/meta`. `find_bitbake_dir`
+  handles both by walking a bounded number of ancestor levels of both
+  `build_dir` and each layer path declared in `bblayers.conf` looking for a
+  `bitbake` sibling — best-effort, not exhaustive; `--bitbake-dir` is the
+  override for anything else.
 
 ## Snapshot schema (v1, sketch)
 

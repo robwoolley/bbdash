@@ -16,8 +16,21 @@ from bbdash.collector import collect, find_enclosing_build_dir
 from bbdash.collector.model import Snapshot
 from bbdash.config import load_config
 from bbdash.history import list_history
+from bbdash.inspect import (
+    TINFOIL_TIMEOUT_S,
+    BitbakeNotFoundError,
+    BuildNotIdleError,
+    TinfoilError,
+    inspect_recipe,
+)
 from bbdash.remote import collect_merged
-from bbdash.render import build_status_renderable, render_history, render_list, render_status
+from bbdash.render import (
+    build_status_renderable,
+    render_history,
+    render_list,
+    render_recipe_info,
+    render_status,
+)
 
 err_console = Console(stderr=True)
 
@@ -255,6 +268,46 @@ def serve(
         run_web_server(_resolve_roots(opts), host=bind, port=port, no_procfs=opts.no_procfs)
     except KeyboardInterrupt:
         raise typer.Exit(EXIT_OK) from None
+
+
+@app.command()
+def inspect(
+    ctx: typer.Context,
+    dir: str | None = typer.Argument(None, help="Build dir (default: enclosing build of cwd)."),
+    recipe: str = typer.Option(..., "--recipe", help="Recipe (PN) to query, e.g. 'busybox'."),
+    bitbake_dir: str | None = typer.Option(
+        None, "--bitbake-dir",
+        help="Explicit bitbake checkout to use, if auto-detection picks the wrong one.",
+    ),
+    timeout: float = typer.Option(
+        TINFOIL_TIMEOUT_S, "--timeout", help="Seconds to allow tinfoil before giving up."
+    ),
+) -> None:
+    """Recipe metadata (info, DEPENDS/RDEPENDS) via the build's own bitbake/tinfoil.
+
+    The one command in bbdash that isn't purely passive: it refuses outright
+    (BuildNotIdleError) if the build shows any sign of being active -- a live
+    process or even just a bitbake.lock file -- since tinfoil takes that same
+    lock and updates the build's parse cache. Never used by any other bbdash
+    command or the polling loop; only runs when you explicitly ask for it.
+    """
+    opts: GlobalOpts = ctx.obj
+    start = dir or os.getcwd()
+    target = find_enclosing_build_dir(start)
+    if target is None:
+        console.print(f"[red]no build dir found under {start}[/red]")
+        raise typer.Exit(EXIT_NO_BUILDS)
+
+    try:
+        info = inspect_recipe(target, recipe, bitbake_dir=bitbake_dir, timeout=timeout)
+    except (BuildNotIdleError, BitbakeNotFoundError, TinfoilError) as e:
+        console.print(f"[red]{e}[/red]")
+        raise typer.Exit(EXIT_ERROR) from e
+
+    if opts.json_output:
+        typer.echo(json.dumps(vars(info), indent=2))
+    else:
+        render_recipe_info(info, console)
 
 
 def main() -> None:

@@ -132,6 +132,22 @@ against the running dashboard. Binds to `127.0.0.1` by default — this is a
 passive local viewer, not meant to be exposed on a network; override with
 `--bind`/`--port` if you know what you're doing.
 
+## Recipe inspection (`bbdash inspect`)
+
+```console
+$ bbdash inspect DIR --recipe busybox
+```
+
+The one command that isn't purely passive: it runs the build's own
+bitbake/tinfoil (in a subprocess, `cwd=`the build dir) to print a recipe's
+metadata (file, PV, PR, summary, license) and its `DEPENDS`/`RDEPENDS`.
+Refuses outright — before touching bitbake at all — if the build shows any
+sign of being active: a live process, or even just a `bitbake.lock` file
+that might be stale. Never used by any other command or by polling; it only
+runs when you explicitly ask. If bbdash can't find the build's bitbake
+checkout automatically (it tries the bitbake-setup convention and the
+poky-style `poky/bitbake` layout), point it there with `--bitbake-dir`.
+
 ## MCP server (for LLM clients)
 
 ```console
