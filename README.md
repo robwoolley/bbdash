@@ -6,8 +6,11 @@ workers, and tasks — using only `/proc` and read-only build-directory
 artifacts. It never connects to `bitbake.sock` and never interferes with a
 build.
 
-Status: milestones 1–4 done (local CLI, MCP server, remote SSH hosts, web
-dashboard). See [specs/](specs/) for the requirements, design, and task plan.
+Status: milestones 1–5 done (local CLI, MCP server, remote SSH hosts, web
+dashboard, tinfoil recipe inspection); M6 (attach to a live build's event
+stream) was researched and concluded not recommended — see
+`specs/spike-m6-event-stream.md`. See [specs/](specs/) for the
+requirements, design, and task plan.
 
 ## Install
 

@@ -123,6 +123,12 @@ with their tests; update `design.md` first when implementation diverges.
       against a real build in this pass — see specs/acceptance-m5.md).
 
 ## M6 — Event-stream client (research)
-- [ ] Spike: read-only UI handler attach behavior on a scratch build (never
-      on the acceptance trees); document interference findings before any
-      feature work.
+- [x] Spike: read-only UI handler attach behavior (never on the acceptance
+      trees, and — see specs/spike-m6-event-stream.md — no build, scratch
+      or otherwise, needed to be touched at all: reading bitbake's own
+      server/event source directly answered the safety question). Finding:
+      the protocol accepts exactly one controller connection at a time
+      (concurrent "read-only observer" isn't a mode that exists), and even
+      a queued attach attempt can keep an idle cooker running past its
+      normal exit point. **R8.2 as scoped is not recommended** — no
+      `--attach-events` feature work follows from this spike.

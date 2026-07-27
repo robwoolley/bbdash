@@ -222,7 +222,11 @@ so nothing is lost, just not yet automated through one command.
 3. **M3 — Remote SSH** (R6): single-file collector export + host fan-out.
 4. **M4 — Web dashboard** (R7): FastAPI + auto-refresh page.
 5. **M5 — Tinfoil inspect** (R8.1): idle-only, explicit invocation.
-6. **M6 — Event-stream client** (R8.2): research spike, opt-in flag.
+6. **M6 — Event-stream client** (R8.2): research spike — concluded **not
+   recommended**; see `specs/spike-m6-event-stream.md`. The server accepts
+   exactly one controller connection at a time, so "attach a read-only
+   observer alongside a running build" isn't a mode the protocol has; no
+   `--attach-events` feature was built.
 
 ## Open questions
 

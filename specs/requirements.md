@@ -124,7 +124,11 @@ For each discovered build the tool SHALL report, where obtainable:
    on explicit invocation. Never part of the polling loop.
 2. M6 (research): read-only event-stream client (Toaster-style
    `setEventMask`) behind an explicit `--attach-events` flag with a
-   documented interference warning.
+   documented interference warning. **Concluded not recommended** after
+   the spike (`specs/spike-m6-event-stream.md`): bitbake's server accepts
+   exactly one controller connection at a time, so there is no protocol
+   mode corresponding to "attach as a second, read-only observer" — this
+   requirement is retained here for history, not as an open feature.
 
 ## R9 — Progressive detail levels (performance)
 
