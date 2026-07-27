@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v9
+      - uses: astral-sh/setup-uv@v9.0.0
       - run: uv sync --extra mcp --extra web
       - run: uv run pytest -q
       - run: uv run ruff check
@@ -36,7 +36,7 @@ jobs:
           # hatch-vcs needs full history (and the tags in it) to derive the
           # version; the default actions/checkout is a shallow, tag-less clone.
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v9
+      - uses: astral-sh/setup-uv@v9.0.0
       - run: uv build
       - uses: actions/upload-artifact@v7
         with:
