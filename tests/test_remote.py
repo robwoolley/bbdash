@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 
+from bbdash.collector.bundle import build_bundle
 from bbdash.collector.model import BuildState
 from bbdash.config import Config, HostConfig
 from bbdash.remote import (
@@ -19,6 +20,7 @@ from bbdash.remote import (
     collect_hosts,
     collect_merged,
     collect_remote,
+    default_ssh_runner,
     merge_snapshots,
 )
 
@@ -27,6 +29,46 @@ FIXTURES_ROOT = os.path.join(os.path.dirname(__file__), "fixtures")
 
 def fixture(name: str) -> str:
     return os.path.join(FIXTURES_ROOT, name)
+
+
+def test_default_ssh_runner_passes_explicit_utf8_encoding(monkeypatch) -> None:
+    # Regression: on Windows, subprocess.run(..., text=True) without an
+    # explicit encoding uses locale.getpreferredencoding() -- often a
+    # single-byte codepage like cp1252, not UTF-8 -- to encode `input`.
+    # The collector source (comments/docstrings) uses em dashes, which
+    # cp1252 encodes to a single byte (0x97) that isn't valid as the start
+    # of a UTF-8 sequence; the remote python3, which assumes UTF-8 source
+    # per PEP 3120, failed with a SyntaxError pointing at that exact byte.
+    #
+    # This machine's own locale is already UTF-8, so actually running the
+    # subprocess wouldn't fail either way -- the only way to pin down the
+    # fix (rather than coincidentally pass regardless of it) is to capture
+    # the exact kwargs subprocess.run was called with and check `encoding`
+    # is explicit, not left to default.
+    captured = {}
+
+    def fake_run(*args, **kwargs):
+        captured.update(kwargs)
+        return subprocess.CompletedProcess(args[0], 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    default_ssh_runner(["ssh", "host"], "some text", timeout=10)
+    assert captured.get("encoding") == "utf-8"
+
+
+def test_default_ssh_runner_round_trips_bundle_with_em_dashes() -> None:
+    # End-to-end confirmation on this machine's real UTF-8 locale: the
+    # bundle text (which does contain em dashes -- this assertion would
+    # itself fail if collector source ever stopped using them, meaning the
+    # test would silently stop exercising the bug) survives an actual
+    # subprocess round trip unchanged.
+    bundle_text = build_bundle()
+    assert "—" in bundle_text
+
+    echo_stdin = [sys.executable, "-c", "import sys; sys.stdout.write(sys.stdin.read())"]
+    result = default_ssh_runner(echo_stdin, bundle_text, timeout=30)
+    assert result.returncode == 0
+    assert result.stdout == bundle_text
 
 
 def test_build_ssh_argv_with_user_and_opts() -> None:

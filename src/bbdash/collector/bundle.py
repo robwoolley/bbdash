@@ -105,7 +105,7 @@ def build_bundle() -> str:
     sections = []
     for name in _MODULE_ORDER:
         path = os.path.join(_PACKAGE_DIR, f"{name}.py")
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             source = f.read()
         stripped = _strip(source)
         sections.append(f"\n# --- {name}.py ---\n" + stripped)
@@ -119,6 +119,6 @@ def build_bundle() -> str:
 
 
 def write_bundle(path: str) -> None:
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(build_bundle())
     os.chmod(path, 0o755)

@@ -35,8 +35,15 @@ class HostResult:
 def default_ssh_runner(
     argv: list[str], input_text: str, timeout: float
 ) -> subprocess.CompletedProcess[str]:
+    # encoding must be explicit: without it, text=True falls back to
+    # locale.getpreferredencoding(), which on Windows is a codepage like
+    # cp1252, not UTF-8. The bundle's source (comments/docstrings use
+    # em dashes etc.) would get silently mis-encoded before ever reaching
+    # ssh, and the remote python3 -- which assumes UTF-8 source per
+    # PEP 3120 -- fails with a SyntaxError pointing at the corrupted byte.
     return subprocess.run(
-        argv, input=input_text, capture_output=True, text=True, timeout=timeout
+        argv, input=input_text, capture_output=True, text=True, encoding="utf-8",
+        timeout=timeout,
     )
 
 
