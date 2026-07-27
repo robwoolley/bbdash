@@ -115,7 +115,7 @@ with their tests; update `design.md` first when implementation diverges.
 - [x] Single-page auto-refresh overview (builds × hosts, task drill-down).
 
 ## M5 — Tinfoil inspect (opt-in)
-- [ ] Idle-check guard (refuse if any evidence of an active build).
+- [x] Idle-check guard (refuse if any evidence of an active build).
 - [ ] `bbdash inspect DIR --recipe X` (recipe info, depends) via tinfoil in
       a subprocess with the build's own bitbake.
 
