@@ -249,11 +249,15 @@ def mcp() -> None:
 @app.command()
 def serve(
     ctx: typer.Context,
+    dir: str | None = typer.Argument(None, help="Build or root dir to serve (default: cwd)."),
     bind: str = typer.Option("127.0.0.1", "--bind", help="Address to bind (localhost by default)."),
     port: int = typer.Option(8765, "--port", help="Port to listen on."),
 ) -> None:
     """Run the local web dashboard (requires the 'web' extra)."""
     opts: GlobalOpts = ctx.obj
+    start = dir or os.getcwd()
+    target = find_enclosing_build_dir(start)
+    roots = [target] if target is not None else (_resolve_roots(opts) if dir is None else [dir])
     try:
         from bbdash.web import run as run_web_server
     except ImportError as e:
@@ -265,7 +269,7 @@ def serve(
         raise typer.Exit(EXIT_ERROR) from e
     console.print(f"Serving on http://{bind}:{port} — Ctrl-C to stop")
     try:
-        run_web_server(_resolve_roots(opts), host=bind, port=port, no_procfs=opts.no_procfs)
+        run_web_server(roots, host=bind, port=port, no_procfs=opts.no_procfs)
     except KeyboardInterrupt:
         raise typer.Exit(EXIT_OK) from None
 

@@ -126,6 +126,36 @@ def test_history_no_buildstats_exits_2() -> None:
     assert result.exit_code == 2
 
 
+def test_serve_explicit_dir_passed_as_root(monkeypatch) -> None:
+    path = os.path.join(FIXTURES_ROOT, "finished-sample-yocto-sitl")
+    captured = {}
+
+    def fake_run(roots, **kwargs):
+        captured["roots"] = roots
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("bbdash.web.run", fake_run)
+    result = runner.invoke(app, ["--no-procfs", "serve", path])
+    assert result.exit_code == 0
+    assert captured["roots"] == [path]
+
+
+def test_serve_default_dir_is_cwd(monkeypatch) -> None:
+    from bbdash.config import Config
+
+    captured = {}
+
+    def fake_run(roots, **kwargs):
+        captured["roots"] = roots
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("bbdash.cli.load_config", lambda: Config())
+    monkeypatch.setattr("bbdash.web.run", fake_run)
+    result = runner.invoke(app, ["--no-procfs", "serve"])
+    assert result.exit_code == 0
+    assert captured["roots"] == [os.getcwd()]
+
+
 def test_serve_missing_extra_shows_literal_install_hint(monkeypatch) -> None:
     # Regression: rich's Console.print() treats a literal "[web]" as an
     # (unrecognized) markup tag and silently drops it -- the real message

@@ -122,6 +122,7 @@ changes do.
 ```console
 $ uv sync --extra web        # or: pip install bbdash[web]
 $ bbdash serve                # http://127.0.0.1:8765, Ctrl-C to stop
+$ bbdash serve DIR            # serve a specific build or root dir instead of cwd
 $ bbdash --all-hosts serve    # include configured remote hosts too
 ```
 
