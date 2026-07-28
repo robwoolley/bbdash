@@ -69,9 +69,11 @@ For each discovered build the tool SHALL report, where obtainable:
    started time, and overall progress (`N of M tasks`) from console log and
    buildstats; recently completed/failed tasks with durations from buildstats.
 7. Config summary: `MACHINE`, `DISTRO`, `BB_NUMBER_THREADS`, `PARALLEL_MAKE`,
-   `TMPDIR`, `SSTATE_DIR`, `DL_DIR` (read from `conf/*.conf` incl.
-   `site.conf`/`auto.conf`, best-effort with simple `${VAR}` expansion —
-   never via tinfoil in default modes).
+   `TMPDIR`, `SSTATE_DIR`, `DL_DIR` — `MACHINE`/`DISTRO` prefer
+   console-latest.log's "Build Configuration" banner (bitbake's actually-
+   resolved values) falling back to a `conf/*.conf` scrape (incl.
+   `site.conf`/`auto.conf`, best-effort with simple `${VAR}` expansion); the
+   rest are conf-scrape only. Never via tinfoil in default modes.
 8. Host pressure: system CPU/mem context from `/proc` and, when present,
    the build's `buildstats/*/reduced_proc_stat.log`.
 9. Shared resources: report which sstate cache and downloads directory each

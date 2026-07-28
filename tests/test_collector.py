@@ -285,6 +285,134 @@ def test_worker_without_matching_recipe_has_no_tasks(tmp_path: Path) -> None:
     assert worker.tasks == []
 
 
+def test_worker_with_two_concurrent_task_forks_attributes_both(tmp_path: Path) -> None:
+    # BB_NUMBER_THREADS > 1 means a single persistent worker runs several
+    # tasks concurrently, one per direct-child fork; both must show up, not
+    # just the first one found.
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    bstats = build_dir / "tmp" / "buildstats" / "20260726142204"
+    (bstats / "recipe-a-1.0-r0").mkdir(parents=True)
+    ((bstats / "recipe-a-1.0-r0") / "do_compile").write_text(
+        "Event: TaskStarted\nStarted: 1785079999.0\nrecipe-a-1.0-r0: do_compile\n"
+    )
+    (bstats / "recipe-b-2.0-r0").mkdir(parents=True)
+    ((bstats / "recipe-b-2.0-r0") / "do_configure").write_text(
+        "Event: TaskStarted\nStarted: 1785079990.0\nrecipe-b-2.0-r0: do_configure\n"
+    )
+
+    proc_root = make_proc_root(tmp_path)
+    add_server_proc(proc_root, 200, build_dir)
+    add_proc(proc_root, 300, "bitbake-worker",
+             ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbad"],
+             ppid=200, cwd=str(build_dir))
+    add_proc(proc_root, 301, "python3", ["python3", "task-exec"], ppid=300,
+             cwd=f"{build_dir}/tmp/work/x/recipe-a/1.0/temp")
+    add_proc(proc_root, 302, "python3", ["python3", "task-exec"], ppid=300,
+             cwd=f"{build_dir}/tmp/work/x/recipe-b/2.0/temp")
+
+    snap = collect([str(tmp_path)], level=2, proc_root=str(proc_root), now=NOW)
+    (worker,) = snap.builds[0].workers
+    assert worker.pid == 300
+    assert len(worker.tasks) == 2
+    by_pid = {t.pid: t for t in worker.tasks}
+    assert by_pid[301].recipe == "recipe-a"
+    assert by_pid[301].task == "do_compile"
+    assert by_pid[302].recipe == "recipe-b"
+    assert by_pid[302].task == "do_configure"
+
+
+def test_worker_task_fork_without_recipe_hint_reported_not_dropped(tmp_path: Path) -> None:
+    # A fork with no discoverable cwd (buildstats disabled, or a race before
+    # its stats file exists) is still a real running task -- report presence
+    # (pid set, recipe/task None) rather than silently dropping it (R1.5).
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    proc_root = make_proc_root(tmp_path)
+    add_server_proc(proc_root, 200, build_dir)
+    add_proc(proc_root, 300, "bitbake-worker",
+             ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbad"],
+             ppid=200, cwd=str(build_dir))
+    add_proc(proc_root, 301, "python3", ["python3", "task-exec"], ppid=300, cwd=None)
+
+    snap = collect([str(tmp_path)], level=2, proc_root=str(proc_root), now=NOW)
+    (worker,) = snap.builds[0].workers
+    assert len(worker.tasks) == 1
+    task = worker.tasks[0]
+    assert task.pid == 301
+    assert task.recipe is None
+    assert task.task is None
+
+
+def test_worker_task_fork_recipe_hint_found_via_nested_fakeroot_chain(tmp_path: Path) -> None:
+    # Fakeroot/pseudo-wrapped tasks add extra bitbake-worker-cmdline levels
+    # between the persistent worker and the process whose cwd actually
+    # carries the recipe hint (verified on a real live build); the hint
+    # search must walk the whole fork subtree, not just its direct process.
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    proc_root = make_proc_root(tmp_path)
+    add_server_proc(proc_root, 200, build_dir)
+    add_proc(proc_root, 300, "bitbake-worker",
+             ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbad"],
+             ppid=200, cwd=str(build_dir))
+    add_proc(proc_root, 301, "bitbake-worker",
+             ["python3", "/opt/bitbake/bin/bitbake-worker", "decafbadbeef"],
+             ppid=300, cwd=None)
+    add_proc(proc_root, 302, "python3", ["python3", "task-exec"], ppid=301,
+             cwd=f"{build_dir}/tmp/work/x/recipe-c/1.0/temp")
+
+    snap = collect([str(tmp_path)], level=2, proc_root=str(proc_root), now=NOW)
+    (worker,) = snap.builds[0].workers
+    assert worker.pid == 300
+    assert len(worker.tasks) == 1
+    task = worker.tasks[0]
+    assert task.pid == 301  # attributed to the direct-child fork, not the grandchild
+    assert task.recipe == "recipe-c"
+
+
+def test_config_prefers_console_banner_machine_distro_over_conf(tmp_path: Path) -> None:
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    (build_dir / "conf" / "auto.conf").write_text(
+        'MACHINE ?= "conf-machine"\nDISTRO ?= "conf-distro"\n'
+    )
+    write_console_log(
+        build_dir, "qemux86-64",
+        "Build Configuration:\n"
+        'MACHINE               = "banner-machine"\n'
+        'DISTRO                = "banner-distro"\n'
+        "\n",
+    )
+
+    snap = collect([str(tmp_path)], level=1, no_procfs=True, now=NOW)
+    (build,) = snap.builds
+    assert build.config.machine == "banner-machine"
+    assert build.config.distro == "banner-distro"
+
+
+def test_config_falls_back_to_conf_scrape_when_no_banner(tmp_path: Path) -> None:
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    (build_dir / "conf" / "auto.conf").write_text('MACHINE ?= "conf-machine"\n')
+
+    snap = collect([str(tmp_path)], level=1, no_procfs=True, now=NOW)
+    (build,) = snap.builds
+    assert build.config.machine == "conf-machine"
+
+
+def test_config_tmpdir_defaults_to_build_dir_tmp_when_present_on_disk(tmp_path: Path) -> None:
+    build_dir = make_build_dir(tmp_path, "sample-yocto-sitl")
+    (build_dir / "tmp").mkdir()
+
+    snap = collect([str(tmp_path)], level=1, no_procfs=True, now=NOW)
+    (build,) = snap.builds
+    assert build.config.tmpdir == str(build_dir / "tmp")
+
+
+def test_config_tmpdir_stays_none_when_no_tmp_dir_exists(tmp_path: Path) -> None:
+    make_build_dir(tmp_path, "sample-yocto-sitl")
+
+    snap = collect([str(tmp_path)], level=1, no_procfs=True, now=NOW)
+    (build,) = snap.builds
+    assert build.config.tmpdir is None
+
+
 # --- latency guard (R9.1: L1 < 200 ms) ---------------------------------------
 
 

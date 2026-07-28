@@ -119,6 +119,43 @@ def _recipe_from_workdir_cwd(cwd: str) -> str | None:
     return parts[1] if len(parts) >= 2 else None
 
 
+# BitBake starts exactly one persistent bitbake-worker *process* per
+# multiconfig (bb.runqueue.RunQueue.start_worker: "for mc in
+# self.rqdata.dataCaches: self.worker[mc] = self._start_worker(...)") --
+# NOT one process per BB_NUMBER_THREADS as earlier comments in this file
+# assumed. BB_NUMBER_THREADS instead bounds how many task-forks that single
+# persistent process runs *concurrently* as direct children (each renaming
+# its own comm to the recipe name — see procscan.py's worker-fork note,
+# which already correctly excludes these forks from being separately
+# classified as top-level workers). A
+# worker can therefore have several simultaneously in-progress tasks, one
+# per direct-child fork; each must be attributed independently; matching
+# only the first one found (as this code used to) under-reports every
+# worker running more than one task at a time.
+def _direct_children(
+    descendants: list[procscan.ProcEntry], parent_pid: int
+) -> list[procscan.ProcEntry]:
+    return sorted((d for d in descendants if d.ppid == parent_pid), key=lambda d: d.pid)
+
+
+def _subtree_pids(descendants: list[procscan.ProcEntry], root_pid: int) -> set[int]:
+    """Every pid in `descendants` whose ppid-chain (within `descendants`)
+    leads back to root_pid, plus root_pid itself -- used to scope a cwd
+    search to just one task-fork's own subtree, not the whole worker's."""
+    by_ppid: dict[int, list[int]] = {}
+    for d in descendants:
+        by_ppid.setdefault(d.ppid, []).append(d.pid)
+    result = {root_pid}
+    stack = [root_pid]
+    while stack:
+        current = stack.pop()
+        for child_pid in by_ppid.get(current, []):
+            if child_pid not in result:
+                result.add(child_pid)
+                stack.append(child_pid)
+    return result
+
+
 def _pick_primary_console_log(
     logs: list[artifacts.ConsoleLogInfo],
 ) -> artifacts.ConsoleLogInfo | None:
@@ -204,6 +241,30 @@ def _collect_build(
         SourceStatus.OK if os.path.isdir(os.path.join(build_dir, "conf")) else SourceStatus.ABSENT
     )
 
+    # conf/*.conf frequently doesn't set MACHINE/DISTRO at all (they come
+    # from a template/include chain the naive scraper doesn't follow) --
+    # verified on both real build trees here. console-latest.log's "Build
+    # Configuration" banner carries the actual resolved values bitbake used
+    # for this invocation, so prefer it when present; fall back to the
+    # conf-file scrape otherwise. A multiconfig build prints one banner per
+    # mc (R3.4-style qualification); the default/non-mc banner is preferred,
+    # falling back to whichever mc banner appeared first if that's all
+    # there is -- there's no per-mc field on BuildConfig to carry more.
+    machine, distro = conf_summary.machine, conf_summary.distro
+    if primary_console is not None:
+        banners = artifacts.read_build_configuration(primary_console.path, tail_bytes)
+        banner = banners.get("") or next(iter(banners.values()), {})
+        machine = banner.get("MACHINE") or machine
+        distro = banner.get("DISTRO") or distro
+
+    tmpdir = conf_summary.tmpdir
+    if tmpdir is None and os.path.isdir(os.path.join(build_dir, "tmp")):
+        # TMPDIR defaults to "${TOPDIR}/tmp" (bitbake.conf) and TOPDIR is
+        # the build dir itself; this isn't a guess, it's confirmed present
+        # on disk at exactly that path -- the same path this function
+        # already found tmp/log/cooker and tmp/buildstats under, above.
+        tmpdir = os.path.join(build_dir, "tmp")
+
     lock_exists = os.path.isfile(os.path.join(build_dir, "bitbake.lock"))
     state, evidence = _derive_state(server_alive, lock_exists, daemon, primary_console)
 
@@ -219,6 +280,7 @@ def _collect_build(
         progress = Progress(*primary_console.progress)
     errors = list(primary_console.recent_errors) if primary_console else []
 
+    config_kwargs = vars(conf_summary) | {"machine": machine, "distro": distro, "tmpdir": tmpdir}
     build = Build(
         build_dir=build_dir,
         root=_root_label(build_dir),
@@ -226,7 +288,7 @@ def _collect_build(
         state_evidence=evidence,
         server=server_info,
         targets=targets,
-        config=BuildConfig(**vars(conf_summary)),
+        config=BuildConfig(**config_kwargs),
         sources=sources,
         progress=progress,
         errors=errors,
@@ -257,18 +319,31 @@ def _collect_build(
 
     build.workers = []
     for w in workers:
-        recipe_hint = None
-        for descendant in w.descendants:
-            if descendant.cwd:
-                recipe_hint = _recipe_from_workdir_cwd(descendant.cwd)
-                if recipe_hint:
-                    break
+        # One direct child per concurrently-running task (R3.5/R3.6) --
+        # each must be attributed on its own, not just the first one found.
         tasks: list[LiveTask] = []
-        candidates = in_flight_by_recipe.get(recipe_hint) if recipe_hint else None
-        if candidates:
-            matched = candidates.pop(0)
-            tasks.append(LiveTask(recipe=matched.recipe, task=matched.task,
-                                   started_at=_iso(matched.started_at)))
+        for fork in _direct_children(w.descendants, w.entry.pid):
+            subtree = _subtree_pids(w.descendants, fork.pid)
+            recipe_hint = None
+            for descendant in w.descendants:
+                if descendant.pid in subtree and descendant.cwd:
+                    hint = _recipe_from_workdir_cwd(descendant.cwd)
+                    if hint:
+                        recipe_hint = hint
+                        break
+
+            candidates = in_flight_by_recipe.get(recipe_hint) if recipe_hint else None
+            if candidates:
+                matched = candidates.pop(0)
+                tasks.append(LiveTask(recipe=matched.recipe, task=matched.task,
+                                       pid=fork.pid, started_at=_iso(matched.started_at)))
+            else:
+                # A task is genuinely running here (fork.pid is real) even
+                # when we can't pin down which recipe/task -- e.g.
+                # buildstats disabled, or a race before its stats file
+                # exists. Report presence rather than silently dropping it.
+                tasks.append(LiveTask(recipe=recipe_hint, task=None, pid=fork.pid))
+
         build.workers.append(Worker(pid=w.entry.pid, cpu_pct=w.entry.cpu_avg_pct,
                                      rss_kb=w.entry.rss_kb, tasks=tasks))
 

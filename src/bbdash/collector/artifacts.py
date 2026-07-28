@@ -50,6 +50,29 @@ def read_tail(path: str, tail_bytes: int = DEFAULT_TAIL_BYTES) -> str | None:
     return text
 
 
+def read_head(path: str, head_bytes: int = DEFAULT_TAIL_BYTES) -> str | None:
+    """Read the first ``head_bytes`` of a file as text, or None if unreadable.
+
+    Mirrors read_tail but from the start of the file — needed for content
+    that only ever appears near the top (e.g. console-latest.log's "Build
+    Configuration" banner, printed once at the start of parsing): a
+    tail-window read would miss it entirely once the file grows past the
+    tail size, which real console logs observed on this project do (up to
+    ~500KB, well past the 256KB default tail window).
+    """
+    try:
+        with open(path, "rb") as f:
+            data = f.read(head_bytes)
+            truncated = len(data) == head_bytes and f.read(1) != b""
+    except OSError:
+        return None
+
+    text = data.decode("utf-8", "replace")
+    if truncated:
+        text, _, _ = text.rpartition("\n")
+    return text
+
+
 @dataclass
 class DaemonCommand:
     """One ``Running command [...]`` invocation parsed from the daemon log."""
@@ -268,6 +291,64 @@ def parse_all_console_logs(
         if info is not None:
             logs.append(info)
     return logs
+
+
+# --- "Build Configuration" banner --------------------------------------
+#
+# bitbake.conf's base.bbclass prints a "Build Configuration (mc:<name>):"
+# banner once per multiconfig at the start of every console-latest.log, via
+# BUILDCFG_VARS -- verified in the real openembedded-core checkout here:
+# BUILDCFG_VARS = "BB_VERSION BUILD_SYS NATIVELSBSTRING TARGET_SYS MACHINE
+# SDKMACHINE DISTRO DISTRO_VERSION TUNE_FEATURES" (layers can and do append
+# to it, e.g. meta-ros adding ROS_DISTRO/ROS_VERSION -- this parser doesn't
+# assume a fixed var list, it just captures whatever KEY = "value" lines
+# appear in the banner section). Confirmed absent from BUILDCFG_VARS and
+# never printed anywhere else in a real console log: BB_NUMBER_THREADS,
+# PARALLEL_MAKE, TMPDIR -- those remain conf-file-scrape-only (R1.5: still
+# null when genuinely not available passively, not guessed).
+
+_BUILDCFG_HEADER_RE = re.compile(r'^Build Configuration(?: \(mc:(?P<mc>[^)]*)\))?:$')
+_BUILDCFG_VAR_RE = re.compile(r'^(?P<key>[A-Za-z_][A-Za-z0-9_]*)\s+= "(?P<value>[^"]*)"$')
+
+
+def parse_build_configuration_banners(text: str) -> dict[str, dict[str, str]]:
+    """Parse every "Build Configuration (mc:...):" banner in some console
+    log text into {mc_name: {VAR: value}}; mc_name "" is the default/
+    non-multiconfig banner. A later banner for the same mc (e.g. a re-parse
+    within the same tail window) overwrites an earlier one -- last, and
+    therefore most recent, wins. Lines within a banner that aren't KEY =
+    "value" (e.g. a layer-revision line for a layer with no git info, just
+    the layer name) are skipped, not treated as an error or a boundary."""
+    banners: dict[str, dict[str, str]] = {}
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        header_m = _BUILDCFG_HEADER_RE.match(lines[i].strip())
+        if not header_m:
+            i += 1
+            continue
+        mc = header_m.group("mc") or ""
+        current: dict[str, str] = {}
+        i += 1
+        while i < len(lines) and lines[i].strip() != "":
+            var_m = _BUILDCFG_VAR_RE.match(lines[i].strip())
+            if var_m:
+                current[var_m.group("key")] = var_m.group("value")
+            i += 1
+        banners[mc] = current
+    return banners
+
+
+def read_build_configuration(
+    path: str, head_bytes: int = DEFAULT_TAIL_BYTES
+) -> dict[str, dict[str, str]]:
+    """read_head + parse_build_configuration_banners for one console log
+    file; {} if the file is unreadable or has no banner in the head
+    window (e.g. a from-scratch parse that hasn't reached it yet)."""
+    text = read_head(path, head_bytes)
+    if text is None:
+        return {}
+    return parse_build_configuration_banners(text)
 
 
 # --- buildstats -------------------------------------------------------------

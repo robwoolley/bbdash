@@ -53,10 +53,19 @@ class ServerInfo:
 
 @dataclass
 class LiveTask:
-    """A task currently executing (multiconfig-qualified via ``mc``)."""
+    """A task currently executing (multiconfig-qualified via ``mc``).
 
-    recipe: str
-    task: str
+    ``recipe``/``task`` are nullable: bitbake forks one child process per
+    concurrently-running task under a single persistent per-multiconfig
+    worker (R3.5/R3.6), and every such fork represents a real in-progress
+    task that must be reported (R1.5 degrade, don't drop) even when its
+    exact recipe/task name can't be pinned down (buildstats disabled, a
+    race before its stats file exists, or its cwd unreadable) — ``pid``
+    alone still tells the caller a task is genuinely running there.
+    """
+
+    recipe: str | None
+    task: str | None
     mc: str | None = None
     pid: int | None = None
     started_at: str | None = None

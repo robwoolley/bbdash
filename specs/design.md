@@ -57,12 +57,14 @@ log size.
 |---|---|---|
 | Server/worker/client PIDs | `/proc/*/comm`, `cmdline` | titles: `bitbake-server`, `bitbake-worker`; knotty client keeps original argv |
 | Build dir per process | `/proc/PID/cwd`, `cmdline`, `environ` (`BBPATH`) | cwd of server is BUILDDIR; environ may be unreadable (degrade) |
-| Live task processes | children of workers via `/proc/*/stat` PPID tree | task exec processes; infer `recipe:task` from their cwd (`tmp/work/.../temp`) and cmdline |
+| Live task processes | children of workers via `/proc/*/stat` PPID tree | one direct-child fork per concurrently-running task (`BB_NUMBER_THREADS`-bounded), attributed independently; infer `recipe:task` from a cwd found anywhere in that fork's own subtree (`tmp/work/.../temp`), never dropped just because no hint is found |
 | Build state, targets | `bitbake-cookerdaemon.log` tail | `buildTargets [...]` lines carry targets incl. `mc:`; `Exiting` ⇒ finished |
 | Progress, task events, errors | `tmp/log/cooker/<MACHINE>/console-latest.log` tail | `NOTE: Running task N of M (…)`, `ERROR:`, `Tasks Summary` |
 | Per-task timing, in-flight tasks | `tmp/buildstats/<ts>/<recipe>/<task>` | file has `Started:` but no `Ended:` ⇒ in flight; durations for history |
 | Host pressure during build | `tmp/buildstats/<ts>/reduced_proc_stat.log` + `/proc/stat`, `/proc/meminfo` | 1 Hz system CPU fractions |
-| MACHINE/DISTRO/threads, `SSTATE_DIR`, `DL_DIR`, `TMPDIR` | `conf/local.conf`, `conf/site.conf`, `conf/auto.conf` | naive key = value scrape with one-pass `${VAR}` expansion, best-effort only (no tinfoil); verified sufficient for bitbake-setup trees, whose per-build `conf/site.conf` carries absolute `SSTATE_DIR`/`DL_DIR` |
+| MACHINE/DISTRO | `console-latest.log`'s "Build Configuration" banner (head window), falling back to `conf/*.conf` scrape | banner carries bitbake's actually-resolved values; `conf/*.conf` frequently doesn't set these directly (template/include chain the scraper doesn't follow) |
+| `BB_NUMBER_THREADS`, `PARALLEL_MAKE`, `SSTATE_DIR`, `DL_DIR` | `conf/local.conf`, `conf/site.conf`, `conf/auto.conf` | naive key = value scrape with one-pass `${VAR}` expansion, best-effort only (no tinfoil); verified sufficient for bitbake-setup trees, whose per-build `conf/site.conf` carries absolute `SSTATE_DIR`/`DL_DIR`; confirmed absent from the Build Configuration banner too, so these stay `null` (R1.5) when a build's conf files genuinely never set them |
+| `TMPDIR` | `conf/*.conf` scrape, falling back to `<build_dir>/tmp` when that directory is confirmed present on disk | `bitbake.conf` defaults `TMPDIR` to `${TOPDIR}/tmp`; not a guess since the directory's existence is verified, not assumed |
 | Lock liveness | `bitbake.lock` + `/proc` cross-check | never trust the lock alone (stale-lock state) |
 
 Environment facts this design encodes (verified on this machine 2026-07-26):
@@ -76,14 +78,26 @@ Environment facts this design encodes (verified on this machine 2026-07-26):
   persist.
 - Multiconfig targets (`mc:machine-a:…`) appear in daemon-log `buildTargets`
   and task names; the model carries `mc` as a first-class field.
-- BitBake's persistent per-slot worker forks a child per task; that child
-  keeps `bitbake-worker` in its cmdline (so it still classifies as a worker)
-  but renames its own process title to the recipe name. Uncorrected, this
-  double-counts every busy worker slot — confirmed against a live build,
-  where it also revealed that a fresh task's buildstats file is written
-  incrementally (may hold only `Event: TaskStarted`/`Started:` with no
-  identifying line yet), so task identity must come from the file's path
-  (directory=build_id, filename=task), never from its content.
+- BitBake starts exactly one persistent `bitbake-worker` *process* per
+  multiconfig (`bb.runqueue.RunQueue.start_worker`), not one per
+  `BB_NUMBER_THREADS` or per core — confirmed by reading `lib/bb/runqueue.py`
+  in a real checkout. That single process forks a child per *concurrently
+  running task*, up to `BB_NUMBER_THREADS` at once; each fork keeps
+  `bitbake-worker` in its cmdline (so procscan's dedup still correctly
+  excludes it from the top-level worker count) but its own process title may
+  or may not be renamed to the recipe name. Uncorrected — matching only the
+  first fork found — this under-reports every worker running more than one
+  task at a time; confirmed on a live build where a single worker had 7
+  simultaneous task-forks. Fakeroot/pseudo-wrapped tasks (`do_install`,
+  `do_package`, …) add extra nested `bitbake-worker`-cmdline levels between
+  the persistent worker and the process whose cwd carries the recipe hint —
+  the hint search must walk the whole fork's subtree, not just its direct
+  process. Confirmed against a live build that a fresh task's buildstats
+  file is written incrementally (may hold only `Event: TaskStarted`/
+  `Started:` with no identifying line yet), so task identity must come from
+  the file's path (directory=build_id, filename=task), never from its
+  content; a fork with no resolvable identity at all is still reported
+  (`pid` set, `recipe`/`task` `null`) rather than dropped (R1.5).
 - `bb.tinfoil.Tinfoil` (M5) resolves `conf/bblayers.conf` relative to the
   *process's cwd*, not any argument — the subprocess must run with
   `cwd=build_dir`. It computes its own bitbake `bin/` path relative to
